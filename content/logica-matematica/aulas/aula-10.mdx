@@ -167,9 +167,11 @@ Neste texto, `!B` é o `B` com barra em cima. Monte os grupos na cabeça, escolh
   { src: 'Aula 10, exemplo 6', n: 4, ones: [3, 4, 5, 8, 9, 10, 11, 15], celulas: [3, 11], errados: ['A·C·D', 'B·C·D'], q: 'Qual é o termo do grupo que dá a volta de cima para baixo?', why: 'Esse grupo dá a volta de cima para baixo.' },
   {
     src: 'Aula 10, vídeo',
+    n: 3,
+    onde: 6,
     q: 'A linha <code>110</code> da tabela-verdade tem <code>S = 1</code>. Em qual célula do mapa de 3 variáveis vai esse <code>1</code>?',
     o: ['linha A = 1, coluna 10', 'linha A = 1, coluna 11', 'linha A = 0, coluna 10'],
-    a: 0,
+    gabarito: 'linha A = 1, coluna 10',
     why: '<code>A=1</code> escolhe a linha de baixo, e <code>BC=10</code> escolhe a coluna <code>10</code>, que é a última, depois da <code>11</code>.',
   },
 ]} />
@@ -181,16 +183,16 @@ Neste texto, `!B` é o `B` com barra em cima. Monte os grupos na cabeça, escolh
 Dez questões de portas lógicas, circuitos, De Morgan e Karnaugh. Neste texto, `!A` é o `A` com barra em cima. Faça as contas no papel e só depois escolha.
 
 <QuestoesKarnaugh client:visible label="Questão" itens={[
-  { src: 'Aula 07, slide 7', q: '<code>1 + 1</code> = ?', o: ['0', '1'], a: 1, why: 'Na soma lógica, o máximo é <code>1</code>.' },
-  { src: 'Aula 07, slide 18', q: 'Porta <code>NAND</code> com <code>A=1</code> e <code>B=1</code>. <code>S = ?</code>', o: ['0', '1'], a: 0, why: 'A <code>NAND</code> só dá <code>0</code> quando todas as entradas são <code>1</code>.' },
-  { src: 'Aula 07, slide 20', q: 'Porta <code>XOR</code> com <code>A=1</code> e <code>B=0</code>. <code>S = ?</code>', o: ['0', '1'], a: 1, why: 'As entradas são diferentes, então a <code>XOR</code> dá <code>1</code>.' },
+  { src: 'Aula 07, slide 7', valor: '1+1', q: '<code>1 + 1</code> = ?', gabarito: 1, why: 'Na soma lógica, o máximo é <code>1</code>.' },
+  { src: 'Aula 07, slide 18', valor: '!(A·B)', entradas: { A: 1, B: 1 }, o: ['0', '1'], q: 'Porta <code>NAND</code> com <code>A=1</code> e <code>B=1</code>. <code>S = ?</code>', gabarito: 0, why: 'A <code>NAND</code> só dá <code>0</code> quando todas as entradas são <code>1</code>.' },
+  { src: 'Aula 07, slide 20', valor: 'A^B', entradas: { A: 1, B: 0 }, o: ['0', '1'], q: 'Porta <code>XOR</code> com <code>A=1</code> e <code>B=0</code>. <code>S = ?</code>', gabarito: 1, why: 'As entradas são diferentes, então a <code>XOR</code> dá <code>1</code>.' },
   { src: 'Aula 10, exemplo 6', n: 4, ones: [3, 4, 5, 8, 9, 10, 11, 15], celulas: [3, 11], errados: ['A·C·D', 'B·C·D'], q: 'Neste mapa, as células <code>0011</code> e <code>1011</code> formam um grupo que dá a volta de cima para baixo. Qual termo ele gera?' },
-  { src: 'Aula 08, slide 5', q: '<code>!(A·B)</code> = ?', o: ['!A·!B', '!A+!B', 'A+B'], a: 1, why: 'De Morgan: a barra quebra e o <code>·</code> vira <code>+</code>.' },
+  { src: 'Aula 08, slide 5', igual: '!(A·B)', opcoes: ['!A·!B', '!A+!B', 'A+B'], o: ['!A·!B', '!A+!B', 'A+B'], q: '<code>!(A·B)</code> = ?', gabarito: 1, why: 'De Morgan: a barra quebra e o <code>·</code> vira <code>+</code>.' },
   { src: 'Aula 09, exemplo 5', n: 2, ones: [1, 2], errados: ['A+B', 'A·B'], posicao: 1, q: 'Mapa de 2 variáveis, com <code>1</code> só nas células <code>01</code> e <code>10</code>. Qual é a forma mais simples?', why: 'Os dois <code>1</code> estão na diagonal, e na diagonal nada simplifica. Esta é a tabela da <code>XOR</code>: <code>A ⊕ B</code>.' },
-  { src: 'Aula 07, exemplo 1 (slides 9 e 10)', q: 'Em <code>S = A+B·C</code>, qual porta gera a saída?', o: ['OU', 'E', 'NÃO'], a: 0, why: 'O <code>·</code> vem antes do <code>+</code>. O <code>+</code> é a última conta, então a porta da saída é a <code>OU</code>.' },
-  { src: 'Aula 10, vídeo', q: 'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?', o: ['00 01 10 11', '00 01 11 10', '00 11 01 10'], a: 1, why: 'Vizinhos mudam só um bit: <code>00 → 01 → 11 → 10</code>.' },
-  { src: 'Aula 10, vídeo', q: 'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?', o: ['1', '2', '3'], a: 0, why: 'Um grupo de 4 apaga 2 letras. Sobra <code>3 − 2 = 1</code> letra.' },
-  { src: 'Aula 07, exemplo 4 (slides 22 e 23)', q: 'Exemplo 4 dos slides: <code>A=0, B=1, C=0, D=1</code>.<br><code>S = !(!(A+B)+!(C·D))</code> = ?', o: ['0', '1'], a: 0, why: '<code>A+B = 1</code>, e a <code>NOR</code> dá <code>0</code>. <code>C·D = 0</code>, e a <code>NAND</code> dá <code>1</code>. Depois <code>0 + 1 = 1</code>, e a barra grande inverte: <code>0</code>.' },
+  { src: 'Aula 07, exemplo 1 (slides 9 e 10)', circuito: 'A+B·C', contar: 'saida', q: 'Em <code>S = A+B·C</code>, qual porta gera a saída?', o: ['OU', 'E', 'NÃO'], gabarito: 'OU', why: 'O <code>·</code> vem antes do <code>+</code>. O <code>+</code> é a última conta, então a porta da saída é a <code>OU</code>.' },
+  { src: 'Aula 10, vídeo', ordem: 2, q: 'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?', o: ['00 01 10 11', '00 01 11 10', '00 11 01 10'], gabarito: '00 01 11 10', why: 'Vizinhos mudam só um bit: <code>00 → 01 → 11 → 10</code>.' },
+  { src: 'Aula 10, vídeo', n: 3, tamanho: 4, q: 'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?', o: ['1', '2', '3'], gabarito: '1', why: 'Um grupo de 4 apaga 2 letras. Sobra <code>3 − 2 = 1</code> letra.' },
+  { src: 'Aula 07, exemplo 4 (slides 22 e 23)', valor: '!(!(A+B)+!(C·D))', entradas: { A: 0, B: 1, C: 0, D: 1 }, o: ['0', '1'], q: 'Exemplo 4 dos slides: <code>A=0, B=1, C=0, D=1</code>.<br><code>S = !(!(A+B)+!(C·D))</code> = ?', gabarito: 0, why: '<code>A+B = 1</code>, e a <code>NOR</code> dá <code>0</code>. <code>C·D = 0</code>, e a <code>NAND</code> dá <code>1</code>. Depois <code>0 + 1 = 1</code>, e a barra grande inverte: <code>0</code>.' },
 ]} />
 
 </Secao>

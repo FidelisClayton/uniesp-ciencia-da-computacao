@@ -60,10 +60,10 @@ Digite uma expressão com `p`, `q`, `r` ou `s`. Monte a tabela no papel e só de
 ### Questões
 
 <Questoes client:visible itens={[
-  { src: 'Aula 02, slide 15', q: 'Uma tabela-verdade com 4 proposições simples tem quantas linhas?', o: ['12', '8', '16', '32'], a: 2, why: '<code>2⁴ = 2 × 2 × 2 × 2 = 16</code>. A cada proposição nova, o número de linhas dobra.' },
-  { src: 'Aula 02, slide 17', q: 'Em uma tabela com <code>p</code>, <code>q</code> e <code>r</code> (8 linhas), qual é a coluna de <code>r</code>, de cima para baixo?', o: ['<code>V V F F V V F F</code>', '<code>V F V F V F V F</code>', '<code>V V V V F F F F</code>', '<code>F V F V F V F V</code>'], a: 1, why: 'A última coluna alterna a cada linha. A de <code>q</code> é <code>V V F F V V F F</code> e a de <code>p</code> é <code>V V V V F F F F</code>.', tabela: 'p ∧ q ∧ r' },
-  { src: 'Aula 02, slide 28', q: 'Na tabela de <code>(¬p) ∨ (q → r)</code>, em quantas linhas o resultado é <code>F</code>?', o: ['0', '1', '2', '4'], a: 1, why: 'Só na linha 2: <code>¬p</code> é <code>F</code> e <code>q → r</code> é <code>F</code>. Tudo <code>F</code> dá <code>F</code>.', tabela: '(¬p) ∨ (q → r)' },
-  { src: 'Aula 02, slide 28', q: 'Em <code>(¬p) ∨ (q → r)</code>, qual é o valor com <code>p = V</code>, <code>q = V</code> e <code>r = F</code>?', o: ['V', 'F'], a: 1, why: '<code>¬p</code> = <code>F</code> e <code>q → r</code> = <code>F</code>. <code>F ∨ F = F</code>.' },
+  { src: 'Aula 02, slide 15', linhas: 'p ∧ q ∧ r ∧ s', q: 'Uma tabela-verdade com 4 proposições simples tem quantas linhas?', o: ['12', '8', '16', '32'], gabarito: 2, why: '<code>2⁴ = 2 × 2 × 2 × 2 = 16</code>. A cada proposição nova, o número de linhas dobra.' },
+  { src: 'Aula 02, slide 17', colunaDe: 'r', variaveis: ['p', 'q', 'r'], q: 'Em uma tabela com <code>p</code>, <code>q</code> e <code>r</code> (8 linhas), qual é a coluna de <code>r</code>, de cima para baixo?', o: ['<code>V V F F V V F F</code>', '<code>V F V F V F V F</code>', '<code>V V V V F F F F</code>', '<code>F V F V F V F V</code>'], gabarito: 1, why: 'A última coluna alterna a cada linha. A de <code>q</code> é <code>V V F F V V F F</code> e a de <code>p</code> é <code>V V V V F F F F</code>.', tabela: 'p ∧ q ∧ r' },
+  { src: 'Aula 02, slide 28', linhas: '(¬p) ∨ (q → r)', resultado: false, q: 'Na tabela de <code>(¬p) ∨ (q → r)</code>, em quantas linhas o resultado é <code>F</code>?', o: ['0', '1', '2', '4'], gabarito: 1, why: 'Só na linha 2: <code>¬p</code> é <code>F</code> e <code>q → r</code> é <code>F</code>. Tudo <code>F</code> dá <code>F</code>.', tabela: '(¬p) ∨ (q → r)' },
+  { src: 'Aula 02, slide 28', vl: '(¬p) ∨ (q → r)', com: { p: true, q: true, r: false }, gabarito: false, q: 'Em <code>(¬p) ∨ (q → r)</code>, qual é o valor com <code>p = V</code>, <code>q = V</code> e <code>r = F</code>?', why: '<code>¬p</code> = <code>F</code> e <code>q → r</code> = <code>F</code>. <code>F ∨ F = F</code>.' },
 ]} />
 
 </Secao>
@@ -89,7 +89,7 @@ Escolha `V` ou `F` para cada letra e escreva a expressão. A página mostra cada
 ### Questão
 
 <Questoes client:visible itens={[
-  { src: 'Aula 02, slides 29 e 30', q: 'Se "o trabalho dos servidores pode ficar prejudicado" for <code>F</code> e "há carência de recursos tecnológicos" for <code>V</code>, então P1 ("se há carência de recursos, então o trabalho pode ficar prejudicado") será falsa. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: V → F dá F. Com <code>P = V</code> e <code>Q = F</code>: <code>V → F = F</code>.', tabela: 'P → Q' },
+  { src: 'Aula 02, slides 29 e 30', vl: 'P → Q', com: { P: true, Q: false }, afirma: false, gabarito: true, q: 'Se "o trabalho dos servidores pode ficar prejudicado" for <code>F</code> e "há carência de recursos tecnológicos" for <code>V</code>, então P1 ("se há carência de recursos, então o trabalho pode ficar prejudicado") será falsa. Esse item está:', why: 'Gabarito do slide: V → F dá F. Com <code>P = V</code> e <code>Q = F</code>: <code>V → F = F</code>.', tabela: 'P → Q' },
 ]} />
 
 Mais exercícios deste tipo estão na [aula 03](../aula-03/#tabela).

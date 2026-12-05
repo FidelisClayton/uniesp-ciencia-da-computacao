@@ -1,5 +1,5 @@
 .raiz { display: grid; gap: 10px; justify-items: start; max-width: 100%; }
-.rolagem { overflow-x: auto; max-width: 100%; border-radius: 12px; justify-self: stretch; }
+.rolagem { position: relative; overflow-x: auto; max-width: 100%; border-radius: 12px; justify-self: stretch; }
 .rolagem:focus-visible { outline-offset: 2px; }
 .tt {
   font-family: 'Noto Sans Math', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;

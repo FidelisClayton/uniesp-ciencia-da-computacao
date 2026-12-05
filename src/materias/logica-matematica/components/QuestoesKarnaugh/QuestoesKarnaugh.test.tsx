@@ -33,3 +33,16 @@ test('shows the citation only after answering', () => {
   fireEvent.click(screen.getByRole('button', { name: 'A' }));
   expect(screen.getByText('Aula 09, vídeo')).toBeInTheDocument();
 });
+
+test('Gray order, cell position and group size come from the engine', () => {
+  expect(toQuizItem({ src: 's', q: 'q', ordem: 2, o: ['00 01 10 11', '00 01 11 10'] }).a).toBe(1);
+  expect(toQuizItem({ src: 's', q: 'q', n: 3, onde: 6, o: ['linha A = 0, coluna 10', 'linha A = 1, coluna 10'] }).a).toBe(1);
+  expect(toQuizItem({ src: 's', q: 'q', n: 3, tamanho: 4, o: ['1', '2', '3'] }).a).toBe(0);
+  expect(toQuizItem({ src: 's', q: 'q', n: 4, tamanho: 2, o: ['2', '3'] }).a).toBe(1);
+  expect(() => toQuizItem({ src: 's', q: 'q', n: 3, tamanho: 4, o: ['1', '2'], gabarito: '2' })).toThrow();
+  expect(() => toQuizItem({ src: 's', q: 'q', ordem: 2, o: ['00 01 11 10'], gabarito: '00 01 10 11' })).toThrow();
+});
+
+test('boolean kinds of Questoes sit in the same quiz', () => {
+  expect(toQuizItem({ src: 's', valor: '!(A·B)', entradas: { A: 1, B: 1 }, o: ['0', '1'], q: 'q', gabarito: 0 }).a).toBe(0);
+});

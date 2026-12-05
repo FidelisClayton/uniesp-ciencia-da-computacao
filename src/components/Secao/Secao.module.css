@@ -9,6 +9,10 @@
 .titulo { font-size: clamp(26px, 3.2vw, 38px); }
 .resumo { color: var(--ink2); font-size: 18px; max-width: 60ch; }
 .corpo { display: grid; gap: 20px; margin-block-start: 10px; }
+.corpo > table { display: block; justify-self: start; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 16px; }
+.corpo > table :is(th, td) { padding: 8px 16px 8px 0; text-align: left; vertical-align: top; border-block-end: 1px solid var(--line); }
+.corpo > table th { font-size: 13px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
+.corpo > table tbody tr:last-child td { border-block-end: 0; }
 .comNumero { grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; }
 .comNumero > :not(.n, .titulo) { grid-column: 1 / -1; }
 .n { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; color: var(--ink2); font-variant-numeric: tabular-nums; }

@@ -40,11 +40,11 @@ Things the component and source tasks left for the migration (T7) or for review.
 
 ## Follow-ups from the migration
 
-- **Hand-keyed answers in aulas 01–03:** valor lógico, connective, translation and table-count items are `Questoes` `Texto` items with the key typed (checked once by a temporary test, since deleted). Add computed kinds to `Questoes` (e.g. `valor`: expression + values → V/F; `colunas`: row count) and switch these items, so the answer rule holds for them too.
-- **Atividade 1** appears in aula 01 (slides 34–35) and aula 02 (slides 5–6); it lives only in aula 01.
+- **Done: hand-keyed answers in aulas 01–03.** Value, row-count and column items use `Questoes` kinds `vl`, `linhas`, `colunaDe`; the slide key is `gabarito` and a disagreement fails the build. Translation items and "which connective" items stay `Texto` (sentence to symbols cannot be computed); so do aula 03 exercício 5 (counts how many of three arithmetic statements are false) and aula 02's last item (I, II, III mix translation and a quantifier).
+- **Not done: Atividade 1** still appears in aula 01 (slides 34–35) and aula 02 (slides 5–6); it lives only in aula 01. Editorial choice, not a build issue.
 - **Section ids for cross-links:** aula-01 `proposicao`, `conectivos`, `traduzir`; aula-02 `tabela`, `valor`, `traduzir`, `morgan`; aula-03 `proposicoes`, `compostas`, `tabela`.
-- **`ComparisonTable` overflow:** its sr-only caption is `position: absolute` and adds ~84px page overflow at 390 when the table is wider than the viewport. Fix in the component (clip the caption / `position: relative` on the wrapper); then aula 06's split tables can be merged back if clearer.
-- **`Questoes` equivalence kind:** aula 05 desafios 1–4 and aula 06 questions 2, 3, 8, 9 use typed answers; add an `equivalente` kind (options are expressions; the right one is equivalent to the given one, computed with `equivalent`).
-- **Partial tables:** aula 06 question 5 describes blank cells in text; `TruthTable` could accept a mask of hidden cells.
-- **Markdown tables** in MDX render unstyled (aula 05 "Forma lógica / Nome / Lê-se"): add base table styles to `global.css` or the aula prose wrapper.
-- **Hand-keyed answers in the aula 10 simulado** (9 items listed in the 09–10 report: 1+1, NAND 1 1, XOR 1 0, De Morgan of !(A·B), last gate of A+B·C, Gray order, letters left by a 4-cell group, aula 07 ex 4 S=0, where cell 110 goes): switch to computed kinds once `Questoes` has boolean kinds.
+- **Done: `ComparisonTable` overflow.** `.rolagem` is now `position: relative`, so the sr-only caption stays inside the scroll wrapper. Aula 06's two split tables stay split on purpose: merged, `comparar` would mark almost every row and lose the contrapositive-versus-the-rest contrast.
+- **Done: `Questoes` `equivalente`** (and `formas`): aula 05 desafios 1–4 and aula 06 questions 2, 3, 8 compute the right option. The Portuguese options carry a typed symbolic form each (`formas`); the engine checks that exactly one is equivalent. Aula 06 question 9 stays `Texto` (items II and III are not computable).
+- **Done: partial tables.** `TruthTable` takes `ocultas` (blank cells as `[row, column]`); aula 06 question 5 uses the `brancos` kind, which shows the partial table above the unchanged question text and counts V and F in the blanks.
+- **Done: Markdown tables in MDX** are styled in `Secao.module.css` (`.corpo > table`): scroll at 390, tokens for dark mode.
+- **Done: aula 10 simulado.** The 9 items use `valor`, `igual`, `circuito` (accepts the slides' Portuguese gate names), and `QuestoesKarnaugh` kinds `ordem`, `tamanho` (letters left by a group), `onde` (cell position). `QuestoesKarnaugh` now also accepts every `Questoes` kind.

@@ -1,6 +1,6 @@
 import { Quiz, type QuizItem } from '@/components/Quiz/Quiz';
 import { boolAssignments, boolEquivalent, boolVariables, circuitFromExpression, evaluateBool, formatBool, GATES, parseBool, type Bit, type GateKind } from '../../lib/booleana';
-import { classify, format, parse, type Classification } from '../../lib/proposicional';
+import { classify, equivalent, evaluate, format, parse, rows, truthTable, variables, type Classification, type Env } from '../../lib/proposicional';
 import { BoolExpression } from '../BoolExpression/BoolExpression';
 import { slideColumnItem } from '../SlideColumnCheck/SlideColumnCheck';
 import { TruthTable } from '../TruthTable/TruthTable';
@@ -25,12 +25,29 @@ export type Coluna = { why?: string; coluna: { expressao: string; ultimaColuna: 
 /** "Qual porta dá essa saída?": the gate whose table (inputs A, B) matches `porta`, an expression such as `!(A·B)`. */
 export type Porta = Base & { porta: string; q?: string; opcoes?: GateKind[]; gabarito?: GateKind };
 /** "Quanto vale S?" with the given inputs. `gabarito`: 0 or 1. */
-export type Valor = Base & { valor: string; entradas?: Record<string, Bit>; q?: string; gabarito?: Bit };
+export type Valor = Base & { valor: string; entradas?: Record<string, Bit>; q?: string; /** option texts for 0 and 1 */ o?: [string, string]; gabarito?: Bit };
 /** Options are expressions; the right one is the only one equivalent to `igual`. `gabarito`: index of the slide's key. */
-export type Igual = Base & { q: string; igual: string; opcoes: string[]; gabarito?: number };
+export type Igual = Base & { q: string; igual: string; opcoes: string[]; /** option texts as shown, when they differ from the formatted expressions */ o?: string[]; gabarito?: number };
 /** Questions about the circuit of `circuito`: how many gates of one kind (`contar`), or which gate gives S (`'saida'`). `o` holds the options. */
 export type Circuito = Base & { q: string; circuito: string; contar: GateKind | 'saida'; o: string[]; gabarito?: string };
-export type ItemQuestao = Texto | Classificar | Tautologia | Entre | Coluna | Porta | Valor | Igual | Circuito;
+/** Propositional logic with the slide's own data (aulas 01 to 03, 06). The key is a hand-typed expression; the engine decides. */
+type Prop = Base & { q: string; /** the full truth table of this expression, shown after answering */ tabela?: string };
+/** "Qual é o valor de `vl` com `com`?" Options V/F. With `afirma`, the item claims that value and the options are Certo/Errado (`gabarito`: true = Certo). With custom `o`, `ifV`/`ifF` are the indexes of the options for V and F, and `gabarito` is the index of the slide's key. */
+export type VL = Prop & { vl: string; com: Env; afirma?: boolean; o?: string[]; ifV?: number; ifF?: number; gabarito?: boolean | number };
+/**
+ * Options say the same as `formas`, one expression each (the option's text may be Portuguese, `formas` is its translation).
+ * The right option is the only one equivalent to `equivalente`. `o` defaults to `formas` as typed.
+ */
+export type Equivalente = Prop & { equivalente: string; formas: string[]; o?: string[]; gabarito?: number };
+/** Rows of the truth table of `linhas` (all of them, or those where the result is `resultado`). `o` holds numbers as text. */
+export type Linhas = Prop & { linhas: string; resultado?: boolean; o: string[]; gabarito?: number };
+/** "Qual é a coluna de `colunaDe`?" in the table of `variaveis` (class order). Options are the columns as text ("V F V F"; tags are ignored). */
+export type ColunaDe = Prop & { colunaDe: string; variaveis: string[]; o: string[]; gabarito?: number };
+/** A partly filled table: `ocultas` are blank cells (see `TruthTable`). Each option states how many V and F fill them: `contagens[i] = [V, F]`. */
+export type Brancos = Prop & { brancos: string; ocultas: [number, number][]; o: string[]; contagens: [number, number][]; gabarito?: number };
+/** "`modelo` vale `valor`. Quais os valores de `variaveis`?" Options list letters V/F in that order ("V – F – V"); exactly one makes the expression have that value. */
+export type Modelo = Prop & { modelo: string; valor: boolean; variaveis: string[]; o: string[]; gabarito?: number };
+export type ItemQuestao = Texto | Classificar | Tautologia | Entre | Coluna | Porta | Valor | Igual | Circuito | VL | Equivalente | Linhas | ColunaDe | Brancos | Modelo;
 
 const KINDS: Classification[] = ['tautologia', 'contradição', 'contingência'];
 const LABELS = ['Tautologia', 'Contradição', 'Contingência'];
@@ -62,7 +79,70 @@ function why(prefix: string | undefined, tabela: string | undefined, text = '') 
   );
 }
 
+const letrasVF = (s: string) => [...s.replace(/<[^>]+>/g, '').matchAll(/[VF]/g)].map((m) => m[0] === 'V');
+const prop = (e: string) => {
+  try {
+    return parse(e);
+  } catch (err) {
+    throw new Error(`Questoes: ${e}: ${err instanceof Error ? err.message : err}`);
+  }
+};
+const resposta = (it: Prop & { gabarito?: boolean | number }, o: string[], a: number, msg: string): QuizItem => {
+  expect(a >= 0, msg);
+  expect(it.gabarito === undefined || it.gabarito === a, `${msg}: o gabarito diz ${it.gabarito}`);
+  return { q: html(it.q), o, a, why: why(it.why, it.tabela), src: it.src };
+};
+
+function toPropItem(it: VL | Equivalente | Linhas | ColunaDe | Brancos | Modelo): QuizItem {
+  if ('vl' in it) {
+    const e = prop(it.vl);
+    const falta = variables(e).filter((v) => !(v in it.com));
+    expect(falta.length === 0, `${it.vl}: falta valor para ${falta.join(', ')}`);
+    const v = evaluate(e, it.com);
+    const certo = it.afirma === undefined ? v : v === it.afirma;
+    if (it.o) {
+      expect(it.ifV !== undefined && it.ifF !== undefined, `${it.vl}: com o personalizado, diga ifV e ifF`);
+      return resposta(it, it.o, v ? it.ifV! : it.ifF!, `${it.vl} dá ${v ? 'V' : 'F'}`);
+    }
+    expect(it.gabarito === undefined || it.gabarito === certo, `${it.vl} dá ${v ? 'V' : 'F'}, o gabarito diz ${it.gabarito}`);
+    return { q: html(it.q), o: it.afirma === undefined ? ['V', 'F'] : ['Certo', 'Errado'], a: certo ? 0 : 1, why: why(it.why, it.tabela), src: it.src };
+  }
+  if ('equivalente' in it) {
+    const certas = it.formas.flatMap((f, i) => (equivalent(it.equivalente, prop(f)).ok ? [i] : []));
+    expect(certas.length === 1, `${it.equivalente}: deve haver exatamente uma opção equivalente (há ${certas.length})`);
+    return resposta(it, it.o ?? it.formas, certas[0]!, it.equivalente);
+  }
+  if ('linhas' in it) {
+    const t = truthTable(it.linhas);
+    const n = it.resultado === undefined ? t.rows.length : t.res.filter((r) => r === it.resultado).length;
+    return resposta(it, it.o, it.o.indexOf(String(n)), `${it.linhas}: a resposta ${n} não está nas opções`);
+  }
+  if ('colunaDe' in it) {
+    const col = rows(it.variaveis).map((env) => (env[it.colunaDe] ? 'V' : 'F')).join('');
+    const a = it.o.findIndex((x) => letrasVF(x).map((b) => (b ? 'V' : 'F')).join('') === col);
+    return resposta(it, it.o, a, `coluna de ${it.colunaDe}: ${col} não está nas opções`);
+  }
+  if ('brancos' in it) {
+    const t = truthTable(it.brancos);
+    const nv = t.vars.length;
+    const vals = it.ocultas.map(([i, j]) => (j < nv ? t.rows[i]!.env[t.vars[j]!]! : t.rows[i]!.vals[j - nv]!));
+    const v = vals.filter(Boolean).length;
+    const a = it.contagens.findIndex(([cv, cf]) => cv === v && cf === vals.length - v);
+    const out = resposta(it, it.o, a, `${it.brancos}: as células em branco têm ${v} V e ${vals.length - v} F`);
+    return { ...out, q: <><div style={{ marginBlockEnd: 12 }}><TruthTable expressao={it.brancos} ocultas={it.ocultas} /></div>{html(it.q)}</> };
+  }
+  const e = prop(it.modelo);
+  const hits = it.o.flatMap((x, i) => {
+    const b = letrasVF(x);
+    expect(b.length === it.variaveis.length, `${it.modelo}: a opção "${x}" não tem ${it.variaveis.length} valores`);
+    return evaluate(e, Object.fromEntries(it.variaveis.map((v, k) => [v, b[k]!]))) === it.valor ? [i] : [];
+  });
+  expect(hits.length === 1, `${it.modelo}: deve haver exatamente uma opção que dá ${it.valor ? 'V' : 'F'} (há ${hits.length})`);
+  return resposta(it, it.o, hits[0]!, it.modelo);
+}
+
 export function toQuizItem(it: ItemQuestao): QuizItem {
+  if ('vl' in it || 'equivalente' in it || 'linhas' in it || 'colunaDe' in it || 'brancos' in it || 'modelo' in it) return toPropItem(it);
   if ('coluna' in it) {
     const item = slideColumnItem({ ...it.coluna, citacao: it.src });
     return it.why ? { ...item, why: <>{html(it.why)}{item.why}</> } : item;
@@ -127,7 +207,7 @@ export function toQuizItem(it: ItemQuestao): QuizItem {
     const dados = Object.entries(env).map(([k, x]) => `${k}=${x}`).join(', ');
     return {
       q: it.q ? html(it.q) : <>Com <code>{dados}</code>, quanto vale <BoolExpression expr={node} />?</>,
-      o: Object.keys(env).length ? ['S = 0', 'S = 1'] : ['0', '1'],
+      o: it.o ?? (Object.keys(env).length ? ['S = 0', 'S = 1'] : ['0', '1']),
       a: v,
       why: html(`Resultado: <code>${v}</code>.${it.why ? ` ${it.why}` : ''}`),
       src: it.src,
@@ -138,14 +218,15 @@ export function toQuizItem(it: ItemQuestao): QuizItem {
     const certas = it.opcoes.flatMap((o, i) => (boolEquivalent(alvo, bool(o)) ? [i] : []));
     expect(certas.length === 1, `${it.igual}: deve haver exatamente uma opção equivalente`);
     expect(it.gabarito === undefined || it.gabarito === certas[0], `${it.igual}: o gabarito discorda da tabela`);
-    return { q: html(it.q), o: it.opcoes.map(texto), a: certas[0]!, why: html(it.why ?? ''), src: it.src };
+    return { q: html(it.q), o: it.o ?? it.opcoes.map(texto), a: certas[0]!, why: html(it.why ?? ''), src: it.src };
   }
   if ('circuito' in it) {
     const c = circuitFromExpression(bool(it.circuito));
     const resposta = it.contar === 'saida' ? (c.root.kind === 'gate' ? c.root.gate : 'entrada') : String(c.gates.filter((g) => g.gate === it.contar).length);
-    const a = it.o.indexOf(resposta);
+    const pt = GATES.find((g) => g.key === resposta)?.pt; // options may use the slides' Portuguese names
+    const a = it.o.findIndex((x) => x === resposta || x === pt);
     expect(a >= 0, `${it.circuito}: a resposta ${resposta} não está nas opções`);
-    expect(it.gabarito === undefined || it.gabarito === resposta, `${it.circuito}: o gabarito discorda do circuito`);
+    expect(it.gabarito === undefined || it.gabarito === resposta || it.gabarito === pt, `${it.circuito}: o gabarito discorda do circuito`);
     return { q: html(it.q), o: it.o, a, why: html(it.why ?? ''), src: it.src };
   }
   return { q: html(it.q), o: it.o, a: it.a, why: why(it.why, it.tabela), src: it.src };

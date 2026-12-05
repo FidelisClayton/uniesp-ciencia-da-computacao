@@ -45,3 +45,13 @@ test('an invalid expression shows a message instead of a table', () => {
   expect(screen.getByRole('alert')).toBeInTheDocument();
   expect(screen.queryByRole('table')).toBeNull();
 });
+
+test('ocultas blanks the given cells and keeps the rest', () => {
+  render(<TruthTable expressao="¬p → ¬q" ocultas={[[0, 2], [1, 4]]} />);
+  expect(bodyRows().map(cells)).toEqual([
+    ['V', 'V', '·', 'F', 'V'],
+    ['V', 'F', 'F', 'V', '·'],
+    ['F', 'V', 'V', 'F', 'F'],
+    ['F', 'F', 'V', 'V', 'V'],
+  ]);
+});

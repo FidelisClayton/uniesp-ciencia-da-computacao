@@ -1,8 +1,9 @@
 import { Quiz, type QuizItem } from '@/components/Quiz/Quiz';
 import { boolEquivalent, formatBool, literalCount, parseBool } from '../../lib/booleana';
-import { explainGroup, solveKarnaugh, type MapSize } from '../../lib/karnaugh';
+import { explainGroup, grayOrder, karnaughPosition, solveKarnaugh, type MapSize } from '../../lib/karnaugh';
 import { BoolExpression } from '../BoolExpression/BoolExpression';
 import { KarnaughMap } from '../KarnaughMap/KarnaughMap';
+import { toQuizItem as toBoolItem, type ItemQuestao } from '../Questoes/Questoes';
 
 /**
  * Multiple-choice items about a Karnaugh map for MDX. Questions are plain data (a map: `n` and `ones`); the right
@@ -28,9 +29,15 @@ export type Simplificar = Base & { errados: string[]; gabarito?: string };
 export type Contar = Base & { contar: true; gabarito?: number };
 /** "Qual termo o grupo destas células gera?": `celulas` must be one of the minimal groups. */
 export type Termo = Base & { celulas: number[]; errados: string[]; gabarito?: string };
-/** Plain item (like `Questoes`' `Texto`), so one quiz can mix maps with other questions. */
-export type Texto = { src: string; q: string; o: string[]; a: number; why?: string };
-export type ItemKarnaugh = Simplificar | Contar | Termo | Texto;
+type Solta = { src: string; q: string; o: string[]; why?: string; gabarito?: string };
+/** "Qual é a ordem das colunas (ou linhas) de `bits` bits?" The options list the labels, as "00 01 11 10". */
+export type Ordem = Solta & { ordem: 1 | 2 };
+/** "Em qual célula vai a linha `linha` da tabela-verdade?" in a map of `n` variables. Options read "linha A = 1, coluna 10". */
+export type Onde = Solta & { n: MapSize; onde: number };
+/** "Um grupo de `tamanho` células vira um termo com quantas letras?" (an `n`-variable map). Options are numbers as text. */
+export type Letras = Solta & { n: MapSize; tamanho: 1 | 2 | 4 | 8 };
+/** Everything `Questoes` takes (plain items, truth-table and boolean kinds) can sit in the same quiz as the maps. */
+export type ItemKarnaugh = Simplificar | Contar | Termo | Ordem | Onde | Letras | ItemQuestao;
 
 const html = (s: string) => <span dangerouslySetInnerHTML={{ __html: s }} />;
 const bin = (m: number, n: number) => m.toString(2).padStart(n, '0');
@@ -49,8 +56,27 @@ function place(right: string, wrong: string[], at = 0): { o: string[]; a: number
   return { o, a };
 }
 
+function toSolta(it: Ordem | Onde | Letras): QuizItem {
+  let certa: string;
+  if ('ordem' in it) certa = grayOrder(it.ordem).map((m) => bin(m, it.ordem)).join(' ');
+  else if ('onde' in it) {
+    const p = karnaughPosition(it.n, it.onde);
+    const r = 'ABCD'.slice(0, it.n === 4 ? 2 : 1);
+    certa = `linha ${r} = ${p.rowBits}, coluna ${p.colBits}`;
+  } else {
+    const g = solveKarnaugh(it.n, Array.from({ length: it.tamanho }, (_, i) => i)).groups[0]!;
+    expect(g.size === it.tamanho, `${it.tamanho} células não formam um grupo de ${it.n} variáveis`);
+    certa = String(literalCount(parseBool(g.term)));
+  }
+  const a = it.o.indexOf(certa);
+  expect(a >= 0, `a resposta "${certa}" não está nas opções`);
+  expect(it.gabarito === undefined || it.gabarito === certa, `a resposta é "${certa}", o gabarito diz "${it.gabarito}"`);
+  return { q: html(it.q), o: it.o, a, why: html(it.why ?? ''), src: it.src };
+}
+
 export function toQuizItem(it: ItemKarnaugh): QuizItem {
-  if ('o' in it) return { q: html(it.q), o: it.o, a: it.a, why: html(it.why ?? ''), src: it.src };
+  if ('ordem' in it || 'onde' in it || 'tamanho' in it) return toSolta(it);
+  if (!('ones' in it)) return toBoolItem(it);
   const sol = solveKarnaugh(it.n, it.ones);
   const map = (groups: boolean) => <KarnaughMap n={it.n} ones={it.ones} small groups={groups} legend={false} />;
   const wrap = (groups: boolean, q: string) => (

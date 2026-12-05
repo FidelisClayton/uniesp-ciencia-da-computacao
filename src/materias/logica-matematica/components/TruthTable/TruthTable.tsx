@@ -29,11 +29,13 @@ type Props = {
   numerar?: boolean;
   /** headers only */
   semLinhas?: boolean;
+  /** cells left blank, as `[row, column]` (0-based; columns count the variables first), like a slide's partly filled table */
+  ocultas?: [number, number][];
 };
 
 export function TruthTable({
   expressao, legenda, destacarLinha, destacarResultado = true, linhas, resultado, soResultado, praticar,
-  preenchidas, colunasDestaque, novas, numerar, semLinhas,
+  preenchidas, colunasDestaque, novas, numerar, semLinhas, ocultas,
 }: Props) {
   const [aberta, setAberta] = useState(false);
   const id = useId();
@@ -48,6 +50,7 @@ export function TruthTable({
   const hl = new Set(destacarLinha === undefined ? [] : [destacarLinha].flat());
   const tint = new Set(colunasDestaque);
   const fresh = new Set(novas);
+  const blank = new Set(ocultas?.map(([i, j]) => `${i},${j}`));
   const cheia = (j: number) =>
     preenchidas ? preenchidas.includes(j)
     : j < nv || (praticar ? aberta : !soResultado || j === total - 1);
@@ -79,7 +82,7 @@ export function TruthTable({
                   {numerar && <th scope="row" className={styles.rn}>{i + 1}</th>}
                   {Array.from({ length: total }, (_, j) => {
                     const last = j === total - 1;
-                    const on = cheia(j);
+                    const on = cheia(j) && !blank.has(`${i},${j}`);
                     const v = j < nv ? env[t.vars[j]] : last && resultado ? resultado[i] : vals[i][j - nv];
                     const cls = [
                       j === nv ? styles.vsep : '',

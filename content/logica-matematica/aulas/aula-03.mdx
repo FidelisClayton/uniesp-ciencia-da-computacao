@@ -100,12 +100,12 @@ Os exercícios abaixo já estão na calculadora: toque em um deles e veja a cont
 Considerando `P` e `Q` verdadeiras e `R` falsa, determine o resultado de cada sentença.
 
 <Questoes client:visible label="Item" itens={[
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item A)', q: 'Qual é o valor de <code>P ∧ ¬Q</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>V ∧ F = F</code>.' },
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item B)', q: 'Qual é o valor de <code>¬P ∨ Q</code>?', o: ['V', 'F'], a: 0, why: 'Gabarito do slide: V. <code>F ∨ V = V</code>.' },
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item C)', q: 'Qual é o valor de <code>Q → R</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>V → F = F</code>.' },
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item D)', q: 'Qual é o valor de <code>¬P → ¬Q</code>?', o: ['V', 'F'], a: 0, why: 'Gabarito do slide: V. <code>F → F = V</code>.' },
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item E)', q: 'Qual é o valor de <code>¬(Q → ¬R)</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>Q → ¬R</code> é <code>V → V = V</code>, e a negação dá <code>F</code>.' },
-  { src: 'Aula 03, slides 25 e 26 (exercício 1, item F)', q: 'Qual é o valor de <code>¬(P ↔ Q)</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>P ↔ Q</code> é <code>V ↔ V = V</code>, e a negação dá <code>F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item A)', vl: 'P ∧ ¬Q', com: { P: true, Q: true, R: false }, gabarito: false, q: 'Qual é o valor de <code>P ∧ ¬Q</code>?', why: 'Gabarito do slide: F. <code>V ∧ F = F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item B)', vl: '¬P ∨ Q', com: { P: true, Q: true, R: false }, gabarito: true, q: 'Qual é o valor de <code>¬P ∨ Q</code>?', why: 'Gabarito do slide: V. <code>F ∨ V = V</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item C)', vl: 'Q → R', com: { P: true, Q: true, R: false }, gabarito: false, q: 'Qual é o valor de <code>Q → R</code>?', why: 'Gabarito do slide: F. <code>V → F = F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item D)', vl: '¬P → ¬Q', com: { P: true, Q: true, R: false }, gabarito: true, q: 'Qual é o valor de <code>¬P → ¬Q</code>?', why: 'Gabarito do slide: V. <code>F → F = V</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item E)', vl: '¬(Q → ¬R)', com: { P: true, Q: true, R: false }, gabarito: false, q: 'Qual é o valor de <code>¬(Q → ¬R)</code>?', why: 'Gabarito do slide: F. <code>Q → ¬R</code> é <code>V → V = V</code>, e a negação dá <code>F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item F)', vl: '¬(P ↔ Q)', com: { P: true, Q: true, R: false }, gabarito: false, q: 'Qual é o valor de <code>¬(P ↔ Q)</code>?', why: 'Gabarito do slide: F. <code>P ↔ Q</code> é <code>V ↔ V = V</code>, e a negação dá <code>F</code>.' },
 ]} />
 
 ### Exercícios 2 a 6
@@ -113,11 +113,11 @@ Considerando `P` e `Q` verdadeiras e `R` falsa, determine o resultado de cada se
 Texto dos itens 2 a 4: as letras `P`, `Q`, `R` e `T` representam proposições, e `¬`, `∧`, `∨` e `→` são os operadores não, e, ou e então. Cada proposição assume um único valor, `V` ou `F`, nunca ambos. Aula 03, slide 27.
 
 <Questoes client:visible label="Exercício" itens={[
-  { src: 'Aula 03, slides 28 e 29 (exercício 2)', q: 'Se <code>P</code> e <code>Q</code> são ambas verdadeiras, então <code>(¬P) ∨ (¬Q)</code> também é verdadeira. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. <code>F ∨ F = F</code>.', tabela: '(¬P) ∨ (¬Q)' },
-  { src: 'Aula 03, slides 28 e 29 (exercício 3)', q: 'Se <code>T</code> é verdadeira e <code>R</code> é falsa, então <code>R → (¬T)</code> é falsa. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. O antecedente é <code>F</code>, então a condicional dá <code>V</code>: <code>F → F = V</code>.', tabela: 'R → (¬T)' },
-  { src: 'Aula 03, slides 28 e 29 (exercício 4)', q: 'Se <code>P</code> e <code>Q</code> são verdadeiras e <code>R</code> é falsa, então <code>(P ∧ R) → (¬Q)</code> é verdadeira. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. <code>P ∧ R = F</code> e <code>¬Q = F</code>, então <code>F → F = V</code>.', tabela: '(P ∧ R) → (¬Q)' },
+  { src: 'Aula 03, slides 28 e 29 (exercício 2)', vl: '(¬P) ∨ (¬Q)', com: { P: true, Q: true }, afirma: true, gabarito: false, q: 'Se <code>P</code> e <code>Q</code> são ambas verdadeiras, então <code>(¬P) ∨ (¬Q)</code> também é verdadeira. Esse item está:', why: 'Gabarito do slide: ERRADO. <code>F ∨ F = F</code>.', tabela: '(¬P) ∨ (¬Q)' },
+  { src: 'Aula 03, slides 28 e 29 (exercício 3)', vl: 'R → (¬T)', com: { T: true, R: false }, afirma: false, gabarito: false, q: 'Se <code>T</code> é verdadeira e <code>R</code> é falsa, então <code>R → (¬T)</code> é falsa. Esse item está:', why: 'Gabarito do slide: ERRADO. O antecedente é <code>F</code>, então a condicional dá <code>V</code>: <code>F → F = V</code>.', tabela: 'R → (¬T)' },
+  { src: 'Aula 03, slides 28 e 29 (exercício 4)', vl: '(P ∧ R) → (¬Q)', com: { P: true, Q: true, R: false }, afirma: true, gabarito: true, q: 'Se <code>P</code> e <code>Q</code> são verdadeiras e <code>R</code> é falsa, então <code>(P ∧ R) → (¬Q)</code> é verdadeira. Esse item está:', why: 'Gabarito do slide: CORRETO. <code>P ∧ R = F</code> e <code>¬Q = F</code>, então <code>F → F = V</code>.', tabela: '(P ∧ R) → (¬Q)' },
   { src: 'Aula 03, slides 30 e 31 (exercício 5)', q: 'Considere: <code>A</code>: 3 + 3 = 6 e 4 × 2 = 8; <code>B</code>: 3 + 1 = 6 ou 5 × 3 = 15; <code>C</code>: 4 − 2 = 2 ou 6 ÷ 3 = 4. É correto afirmar que apenas uma dessas proposições é <code>F</code>. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. Nenhuma é falsa. A é <code>V ∧ V = V</code>, B é <code>F ∨ V = V</code> e C é <code>V ∨ F = V</code>. As três dão <code>V</code>.' },
-  { src: 'Aula 03, slides 32 e 33 (exercício 6)', q: 'Se "Renato é pobre" for falsa e "Renato pratica atos violentos" for verdadeira, então "Renato não é pobre, mas pratica atos violentos" será falsa. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. O "mas" vale <code>∧</code>: <code>¬P ∧ Q</code> é <code>V ∧ V = V</code>.', tabela: '¬P ∧ Q' },
+  { src: 'Aula 03, slides 32 e 33 (exercício 6)', vl: '¬P ∧ Q', com: { P: false, Q: true }, afirma: false, gabarito: false, q: 'Se "Renato é pobre" for falsa e "Renato pratica atos violentos" for verdadeira, então "Renato não é pobre, mas pratica atos violentos" será falsa. Esse item está:', why: 'Gabarito do slide: ERRADO. O "mas" vale <code>∧</code>: <code>¬P ∧ Q</code> é <code>V ∧ V = V</code>.', tabela: '¬P ∧ Q' },
 ]} />
 
 </Secao>
