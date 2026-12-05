@@ -81,16 +81,17 @@ const dice = (x: string, y: string) => {
 
 /**
  * One-to-one match, best score first. Score: similarity of the question text, plus a bonus for the same set of options
- * and for the same right option (maps and gate tables only match by those two, since their text differs).
+ * and for the same right option. Only option sets with more than two options may match without similar text (maps and
+ * gate tables, whose text differs); generic sets (V/F, Certo/Errado, 0/1, Sim/Não) would absorb any lost question.
  */
-function casar() {
+function casar(migrados: Migrado[]) {
   const pares: { a: Arquivado; m: number; score: number; resposta: boolean }[] = [];
   for (const a of arquivados)
     migrados.forEach((m, i) => {
       const q = dice(norm(a.q), norm(m.q));
       const opts = a.o.map(opcao).sort().join('|') === m.o.map(opcao).sort().join('|');
       const resposta = opcao(a.o[a.a]!) === opcao(m.o[m.a]!);
-      if (q >= 0.8 || (opts && resposta)) pares.push({ a, m: i, score: q + (opts ? 0.3 : 0) + (resposta ? 0.3 : 0), resposta });
+      if (q >= 0.75 || (opts && resposta && a.o.length > 2)) pares.push({ a, m: i, score: q + (opts ? 0.3 : 0) + (resposta ? 0.3 : 0), resposta });
     });
   const par = new Map<string, { m: number; resposta: boolean }>();
   const usados = new Set<number>();
@@ -102,7 +103,7 @@ function casar() {
   return par;
 }
 
-const par = casar();
+const par = casar(migrados);
 const dispensados = new Set(excecoes.map((e) => e.id));
 const perdidos = arquivados.filter((a) => !par.has(a.id) && !dispensados.has(a.id));
 const respostaDiferente = arquivados.filter((a) => par.get(a.id) && !par.get(a.id)!.resposta);
@@ -135,5 +136,21 @@ test('cada exceção aponta para um item arquivado que existe, sem par migrado, 
     expect(ids.has(e.id), `exceção de item inexistente: ${e.id}`).toBe(true);
     expect(par.has(e.id), `${e.id} tem par migrado: tire a exceção`).toBe(false);
     expect(e.motivo.trim().length).toBeGreaterThan(10);
+  }
+});
+
+test('autoverificação: tirar um item migrado do conjunto faz o casador acusá-lo como perdido', () => {
+  const amostra: [string, (m: Migrado) => boolean][] = [
+    ['V/F da aula 01', (m) => m.aula === '01' && m.o.join() === 'V,F'],
+    ['Certo/Errado', (m) => m.o.join() === 'Certo,Errado'],
+    ['0/1 da unidade 2', (m) => Number(m.aula) >= 7 && m.o.join() === '0,1'],
+    ['Karnaugh', (m) => m.aula === '10' && m.o.length > 2],
+  ];
+  for (const [nome, escolhe] of amostra) {
+    const i = migrados.findIndex(escolhe);
+    expect(i, `amostra sem item: ${nome}`).toBeGreaterThanOrEqual(0);
+    const casados = casar(migrados.filter((_, j) => j !== i));
+    const perdeu = arquivados.some((a) => !casados.has(a.id) && !dispensados.has(a.id));
+    expect(perdeu, `${nome}: sem o item, nenhum arquivado ficou sem par`).toBe(true);
   }
 });
