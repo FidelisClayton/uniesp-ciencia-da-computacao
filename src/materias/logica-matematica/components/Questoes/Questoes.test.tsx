@@ -19,3 +19,20 @@ test('shows citation and explanation only after answering', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Contingência' }));
   expect(screen.getByText('Aula 04, slide 40')).toBeInTheDocument();
 });
+
+test('boolean kinds compute the answer from the engine', () => {
+  expect(toQuizItem({ src: 's', porta: '!(A·B)' }).a).toBe(2);
+  expect(toQuizItem({ src: 's', porta: '!A+!B', q: 'q', opcoes: ['NAND', 'NOR', 'AND'] }).a).toBe(0);
+  expect(toQuizItem({ src: 's', valor: 'A·B+C', entradas: { A: 0, B: 1, C: 1 } }).a).toBe(1);
+  expect(toQuizItem({ src: 's', valor: '1+0·0', q: 'q' }).a).toBe(1);
+  expect(toQuizItem({ src: 's', q: 'q', igual: '!(A+B)', opcoes: ['!A+!B', '!A·!B', 'A·B'] }).a).toBe(1);
+  expect(toQuizItem({ src: 's', q: 'q', circuito: '(A·!B+!C)^(A·B)', contar: 'NOT', o: ['1', '2', '3'] }).a).toBe(1);
+  expect(toQuizItem({ src: 's', q: 'q', circuito: '(A·!B+!C)^(A·B)', contar: 'saida', o: ['XOR', 'OR', 'AND'] }).a).toBe(0);
+});
+
+test('a boolean slide key that disagrees with the engine fails the build', () => {
+  expect(() => toQuizItem({ src: 's', porta: 'A·B', gabarito: 'OR' })).toThrow(/AND/);
+  expect(() => toQuizItem({ src: 's', valor: 'A+!B', entradas: { A: 0, B: 1 }, gabarito: 1 })).toThrow();
+  expect(() => toQuizItem({ src: 's', valor: 'A+B', entradas: { A: 0 } })).toThrow(/falta/);
+  expect(() => toQuizItem({ src: 's', q: 'q', igual: 'A·B', opcoes: ['A·B', 'B·A'] })).toThrow();
+});

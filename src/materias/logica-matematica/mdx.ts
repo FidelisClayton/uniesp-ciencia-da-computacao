@@ -42,3 +42,6 @@ export { TruthTableWalkthrough } from './components/TruthTableWalkthrough/TruthT
 export { ValueCalculator } from './components/ValueCalculator/ValueCalculator';
 export { ValueChallenge } from './components/ValueChallenge/ValueChallenge';
 export { Veredito } from './components/Veredito/Veredito';
+export { BoolExpression } from './components/BoolExpression/BoolExpression';
+export { QuestoesKarnaugh } from './components/QuestoesKarnaugh/QuestoesKarnaugh';
+export { AfirmacaoNegacao } from './components/AfirmacaoNegacao/AfirmacaoNegacao';

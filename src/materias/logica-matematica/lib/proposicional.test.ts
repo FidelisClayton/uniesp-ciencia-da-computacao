@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  LogicError, classify, equivalent, evaluate, evaluationSteps, format, parse, parseError,
+  LogicError, afirmacaoENegacao, classify, equivalent, evaluate, evaluationSteps, format, parse, parseError,
   rows, substitute, truthTable, tryParse, variables, type Env, type Expr,
 } from './proposicional';
 
@@ -436,5 +436,16 @@ describe('checkColumn (Aula 04, exercícios 3 a 6)', () => {
   });
   it('recusa uma coluna com o número errado de linhas', () => {
     expect(() => checkColumn('p ∧ q', 'VF')).toThrow(LogicError);
+  });
+});
+
+describe('afirmacaoENegacao (Aula 04, slides 3 to 6)', () => {
+  it('p ∨ ¬p is V and p ∧ ¬p is F in both rows, as in the slide tables', () => {
+    expect(afirmacaoENegacao(true)).toEqual({ p: true, np: false, ou: true, e: false });
+    expect(afirmacaoENegacao(false)).toEqual({ p: false, np: true, ou: true, e: false });
+  });
+  it('agrees with classify', () => {
+    expect(classify('p ∨ ¬p')).toBe('tautologia');
+    expect(classify('p ∧ ¬p')).toBe('contradição');
   });
 });

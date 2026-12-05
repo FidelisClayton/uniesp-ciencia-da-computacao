@@ -362,3 +362,9 @@ export function checkColumn(a: string | Expr, given: string, order?: (0 | 1 | bo
     reordered: envs.some((env, i) => vars.some((v) => env[v] !== classOrder[i][v])),
   };
 }
+
+/** Aula 04, slides 3 and 5: p next to ¬p, with p ∨ ¬p (always V) and p ∧ ¬p (always F). */
+export function afirmacaoENegacao(p: boolean) {
+  const env = { p };
+  return { p, np: evaluate(parse('¬p'), env), ou: evaluate(parse('p ∨ ¬p'), env), e: evaluate(parse('p ∧ ¬p'), env) };
+}
