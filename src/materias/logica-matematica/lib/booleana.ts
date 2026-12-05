@@ -390,3 +390,138 @@ export function deMorgan(node: BoolNode): BoolNode | null {
   if (node.type !== 'not' || (node.arg.type !== 'and' && node.arg.type !== 'or')) return null;
   return { type: node.arg.type === 'and' ? 'or' : 'and', args: node.arg.args.map(negate) };
 }
+
+// ---------- reading aloud, safe parsing ----------
+
+const SPOKEN = { and: ' e ', or: ' ou ', xor: ' ou exclusivo ' } as const;
+
+/** Linear Portuguese reading of an expression for screen readers: "A barra", "barra sobre (A ou B)". */
+export function describeBool(node: BoolNode): string {
+  switch (node.type) {
+    case 'var':
+      return node.name.replace(/^S(\d)$/, 'S $1');
+    case 'const':
+      return String(node.value);
+    case 'not': {
+      const inner = describeBool(node.arg);
+      if (node.arg.type === 'var' || node.arg.type === 'const') return `${inner} barra`;
+      return node.arg.type === 'not' ? `barra sobre ${inner}` : `barra sobre (${inner})`;
+    }
+    default:
+      return node.args
+        .map((c) => {
+          const text = describeBool(c);
+          const lower = (c.type === 'and' || c.type === 'or' || c.type === 'xor') && PRECEDENCE[c.type] < PRECEDENCE[node.type];
+          return c.paren || lower ? `(${text})` : text;
+        })
+        .join(SPOKEN[node.type]);
+  }
+}
+
+/** parseBool that returns the error message instead of throwing (for inputs typed by students). */
+export function safeParseBool(source: string): { node: BoolNode; error?: undefined } | { node?: undefined; error: string } {
+  try {
+    return { node: parseBool(source) };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+// ---------- gate and circuit geometry (SVG-independent numbers) ----------
+
+export interface GateShape {
+  /** Outline path. */
+  d: string;
+  /** Extra back curve of XOR/XNOR, else null. */
+  back: string | null;
+  /** Centre x of the negation bubble, else null. */
+  bubbleX: number | null;
+  /** Where the output wire starts (after the bubble). */
+  outX: number;
+  height: number;
+  /** One input point per input, top to bottom. */
+  pins: { x: number; y: number }[];
+}
+
+/** Outline of a gate whose left edge is at `x` and whose vertical centre is `y`, with `inputs` inputs (legacy look). */
+export function gateShape(gate: GateKind, inputs: number, x: number, y: number): GateShape {
+  const core = gate === 'NOT' ? 'N' : gate.endsWith('AND') ? 'A' : gate === 'XOR' || gate === 'XNOR' ? 'X' : 'O';
+  const bubble = gate === 'NOT' || gate.startsWith('N') || gate === 'XNOR';
+  const h = core === 'N' ? 26 : Math.max(36, inputs * 22);
+  const t = y - h / 2;
+  const b = y + h / 2;
+  let d: string;
+  let back: string | null = null;
+  let out: number;
+  let pinX = (_py: number) => x;
+  if (core === 'A') {
+    d = `M${x},${t}H${x + 22}A${h / 2},${h / 2} 0 0 1 ${x + 22},${b}H${x}Z`;
+    out = x + 22 + h / 2;
+  } else if (core === 'N') {
+    d = `M${x},${t}L${x + 28},${y}L${x},${b}Z`;
+    out = x + 28;
+  } else {
+    d = `M${x},${t}Q${x + 32},${t} ${x + 52},${y}Q${x + 32},${b} ${x},${b}Q${x + 13},${y} ${x},${t}Z`;
+    out = x + 52;
+    const off = core === 'X' ? -8 : 0;
+    if (off) back = `M${x - 8},${t}Q${x + 5},${y} ${x - 8},${b}`;
+    pinX = (py) => {
+      const u = (py - t) / h;
+      return x + off + 26 * u * (1 - u);
+    };
+  }
+  const pins = Array.from({ length: inputs }, (_, i) => {
+    const py = inputs === 1 ? y : t + ((i + 0.5) * h) / inputs;
+    return { x: pinX(py), y: py };
+  });
+  return { d, back, bubbleX: bubble ? out + 5 : null, outX: bubble ? out + 10 : out, height: h, pins };
+}
+
+export interface LaidOutCircuit {
+  width: number;
+  height: number;
+  /** Input pills: box left edge 4, `outX` is where its wire starts. */
+  inputs: { source: CircuitInput; y: number; outX: number }[];
+  gates: { gate: CircuitGate; shape: GateShape; y: number; labelX: number }[];
+  /** One wire per gate input, in drawing order. */
+  wires: { from: CircuitSource; to: CircuitGate; d: string }[];
+  output: { y: number; fromX: number; wireTo: number; dotX: number; labelX: number };
+}
+
+/** Pixel layout of a circuit: inputs on the left, one column per level, output on the right (legacy `circ`). */
+export function layoutCircuit(
+  circuit: Circuit,
+  { rowHeight = 50, columnWidth = 106, inputWidth = 66, rightMargin = 96 } = {},
+): LaidOutCircuit {
+  const px = (row: number) => row * rowHeight + rowHeight / 2 + 6;
+  const outX = new Map<CircuitSource, number>();
+  const inputs = circuit.inputs.map((source) => {
+    outX.set(source, inputWidth - 8);
+    return { source, y: px(source.y), outX: inputWidth - 8 };
+  });
+  const gates: LaidOutCircuit['gates'] = [];
+  const wires: LaidOutCircuit['wires'] = [];
+  for (const gate of circuit.gates) {
+    const n = gate.inputs.length;
+    const y = px(gate.y);
+    const shape = gateShape(gate.gate, n, inputWidth + (gate.level - 1) * columnWidth + 36, y);
+    gate.inputs.forEach((from, i) => {
+      const fx = outX.get(from)!;
+      const fy = px(from.y);
+      const pin = shape.pins[i]!;
+      const mid = Math.max(fx + 8, pin.x - 14 - Math.abs(i - (n - 1) / 2) * 8);
+      wires.push({ from, to: gate, d: Math.abs(fy - pin.y) < 0.5 ? `M${fx},${fy}H${pin.x}` : `M${fx},${fy}H${mid}V${pin.y}H${pin.x}` });
+    });
+    outX.set(gate, shape.outX);
+    gates.push({ gate, shape, y, labelX: shape.outX + 5 });
+  }
+  const ox = outX.get(circuit.root)!;
+  return {
+    width: ox + rightMargin,
+    height: circuit.rows * rowHeight + 12,
+    inputs,
+    gates,
+    wires,
+    output: { y: px(circuit.root.y), fromX: ox, wireTo: ox + 24, dotX: ox + 26, labelX: ox + 34 },
+  };
+}

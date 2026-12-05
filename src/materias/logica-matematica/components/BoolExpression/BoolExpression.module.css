@@ -1,0 +1,18 @@
+.expr {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.sm { font-size: 0.9em; }
+.md { font-size: 1em; }
+.lg { font-size: 1.4em; }
+/* nested bars stack: each bar adds its own line above the one inside it */
+.bar {
+  display: inline-block;
+  border-top: 2px solid currentColor;
+  padding-top: 2px;
+  line-height: 1.15;
+  margin-inline: 1px;
+}
+.error { color: var(--danger); font-size: 0.95em; }

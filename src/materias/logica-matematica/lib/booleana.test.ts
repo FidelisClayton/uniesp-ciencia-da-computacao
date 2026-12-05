@@ -8,6 +8,10 @@ import {
   boolVariables,
   circuitFromExpression,
   deMorgan,
+  describeBool,
+  gateShape,
+  layoutCircuit,
+  safeParseBool,
   evaluateBool,
   findBoolDifference,
   formatBool,
@@ -314,5 +318,49 @@ describe('simulado (page "Cola", boolean items) and literal count', () => {
   it('counts letters', () => {
     expect(literalCount(parseBool('A·!B+A·C'))).toBe(4);
     expect(literalCount(parseBool('1+A'))).toBe(1);
+  });
+});
+
+describe('reading aloud and safe parsing', () => {
+  it('describes bars and groups in Portuguese', () => {
+    expect(describeBool(parseBool("A'"))).toBe('A barra');
+    expect(describeBool(parseBool('!(A+B)·C'))).toBe('barra sobre (A ou B) e C');
+    expect(describeBool(parseBool('A·(B+C)'))).toBe('A e (B ou C)');
+    expect(describeBool(parseBool('!!A'))).toBe('barra sobre A barra');
+    expect(describeBool(parseBool('S1^S2'))).toBe('S 1 ou exclusivo S 2');
+  });
+  it('safeParseBool returns the legacy message instead of throwing', () => {
+    expect(safeParseBool('A+').error).toBe('A expressão termina cedo demais.');
+    expect(safeParseBool('A+B').node).toBeDefined();
+  });
+});
+
+describe('gate and circuit geometry', () => {
+  it('gateShape: bubble only on negated gates, one pin per input, pins left of the output', () => {
+    for (const g of GATES) {
+      const n = g.key === 'NOT' ? 1 : 3;
+      const s = gateShape(g.key, n, 100, 50);
+      expect(s.pins).toHaveLength(n);
+      expect(s.bubbleX !== null).toBe(['NOT', 'NAND', 'NOR', 'XNOR'].includes(g.key));
+      expect(s.back !== null).toBe(g.key === 'XOR' || g.key === 'XNOR');
+      s.pins.forEach((p) => expect(p.x).toBeLessThan(s.outX));
+    }
+  });
+  it('layoutCircuit: S = (A+B)·C·(B+D) has 5 input pills (B appears twice), 3 gates, 7 wires, output right of every gate', () => {
+    const c = circuitFromExpression(parseBool('(A+B)·C·(B+D)'));
+    const l = layoutCircuit(c);
+    expect(l.inputs).toHaveLength(5);
+    expect(l.gates.map((g) => g.gate.name)).toEqual(['S1', 'S2', 'S']);
+    expect(l.wires).toHaveLength(7);
+    expect(l.height).toBe(5 * 50 + 12);
+    l.gates.forEach((g) => expect(g.shape.outX).toBeLessThanOrEqual(l.output.wireTo));
+    expect(l.width).toBeGreaterThan(l.output.labelX);
+    const [s1, , s] = l.gates;
+    expect(s!.shape.pins[0]!.x).toBeGreaterThan(s1!.shape.outX);
+  });
+  it('layoutCircuit handles a bare letter', () => {
+    const l = layoutCircuit(circuitFromExpression(parseBool('A')));
+    expect(l.gates).toEqual([]);
+    expect(l.inputs).toHaveLength(1);
   });
 });

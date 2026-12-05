@@ -1,0 +1,17 @@
+.proof { display: grid; gap: 14px; min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.steps li { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--bg2); align-content: start; }
+.steps p { margin: 0; font-size: 14px; color: var(--ink2); }
+.big { font-size: 22px; font-weight: 650; }
+.q { color: var(--ink2); }
+.swap { color: var(--accent); }
+.quote { margin: 0; font-size: 15px; color: var(--ink2); }
+.src { display: block; font-size: 13px; margin-block-start: 2px; }
+.proofH { margin: 6px 0 0; font-size: 17px; }
+.small { margin: 0; font-size: 14px; color: var(--ink2); }
+@media (prefers-reduced-motion: no-preference) {
+  .steps li { animation: in 260ms var(--ease) backwards; }
+  .steps li:nth-child(2) { animation-delay: 90ms; }
+  .steps li:nth-child(3) { animation-delay: 180ms; }
+  @keyframes in { from { opacity: 0; translate: 0 6px; } }
+}

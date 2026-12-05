@@ -1,0 +1,5 @@
+.live { display: grid; gap: 16px; min-width: 0; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.item { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.title { margin: 0; font-size: 15px; color: var(--ink2); }
+.expr { margin: 0; font-size: 22px; font-weight: 650; }

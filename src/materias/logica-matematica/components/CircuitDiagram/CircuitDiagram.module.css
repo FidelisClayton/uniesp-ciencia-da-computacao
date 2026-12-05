@@ -1,0 +1,28 @@
+.scroll { overflow-x: auto; max-width: 100%; border-radius: 8px; }
+.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.svg { display: block; width: 100%; height: auto; margin-inline: auto 0; font-family: inherit; }
+.error { color: var(--danger); margin: 0; }
+
+.wire { fill: none; stroke-linejoin: round; }
+.plain { stroke: var(--ink2); stroke-width: 1.8; }
+.off { stroke: var(--w0); stroke-width: 2; }
+.on { stroke: var(--accent); stroke-width: 3.2; }
+
+.pill { fill: var(--bg2); stroke: var(--line); stroke-width: 1.4; }
+.pillOn { fill: color-mix(in oklch, var(--accent) 16%, var(--card)); stroke: var(--accent); }
+.pillText { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.pin { cursor: pointer; }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible .pill { stroke: var(--accent); stroke-width: 3; }
+
+.gate { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.gateOn { fill: color-mix(in oklch, var(--accent) 12%, var(--card)); }
+.back { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.bubble { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.gname { font-size: 12px; font-weight: 600; fill: var(--ink2); }
+.gnameOn { fill: var(--accent); }
+.dotPlain, .dotOff { fill: var(--ink2); }
+.dotOff { fill: var(--w0); }
+.dotOn { fill: var(--accent); }
+.out { font-size: 17px; font-weight: 700; fill: var(--ink); }
+.outOn { fill: var(--accent); }

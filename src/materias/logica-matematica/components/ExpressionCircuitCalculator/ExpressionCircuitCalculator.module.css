@@ -1,0 +1,17 @@
+.calc { display: grid; gap: 12px; min-width: 0; }
+.help { font-size: 14px; color: var(--ink2); line-height: 1.5; }
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+.input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.input[aria-invalid='true'] { border-color: var(--danger); }
+.err { margin: 0; color: var(--danger); font-size: 15px; }

@@ -1,0 +1,24 @@
+.demo { display: grid; gap: 14px; min-width: 0; }
+.svg { width: 100%; max-width: 340px; height: auto; }
+.wire { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.on .wire, .wire.on { stroke: var(--accent); }
+.wire.off { stroke: var(--w0); }
+.on { stroke: var(--accent); }
+.off { stroke: var(--w0); }
+.blade { stroke-width: 3.2; stroke-linecap: round; }
+.pivot { fill: currentColor; stroke: none; }
+g.on .pivot { fill: var(--accent); }
+g.off .pivot { fill: var(--w0); }
+.contact { fill: var(--card); stroke-width: 2; }
+.swName { fill: var(--ink); stroke: none; font-size: 14px; font-weight: 600; }
+.battery { fill: none; stroke-width: 3; }
+.glow { fill: color-mix(in oklch, var(--accent) 20%, transparent); }
+.bulb { fill: var(--card); stroke: var(--ink2); stroke-width: 2; }
+.bulbOn { fill: var(--accent); stroke: var(--accent); stroke-width: 2; }
+.cross { fill: none; stroke: var(--ink2); stroke-width: 2; }
+.crossOn { fill: none; stroke: oklch(1 0 none); stroke-width: 2; }
+
+.status { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; }
+.statusOn { color: var(--accent); }
+.lamp { flex: none; width: 16px; height: 16px; border-radius: 99px; border: 2px solid var(--ink2); background: var(--card); }
+.lampOn { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px color-mix(in oklch, var(--accent) 22%, transparent); }

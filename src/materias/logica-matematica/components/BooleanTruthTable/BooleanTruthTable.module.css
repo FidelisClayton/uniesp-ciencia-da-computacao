@@ -1,0 +1,60 @@
+.wrap { display: grid; gap: 12px; min-width: 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.error { color: var(--danger); margin: 0; }
+
+.tt { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 15px; margin-inline: auto; }
+.tt th, .tt td { padding: 5px 12px; text-align: center; }
+.tt th { font-size: 13px; color: var(--ink2); font-weight: 600; border-block-end: 1px solid var(--line); vertical-align: bottom; }
+.tt th small { display: block; font-weight: 500; font-size: 13px; white-space: nowrap; margin-block-start: 2px; }
+.tt th.s { color: var(--ink); }
+.tt .s { border-inline-start: 1px solid var(--line); }
+.tt .m { background: color-mix(in oklch, var(--ink2) 6%, transparent); }
+.tt td.one { color: var(--accent); font-weight: 700; }
+.pick { cursor: pointer; }
+.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cur td { background: color-mix(in oklch, var(--accent) 14%, transparent); }
+.cur td:first-child { border-radius: 8px 0 0 8px; }
+.cur td:last-child { border-radius: 0 8px 8px 0; }
+@media (hover: hover) and (pointer: fine) {
+  .pick:not(.cur):hover td { background: var(--bg2); }
+}
+
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--bg2);
+  font-weight: 700;
+  margin-inline: auto;
+}
+.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cell.bad { background: color-mix(in oklch, var(--danger) 18%, var(--card)); color: var(--danger); }
+.cell.good { background: color-mix(in oklch, var(--ok) 16%, var(--card)); color: var(--ok); }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.primary { background: var(--accent); color: oklch(1 0 none); }
+.fb, .cap { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--bg2); font-size: 16px; }
+.fbGood { background: color-mix(in oklab, var(--ok) 17%, var(--card)); box-shadow: inset 3px 0 0 var(--ok); }
+.fbBad { background: color-mix(in oklab, var(--danger) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--danger); }
