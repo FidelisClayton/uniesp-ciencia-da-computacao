@@ -23,7 +23,7 @@ export function slideColumnItem({ expressao, ultimaColuna, citacao, ordemLinhas,
   const e = parse(expressao);
   const c = checkColumn(e, ultimaColuna, ordemLinhas);
   const certo = !c.differ.some(Boolean);
-  if (gabarito !== undefined && gabarito !== certo && import.meta.env.DEV) console.error(`SlideColumnCheck: ${expressao} difere do gabarito do slide`);
+  if (gabarito !== undefined && gabarito !== certo) throw new Error(`SlideColumnCheck: ${expressao}: a tabela dá ${certo ? 'Certo' : 'Errado'}, o gabarito diz ${gabarito ? 'Certo' : 'Errado'}`);
   const linhas = ordemLinhas ? c.envs : undefined;
   const erros = c.differ.flatMap((d, i) =>
     d ? [`linha ${i + 1} (${c.vars.map((v) => `${v} = ${c.envs[i][v] ? 'V' : 'F'}`).join(', ')}): o slide traz ${c.given[i] ? 'V' : 'F'}, o certo é ${c.correct[i] ? 'V' : 'F'}`] : [],
@@ -38,7 +38,7 @@ export function slideColumnItem({ expressao, ultimaColuna, citacao, ordemLinhas,
       </div>
     ),
     o: ['Certo', 'Errado'],
-    a: (gabarito ?? certo) ? 0 : 1,
+    a: certo ? 0 : 1,
     why: (
       <div className={styles.bloco}>
         <span>{certo ? 'A coluna do slide está certa.' : <>A coluna correta é <code>{letras(c.correct)}</code>. Difere em: {erros.join('; ')}.</>}</span>

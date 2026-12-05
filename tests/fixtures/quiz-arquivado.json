@@ -1,0 +1,1690 @@
+[
+ {
+  "id": "prop-sort#1",
+  "q": "Priscilla é professora.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "Afirma um fato. Pode ser V ou F.",
+  "src": "Aula 01, slide 16"
+ },
+ {
+  "id": "prop-sort#2",
+  "q": "Onde você estuda Sistemas?",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma pergunta (interrogativa).",
+  "src": "Aula 01, slide 13"
+ },
+ {
+  "id": "prop-sort#3",
+  "q": "1 > 7",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "É proposição, e é F. Ser falsa não tira a condição de proposição.",
+  "src": "Aula 01, slide 16"
+ },
+ {
+  "id": "prop-sort#4",
+  "q": "Confirme as agendas dos professores.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma ordem (imperativa).",
+  "src": "Aula 01, slide 13"
+ },
+ {
+  "id": "prop-sort#5",
+  "q": "Sílvia vai ao teatro.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "Afirma um fato e dá para julgar.",
+  "src": "Aula 03, exercício 1"
+ },
+ {
+  "id": "prop-sort#6",
+  "q": "Nossa, que aula bacana!",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma exclamação (exclamativa).",
+  "src": "Aula 01, slide 13"
+ },
+ {
+  "id": "prop-sort#7",
+  "q": "O jogador de futebol.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: não tem verbo, não afirma nada (é uma expressão).",
+  "src": "Aula 03, exercício 4"
+ },
+ {
+  "id": "prop-sort#8",
+  "q": "O triplo de 15 é maior do que 10.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "Afirma algo que dá para julgar. É V.",
+  "src": "Aula 03, exercício 4"
+ },
+ {
+  "id": "prop-sort#9",
+  "q": "Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos?",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma pergunta.",
+  "src": "Aula 03, exercício 1"
+ },
+ {
+  "id": "prop-sort#10",
+  "q": "(x + y)/5 é um número inteiro.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma sentença aberta (tem x e y).",
+  "src": "Aula 03, exercício 5"
+ },
+ {
+  "id": "prop-sort#11",
+  "q": "João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "É sentença fechada: ou aconteceu ou não aconteceu.",
+  "src": "Aula 03, exercício 5"
+ },
+ {
+  "id": "prop-sort#12",
+  "q": "Ele foi o melhor jogador do mundo em 2005.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma sentença aberta (\"ele\" não diz quem é).",
+  "src": "Aula 03, exercício 5"
+ },
+ {
+  "id": "prop-sort#13",
+  "q": "O barão do Rio Branco foi um diplomata notável.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 0,
+  "why": "Sentença fechada. Para a aula, dá para julgar como V ou F.",
+  "src": "Aula 03, exercício 6"
+ },
+ {
+  "id": "prop-sort#14",
+  "q": "Preste atenção ao edital!",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: é uma ordem com exclamação.",
+  "src": "Aula 03, exercício 1"
+ },
+ {
+  "id": "prop-sort#15",
+  "q": "Um excelente livro de raciocínio lógico.",
+  "o": [
+   "Sim",
+   "Não"
+  ],
+  "a": 1,
+  "why": "Não é proposição: não tem verbo, então não é uma frase que afirma algo.",
+  "src": "Revisão, questão 01"
+ },
+ {
+  "id": "prop-q#1",
+  "q": "Na relação dada, são proposições apenas os itens:O Brasil é o país do futuro.Por que João não estuda?Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos?Preste atenção ao edital!Sílvia vai ao teatro.",
+  "o": [
+   "1 e 5",
+   "2, 3 e 4",
+   "3, 4 e 5",
+   "1, 2 e 5",
+   "2, 3, 4 e 5"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Os itens 2 e 3 são perguntas e o item 4 é uma ordem. Sobram o 1 e o 5.",
+  "src": "Aula 03, exercício 1"
+ },
+ {
+  "id": "prop-q#2",
+  "q": "Sentenças têm sujeito e predicado. Na relação, são sentenças apenas os itens:Três mais nove é igual a doze.Pelé é brasileiro.O jogador de futebol.A idade de Maria.A metade de um número.O triplo de 15 é maior do que 10.",
+  "o": [
+   "1, 2 e 6",
+   "2, 3 e 4",
+   "3, 4 e 5",
+   "1, 2, 5 e 6",
+   "2, 3, 4 e 5"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Os itens 3, 4 e 5 são expressões: não afirmam nada. Os itens 1, 2 e 6 têm sujeito e predicado.",
+  "src": "Aula 03, exercício 4"
+ },
+ {
+  "id": "prop-q#3",
+  "q": "Considere as frases. É verdade que APENAS:Ele foi o melhor jogador do mundo em 2005.(x + y)/5 é um número inteiro.João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000.",
+  "o": [
+   "I e II são sentenças abertas",
+   "I e III são sentenças abertas",
+   "II e III são sentenças abertas",
+   "I é uma sentença aberta",
+   "II é uma sentença aberta"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Em I, \"ele\" não tem dono. Em II, há x e y. A III é proposição, V ou F.",
+  "src": "Aula 03, exercício 5"
+ },
+ {
+  "id": "prop-q#4",
+  "q": "\"Entre as sentenças da lista, apenas uma delas não é uma proposição.\" Esse item está:Qual é o nome pelo qual é conhecido o Ministério das Relações Exteriores?O Palácio Itamaraty em Brasília é uma bela construção do século XIX.As quantidades de embaixadas e consulados gerais que o Itamaraty possui são, respectivamente, x e y.O barão do Rio Branco foi um diplomata notável.",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. Duas não são proposições: a I (pergunta) e a III (tem x e y).",
+  "src": "Aula 03, exercício 6"
+ },
+ {
+  "id": "prop-q#5",
+  "q": "\"Das cinco frases abaixo, quatro delas não são proposições.\" Esse item está:Que belo dia!Um excelente livro de raciocínio lógico.O jogo terminou empatado?João é professor de matemática.Escreva uma poesia.",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: CORRETO. Só a IV é proposição. A I é exclamação, a II não tem verbo, a III é pergunta e a V é ordem.",
+  "src": "Revisão, questão 01 (CESPE)"
+ },
+ {
+  "id": "con-quiz#1",
+  "q": "p: João Pessoa é a capital da Paraíba (V)q: 5 + 2 = 7 (V)Qual é o valor de p ∧ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 0,
+  "why": "V ∧ V = V. Só dá V se os dois forem V.",
+  "src": "Aula 01, slide 24"
+ },
+ {
+  "id": "con-quiz#2",
+  "q": "p: Rio de Janeiro é a capital do Brasil (F)q: 1 + 1 = 2 (V)Qual é o valor de p ∧ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "F ∧ V = F. Só dá V se os dois forem V.",
+  "src": "Aula 01, slide 24"
+ },
+ {
+  "id": "con-quiz#3",
+  "q": "p: A bola é quadrada (F)q: 1 + 1 = 3 (F)Qual é o valor de p ∨ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "F ∨ F = F. Só dá F se os dois forem F.",
+  "src": "Aula 01, slide 26"
+ },
+ {
+  "id": "con-quiz#4",
+  "q": "p: Rio de Janeiro é a capital do Brasil (F)q: 1 + 1 = 2 (V)Qual é o valor de p ∨ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 0,
+  "why": "F ∨ V = V. Só dá F se os dois forem F.",
+  "src": "Aula 01, slide 26"
+ },
+ {
+  "id": "con-quiz#5",
+  "q": "p: 2 + 2 = 4 (V)q: 1 + 1 = 3 (F)Qual é o valor de p ⊻ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 0,
+  "why": "V ⊻ F = V. Dá V se os valores forem diferentes.",
+  "src": "Aula 01, slide 29"
+ },
+ {
+  "id": "con-quiz#6",
+  "q": "p: Brasília é a capital do Brasil (V)q: 1 + 1 = 2 (V)Qual é o valor de p ⊻ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "V ⊻ V = F. Dá V se os valores forem diferentes.",
+  "src": "Aula 01, slide 29"
+ },
+ {
+  "id": "con-quiz#7",
+  "q": "p: 2 + 2 = 4 (V)q: 1 + 1 = 3 (F)Qual é o valor de p → q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "V → F = F. Só dá F se for V com F.",
+  "src": "Aula 01, slide 31"
+ },
+ {
+  "id": "con-quiz#8",
+  "q": "p: Brasília é a capital do Brasil (V)q: 1 + 1 = 2 (V)Qual é o valor de p → q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 0,
+  "why": "V → V = V. Só dá F se for V com F.",
+  "src": "Aula 01, slide 31"
+ },
+ {
+  "id": "con-quiz#9",
+  "q": "p: 2 + 2 = 4 (V)q: 1 + 1 = 3 (F)Qual é o valor de p ↔ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "V ↔ F = F. Dá V se os valores forem iguais.",
+  "src": "Aula 01, slide 33"
+ },
+ {
+  "id": "con-quiz#10",
+  "q": "p: Brasília é a capital do Brasil (V)q: 1 + 1 = 2 (V)Qual é o valor de p ↔ q?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 0,
+  "why": "V ↔ V = V. Dá V se os valores forem iguais.",
+  "src": "Aula 01, slide 33"
+ },
+ {
+  "id": "tra-q1#1",
+  "q": "Qual frase traduz p ∨ ¬q?",
+  "o": [
+   "Está quente e não está chovendo.",
+   "Se está quente, então não está chovendo.",
+   "Não está quente ou está chovendo.",
+   "Está quente ou não está chovendo."
+  ],
+  "a": 3,
+  "why": "O ¬ está só em q, e ∨ é \"ou\".",
+  "src": "Aula 02, atividade 1, item f"
+ },
+ {
+  "id": "tra-q1#2",
+  "q": "Qual frase traduz q ↔ p?",
+  "o": [
+   "Se está quente, então está chovendo.",
+   "Está chovendo ou está quente.",
+   "Está chovendo se e somente se está quente.",
+   "Se está chovendo, então está quente."
+  ],
+  "a": 2,
+  "why": "↔ é \"se e somente se\". A ordem das letras segue a frase: q primeiro.",
+  "src": "Aula 02, atividade 1, item d"
+ },
+ {
+  "id": "tra-q1#3",
+  "q": "Qual frase traduz p → ¬q?",
+  "o": [
+   "Está quente se e somente se não está chovendo.",
+   "Se está quente, então não está chovendo.",
+   "Se não está quente, então está chovendo.",
+   "Está quente e não está chovendo."
+  ],
+  "a": 1,
+  "why": "O antecedente é p e o consequente é ¬q.",
+  "src": "Aula 02, atividade 1, item e"
+ },
+ {
+  "id": "tra-q1#4",
+  "q": "Qual frase traduz ¬p ∧ ¬q?",
+  "o": [
+   "Não está quente e não está chovendo.",
+   "Não está quente ou não está chovendo.",
+   "Não é verdade que está quente e está chovendo.",
+   "Se não está quente, então não está chovendo."
+  ],
+  "a": 0,
+  "why": "Cada letra recebe o seu ¬, e ∧ é \"e\".",
+  "src": "Aula 02, atividade 1, item g"
+ },
+ {
+  "id": "tra-q1#5",
+  "q": "Qual frase traduz p ↔ ¬q?",
+  "o": [
+   "Está quente se e somente se está chovendo.",
+   "Se está quente, então não está chovendo.",
+   "Não está quente se e somente se está chovendo.",
+   "Está quente se e somente se não está chovendo."
+  ],
+  "a": 3,
+  "why": "O ¬ está só em q.",
+  "src": "Aula 02, atividade 1, item h"
+ },
+ {
+  "id": "tra-q1#6",
+  "q": "Qual frase traduz p ∧ ¬q → p?",
+  "o": [
+   "Se está quente, então não está chovendo e está quente.",
+   "Está quente e não está chovendo, ou está quente.",
+   "Se está quente e não está chovendo, então está quente.",
+   "Está quente e, se não está chovendo, está quente."
+  ],
+  "a": 2,
+  "why": "Primeiro ∧, depois →: tudo antes da seta é o antecedente.",
+  "src": "Aula 02, atividade 1, item i"
+ },
+ {
+  "id": "tra-q1#7",
+  "q": "Qual frase traduz ¬(¬p ∧ ¬q)? Aqui p: Maria é bonita e q: Carlos é feliz.",
+  "o": [
+   "Se Maria é bonita, então Carlos é feliz.",
+   "Maria é bonita ou Carlos é feliz.",
+   "Maria não é bonita e Carlos não é feliz.",
+   "Maria é bonita e Carlos é feliz."
+  ],
+  "a": 1,
+  "why": "É a negação de \"nenhum dos dois\", ou seja, \"pelo menos um\". A aula chama isso de De Morgan: ¬(¬p ∧ ¬q) ≡ p ∨ q.",
+  "src": "Aula 02, atividade 2, item c"
+ },
+ {
+  "id": "tra-q1#8",
+  "q": "Qual frase traduz q → p? Aqui p: Maria é bonita e q: Carlos é feliz.",
+  "o": [
+   "Se Carlos é feliz, então Maria é bonita.",
+   "Se Maria é bonita, então Carlos é feliz.",
+   "Carlos é feliz se e somente se Maria é bonita.",
+   "Carlos é feliz e Maria é bonita."
+  ],
+  "a": 0,
+  "why": "O antecedente é q, então a frase começa por \"Carlos é feliz\".",
+  "src": "Aula 02, atividade 2, item a"
+ },
+ {
+  "id": "tra-q2#1",
+  "q": "Renato é vascaíno e Thiago é inteligente.",
+  "o": [
+   "A ∧ B",
+   "A ∨ B",
+   "A → B",
+   "A ↔ B"
+  ],
+  "a": 0,
+  "why": "\"e\" é ∧.",
+  "src": "Aula 03, composta 1, item A"
+ },
+ {
+  "id": "tra-q2#2",
+  "q": "Se Thiago é inteligente, então Marcão é carioca.",
+  "o": [
+   "C → B",
+   "B ∧ C",
+   "B ∨ C",
+   "B → C"
+  ],
+  "a": 3,
+  "why": "O antecedente é o que vem depois do \"se\": B.",
+  "src": "Aula 03, composta 1, item B"
+ },
+ {
+  "id": "tra-q2#3",
+  "q": "Se Marcão é carioca ou Renato não é vascaíno, então Thiago é inteligente.",
+  "o": [
+   "(C ∧ ¬A) → B",
+   "(C ∨ A) → B",
+   "(C ∨ ¬A) → B",
+   "C ∨ (¬A → B)"
+  ],
+  "a": 2,
+  "why": "O \"ou\" fica antes do \"então\", dentro do antecedente. Por isso o parêntese vai em C ∨ ¬A.",
+  "src": "Aula 03, composta 1, item C"
+ },
+ {
+  "id": "tra-q2#4",
+  "q": "Ou Marcão é carioca, ou Marcão não é carioca.",
+  "o": [
+   "C ↔ ¬C",
+   "C ⊻ ¬C",
+   "C ∨ ¬C",
+   "C ∧ ¬C"
+  ],
+  "a": 1,
+  "why": "\"ou … ou\" é a disjunção exclusiva, ⊻. O slide a escreve com um v sublinhado.",
+  "src": "Aula 03, composta 1, item D"
+ },
+ {
+  "id": "tra-q2#5",
+  "q": "Renato não é vascaíno se, e somente se, Thiago não é inteligente.",
+  "o": [
+   "¬(A ↔ B)",
+   "¬A → ¬B",
+   "¬A ∧ ¬B",
+   "¬A ↔ ¬B"
+  ],
+  "a": 3,
+  "why": "Cada lado tem o seu ¬, e a ligação é ↔.",
+  "src": "Aula 03, composta 1, item E"
+ },
+ {
+  "id": "tra-q3#1",
+  "q": "Considere a proposição Paula estuda, mas não passa no concurso. Nessa proposição, o conectivo lógico é:",
+  "o": [
+   "disjunção inclusiva",
+   "conjunção",
+   "disjunção exclusiva",
+   "condicional",
+   "bicondicional"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: B. O mas funciona como e: A ∧ ¬B.",
+  "src": "Aula 03, composta 2"
+ },
+ {
+  "id": "tra-q3#2",
+  "q": "Q: Se o Estrela Futebol Clube vencer ou perder, cairá para a segunda divisão. Com A: vence, B: perde e C: cairá, Q pode ser expressa por A ∧ B → C. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. Vencer ou perder é A ∨ B. O certo é (A ∨ B) → C.",
+  "src": "Aula 03, composta 4"
+ },
+ {
+  "id": "tra-q3#3",
+  "q": "Os cartões pré-pagos são uma evolução dos cartões tradicionais, pois podem ser usados, por exemplo, pelo público jovem é equivalente a Se podem ser usados, por exemplo, pelo público jovem, então os cartões pré-pagos são uma evolução dos cartões tradicionais. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: CORRETO. O pois vale se: A, pois B é se B, então A.",
+  "src": "Aula 03, composta 5"
+ },
+ {
+  "id": "tra-q3#4",
+  "q": "Viva Mandela, viva Mandela! gritava a multidão entusiasmada estará corretamente representada na forma P ∨ Q, com P e Q proposições adequadas. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. Não é proposição: é uma exclamação, então não há o que representar.",
+  "src": "Aula 03, composta 6"
+ },
+ {
+  "id": "tra-q3#5",
+  "q": "A religião produz um cerceamento da liberdade individual e a falta de religião torna a sociedade consumista e degradada estará representada, de maneira logicamente correta, na forma P ∧ Q. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: CORRETO. São duas afirmações ligadas por e.",
+  "src": "Aula 03, composta 7"
+ },
+ {
+  "id": "tra-q3#6",
+  "q": "O perdão e a generosidade são provas de um coração amoroso estará corretamente representada na forma P ∧ Q. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADA, é proposição simples. O e liga os dois sujeitos de uma afirmação só.",
+  "src": "Aula 03, composta 8"
+ },
+ {
+  "id": "tab-quiz#1",
+  "q": "Uma tabela-verdade com 4 proposições simples tem quantas linhas?",
+  "o": [
+   "12",
+   "32",
+   "16",
+   "8"
+  ],
+  "a": 2,
+  "why": "24 = 2 × 2 × 2 × 2 = 16. A cada proposição nova, o número de linhas dobra.",
+  "src": "Aula 02, passo 1 (slide 15)"
+ },
+ {
+  "id": "tab-quiz#2",
+  "q": "Em uma tabela com p, q e r (8 linhas), qual é a coluna de r, de cima para baixo?",
+  "o": [
+   "V V F F V V F F",
+   "V V V V F F F F",
+   "F V F V F V F V",
+   "V F V F V F V F"
+  ],
+  "a": 3,
+  "why": "A última coluna alterna a cada linha. q é V V F F V V F F e p é V V V V F F F F.",
+  "src": "Aula 02, ideia do dobro (slide 17)"
+ },
+ {
+  "id": "tab-quiz#3",
+  "q": "Na tabela de (¬p) ∨ (q → r), em quantas linhas o resultado é F?",
+  "o": [
+   "1",
+   "0",
+   "2",
+   "4"
+  ],
+  "a": 0,
+  "why": "Só a linha 2: ¬p é F e q → r é F. Tudo F dá F.",
+  "src": "Aula 02, atividade 1 (slide 28)"
+ },
+ {
+  "id": "tab-quiz#4",
+  "q": "Em (¬p) ∨ (q → r), qual é o valor com p = V, q = V e r = F?",
+  "o": [
+   "V",
+   "F"
+  ],
+  "a": 1,
+  "why": "¬p = F e q → r = F. F ∨ F = F.",
+  "src": "Aula 02, atividade 1 (slide 28)"
+ },
+ {
+  "id": "valor-q#1",
+  "q": "Se \"o trabalho pode ficar prejudicado\" for F e \"há carência de recursos\" for V, então P1 (\"se há carência de recursos, então o trabalho pode ficar prejudicado\") será falsa. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: V → F dá F. V → F = F",
+  "src": "Aula 02, atividade (P1)"
+ },
+ {
+  "id": "valor-q#2",
+  "q": "Se P e Q são ambas verdadeiras, então (¬P) ∨ (¬Q) também é verdadeira. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. (¬V) ∨ (¬V) = F ∨ F = F",
+  "src": "Aula 03, tabela-verdade, item 2"
+ },
+ {
+  "id": "valor-q#3",
+  "q": "Se T é verdadeira e R é falsa, então R → (¬T) é falsa. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. Falso com qualquer coisa dá V na condicional. F → (¬V) = F → F = V",
+  "src": "Aula 03, tabela-verdade, item 3"
+ },
+ {
+  "id": "valor-q#4",
+  "q": "Se P e Q são verdadeiras e R é falsa, então (P ∧ R) → (¬Q) é verdadeira. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: CORRETO. (V ∧ F) → (¬V) = F → F = V",
+  "src": "Aula 03, tabela-verdade, item 4"
+ },
+ {
+  "id": "valor-q#5",
+  "q": "Considere as proposições:A: 3 + 3 = 6 e 4 × 2 = 8;B: 3 + 1 = 6 ou 5 × 3 = 15;C: 4 − 2 = 2 ou 6 ÷ 3 = 4.É correto afirmar que apenas uma dessas proposições é F. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. Nenhuma é falsa. A: F ∧ F = F (V e V). B: F ∨ F = F (F ou V). C: F ∨ F = F (V ou F). As três dão V.",
+  "src": "Aula 03, tabela-verdade, item 5"
+ },
+ {
+  "id": "valor-q#6",
+  "q": "Se \"Renato é pobre\" for falsa e \"Renato pratica atos violentos\" for verdadeira, então \"Renato não é pobre, mas pratica atos violentos\" será falsa. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: ERRADO. \"Mas\" vale ∧. ¬F ∧ V = V ∧ V = V",
+  "src": "Aula 03, tabela-verdade, item 6"
+ },
+ {
+  "id": "valor-q#7",
+  "q": "Se P, Q e S são proposições verdadeiras, o valor lógico de (P ∨ Q) → ¬S é:",
+  "o": [
+   "Falso.",
+   "Verdadeiro.",
+   "Duvidoso.",
+   "Incerto.",
+   "Impossível de saber."
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. (V ∨ V) → ¬V = V → F = F. Proposições sempre são V ou F, então \"duvidoso\", \"incerto\" e \"impossível de saber\" não servem.",
+  "src": "Revisão, questão 06"
+ },
+ {
+  "id": "valor-q#8",
+  "q": "A proposição (p ∧ q) → r é falsa. Os valores de p, q e r são, respectivamente:",
+  "o": [
+   "V – V – F",
+   "V – F – V",
+   "F – V – V",
+   "F – F – V",
+   "F – F – F"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Condicional falsa é V → F: r é F, e p ∧ q é V, então p e q são V.",
+  "src": "Revisão, questão 07"
+ },
+ {
+  "id": "tauto-q#1",
+  "q": "Considere a proposição: \"Ao participar de um concurso público, João será aprovado ou não será aprovado.\" Do ponto de vista lógico, ela é um exemplo de:",
+  "o": [
+   "tautologia",
+   "silogismo",
+   "contradição",
+   "equivalência"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. É \"afirmação ou negação da afirmação\": p ∨ ¬p, todas as linhas V. Com \"e\" no lugar do \"ou\", seria contradição.[TABELA:p ¬p p ∨ ¬p / V F V / F V V]",
+  "src": "Aula 04, exercício 1"
+ },
+ {
+  "id": "tauto-q#2",
+  "q": "A proposição (A ∧ B) → (A ∨ B) é uma tautologia. Esse item está:",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "(A ∧ B) → (A ∨ B) é tautologia.[TABELA:A B A ∧ B A ∨ B (A ∧ B) → (A ∨ B) / V V V V V / V F F V V / F V F V V / F F F F V]",
+  "src": "Aula 04, exercício 2"
+ },
+ {
+  "id": "tauto-q#3",
+  "q": "Complete a tabela de A → (B → A). Ela é:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "A → (B → A) é tautologia.[TABELA:A B B → A A → (B → A) / V V V V / V F V V / F V F V / F F V V]",
+  "src": "Aula 04, exercício 3"
+ },
+ {
+  "id": "tauto-q#4",
+  "q": "A última coluna de (¬A) ∨ B → ¬(A ∨ B) mostra uma:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "O slide marca ERRADO neste item. (¬A) ∨ B → ¬(A ∨ B) é contingência.[TABELA:A B ¬A (¬A) ∨ B A ∨ B ¬(A ∨ B) (¬A) ∨ B → ¬(A ∨ B) / V V F V V F F / V F F F V F V / F V V V V F F / F F V V F V V]",
+  "src": "Aula 04, exercício 4"
+ },
+ {
+  "id": "tauto-q#5",
+  "q": "A última coluna de ¬(A ∧ B) → A ∧ (¬B) mostra uma:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "O slide marca ERRADO neste item. ¬(A ∧ B) → A ∧ (¬B) é contingência.[TABELA:A B A ∧ B ¬(A ∧ B) ¬B A ∧ (¬B) ¬(A ∧ B) → A ∧ (¬B) / V V V F F F V / V F F V V V V / F V F V F F F / F F F V V F F]",
+  "src": "Aula 04, exercício 5"
+ },
+ {
+  "id": "tauto-q#6",
+  "q": "A última coluna de (¬P) ∨ (Q → R) mostra uma:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "O slide marca CERTO neste item. (¬P) ∨ (Q → R) é contingência.[TABELA:P Q R ¬P Q → R (¬P) ∨ (Q → R) / V V V F V V / V V F F F F / V F V F V V / V F F F V V / F V V V V V / F V F V F V / F F V V V V / F F F V V V]",
+  "src": "Aula 04, exercício 6"
+ },
+ {
+  "id": "tauto-q#7",
+  "q": "Considerando as alternativas, assinale a que representa uma tautologia.",
+  "o": [
+   "p ∨ q",
+   "p ∧ q",
+   "p ∧ p",
+   "p ∨ ¬p",
+   "p → q"
+  ],
+  "a": 3,
+  "why": "Gabarito do slide: D. p ∨ ¬p é afirmação ou negação. Das outras: p ∨ q é contingência; p ∧ q é contingência; p ∧ p é contingência; p → q é contingência.[TABELA:p ¬p p ∨ ¬p / V F V / F V V]",
+  "src": "Aula 04, slide 33"
+ },
+ {
+  "id": "tauto-q#8",
+  "q": "Um exemplo de tautologia é apresentado na alternativa:",
+  "o": [
+   "A prova está fácil.",
+   "João estudou para a prova do concurso público.",
+   "Porto Alegre é a capital do Rio Grande do Sul.",
+   "Maria é uma moça estudiosa.",
+   "O Brasil é um país grande."
+  ],
+  "a": 2,
+  "why": "Gabarito do slide: C. Em lógica formal, uma proposição simples é uma contingência. Questões de concurso como esta chamam de tautologia um fato que é sempre verdadeiro. Na prova, siga o gabarito da professora.",
+  "src": "Aula 04, slide 35"
+ },
+ {
+  "id": "tauto-q#9",
+  "q": "É uma tautologia, ou seja, uma proposição sempre verdadeira, a proposição mostrada na alternativa:",
+  "o": [
+   "A prova está difícil.",
+   "João é alto.",
+   "Tapejara é uma cidade bonita.",
+   "O Brasil é um país localizado na América do Sul.",
+   "Maria é alta."
+  ],
+  "a": 3,
+  "why": "Gabarito do slide: D. Em lógica formal, uma proposição simples é uma contingência. Questões de concurso como esta chamam de tautologia um fato que é sempre verdadeiro. Na prova, siga o gabarito da professora.",
+  "src": "Aula 04, slide 37"
+ },
+ {
+  "id": "tauto-q#10",
+  "q": "Complete a tabela de p ∨ q → p. Ela é:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "p ∨ q → p é contingência.[TABELA:p q p ∨ q p ∨ q → p / V V V V / V F V V / F V V F / F F F V]",
+  "src": "Aula 04, slides 39 e 40"
+ },
+ {
+  "id": "tauto-q#11",
+  "q": "Complete a tabela de p ∧ ¬(p ∨ q). Ela é:",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 1,
+  "why": "p ∧ ¬(p ∨ q) é contradição.[TABELA:p q p ∨ q ¬(p ∨ q) p ∧ ¬(p ∨ q) / V V V F F / V F V F F / F V V F F / F F F V F]",
+  "src": "Aula 04, slides 41 e 42"
+ },
+ {
+  "id": "tauto-r#1",
+  "q": "Item (a): p → (¬p → q)",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "p → (¬p → q) é tautologia.[TABELA:p q ¬p ¬p → q p → (¬p → q) / V V F V V / V F F V V / F V V V V / F F V F V]",
+  "src": "Revisão, questão 10 (a)"
+ },
+ {
+  "id": "tauto-r#2",
+  "q": "Item (b): ¬p ∨ q → (p → q)",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "¬p ∨ q → (p → q) é tautologia.[TABELA:p q ¬p ¬p ∨ q p → q ¬p ∨ q → (p → q) / V V F V V V / V F F F F V / F V V V V V / F F V V V V]",
+  "src": "Revisão, questão 10 (b)"
+ },
+ {
+  "id": "tauto-r#3",
+  "q": "Item (c): p → (q → (q → p))",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "p → (q → (q → p)) é tautologia.[TABELA:p q q → p q → (q → p) p → (q → (q → p)) / V V V V V / V F V V V / F V F F V / F F V V V]",
+  "src": "Revisão, questão 10 (c)"
+ },
+ {
+  "id": "tauto-r#4",
+  "q": "Item (d): ((p → q) ↔ q) → p",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "((p → q) ↔ q) → p é contingência.[TABELA:p q p → q (p → q) ↔ q ((p → q) ↔ q) → p / V V V V V / V F F V V / F V V V F / F F V F V]",
+  "src": "Revisão, questão 10 (d)"
+ },
+ {
+  "id": "tauto-r#5",
+  "q": "Item (e): p ∨ ¬q → (p → ¬q)",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "p ∨ ¬q → (p → ¬q) é contingência.[TABELA:p q ¬q p ∨ ¬q p → ¬q p ∨ ¬q → (p → ¬q) / V V F V F F / V F V V V V / F V F F V V / F F V V V V]",
+  "src": "Revisão, questão 10 (e)"
+ },
+ {
+  "id": "tauto-r#6",
+  "q": "Item (f): ¬p ∨ ¬q → (p → q)",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 2,
+  "why": "¬p ∨ ¬q → (p → q) é contingência.[TABELA:p q ¬p ¬q ¬p ∨ ¬q p → q ¬p ∨ ¬q → (p → q) / V V F F F V V / V F F V V F F / F V V F V V V / F F V V V V V]",
+  "src": "Revisão, questão 10 (f)"
+ },
+ {
+  "id": "tauto-r#7",
+  "q": "Item (g): p → (p ∨ q) ∨ r",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "p → (p ∨ q) ∨ r é tautologia.[TABELA:p q r p ∨ q (p ∨ q) ∨ r p → (p ∨ q) ∨ r / V V V V V V / V V F V V V / V F V V V V / V F F V V V / F V V V V V / F V F V V V / F F V F V V / F F F F F V]",
+  "src": "Revisão, questão 10 (g)"
+ },
+ {
+  "id": "tauto-r#8",
+  "q": "Item (h): p ∧ q → (p ↔ q ∨ r)",
+  "o": [
+   "Tautologia",
+   "Contradição",
+   "Contingência"
+  ],
+  "a": 0,
+  "why": "p ∧ q → (p ↔ q ∨ r) é tautologia.[TABELA:p q r p ∧ q q ∨ r p ↔ q ∨ r p ∧ q → (p ↔ q ∨ r) / V V V V V V V / V V F V V V V / V F V F V V V / V F F F F F V / F V V F V F V / F V F F V F V / F F V F V F V / F F F F F V V]",
+  "src": "Revisão, questão 10 (h)"
+ },
+ {
+  "id": "eq-q#1",
+  "q": "R: \"Mateus é bancário\". S: \"Júlio tem 1,50m\". Com base nas estruturas lógicas básicas e nas equivalências de De Morgan, analise as assertivas. É CORRETO o que se afirma em:A conjunção lógica das proposições S e R, respectivamente, corresponde a \"Júlio tem 1,50m e Mateus é bancário\".A operação lógica condicional das proposições R e S, respectivamente, corresponde a \"se Mateus é bancário, então Júlio tem 1,50m\".A proposição composta \"Mateus não é bancário e Júlio tem 1,50m\" é equivalente a ¬(R ∧ S).",
+  "o": [
+   "I, II e III",
+   "I apenas",
+   "II e III apenas",
+   "III apenas",
+   "I e II apenas"
+  ],
+  "a": 4,
+  "why": "Gabarito do slide: E. I é S ∧ R, certo. II é R → S, certo. III é errado: ¬R ∧ S e ¬(R ∧ S) não são equivalentes (veja o último cartão de De Morgan).",
+  "src": "Aula 02, slide 11"
+ },
+ {
+  "id": "eq-q#2",
+  "q": "A negação da proposição \"Antônio passa na prova ou vai ao cinema em Novo Horizonte\" é:",
+  "o": [
+   "Antônio não passa na prova.",
+   "Antônio não vai ao cinema em Novo Horizonte.",
+   "Antônio não passa na prova ou não vai ao cinema em Novo Horizonte.",
+   "Antônio não passa na prova e não vai ao cinema em Novo Horizonte.",
+   "Se Antônio passa na prova, então vai ao cinema em Novo Horizonte."
+  ],
+  "a": 3,
+  "why": "Gabarito do slide: D. Para negar uma disjunção, negue as proposições e troque o \"ou\" por \"e\": ¬(A ∨ B) ≡ ¬A ∧ ¬B.",
+  "src": "Revisão, questão 02 (FUNDATEC)"
+ },
+ {
+  "id": "eq-q#3",
+  "q": "Em lógica proposicional, a negação da conjunção e da disjunção inclusiva é feita pelas Leis de De Morgan. Considere: \"O suspeito A estava sozinho, ou o suspeito A estava com o suspeito B\". A expressão equivalente à negação lógica da proposição é:",
+  "o": [
+   "O suspeito A não estava sozinho, e o suspeito A não estava com o suspeito B",
+   "O suspeito A não estava sozinho, ou o suspeito A não estava com o suspeito B",
+   "O suspeito A estava sozinho, e o suspeito A não estava com o suspeito B",
+   "Se o suspeito A não estava sozinho, então o suspeito A estava com o suspeito B"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: a. Negação de \"ou\" vira \"e\" com as duas partes negadas: ¬(A ∨ B) ≡ ¬A ∧ ¬B.",
+  "src": "Revisão, questão 03"
+ },
+ {
+  "id": "imp-q#1",
+  "q": "Assinale a alternativa logicamente equivalente a: Se os catadores coletaram todas as latinhas, então a sacola arrebenta ou fica pesada.",
+  "o": [
+   "A) A sacola arrebenta ou fica pesada e os catadores coletaram todas as latinhas.",
+   "B) Se a sacola não arrebenta e não fica pesada, então os catadores não coletaram todas as latinhas.",
+   "C) Se a sacola arrebenta e não fica pesada, então os catadores coletaram todas as latinhas.",
+   "D) Se a sacola não arrebenta e fica pesada, então os catadores não coletaram todas as latinhas.",
+   "E) Os catadores coletaram todas as latinhas e a sacola arrebenta e fica pesada."
+  ],
+  "a": 1,
+  "why": "Resolução da página (conferida pela tabela-verdade). Gabarito: B. Com P: coletaram, Q: arrebenta, R: fica pesada, a frase é P → (Q ∨ R). A contrapositiva é ¬(Q ∨ R) → ¬P, e ¬(Q ∨ R) é ¬Q ∧ ¬R (De Morgan).",
+  "src": "Aula 05, desafio 1"
+ },
+ {
+  "id": "imp-q#2",
+  "q": "Assinale a alternativa equivalente a: Ameaça chuva e saio com capa ou, ameaça chuva e saio com guarda-chuva.",
+  "o": [
+   "A) Ameaça chuva ou não saio com capa e saio com guarda-chuva.",
+   "B) Ameaça chuva e, saio com capa ou saio com guarda-chuva.",
+   "C) Se não ameaça chuva, saio com capa e não saio com guarda-chuva.",
+   "D) Ameaça chuva ou saio com capa ou saio com guarda-chuva.",
+   "E) Não ameaça chuva e não saio com capa ou saio com guarda-chuva."
+  ],
+  "a": 1,
+  "why": "Resolução da página (conferida pela tabela-verdade). Gabarito: B. É a distributiva: (A ∧ C) ∨ (A ∧ G) ≡ A ∧ (C ∨ G). O A (ameaça chuva) aparece nos dois lados, então sai em evidência.",
+  "src": "Aula 05, desafio 2"
+ },
+ {
+  "id": "imp-q#3",
+  "q": "Considere: Se subir a montanha é difícil, então a paisagem compensa. Qual alternativa é uma equivalente lógica?",
+  "o": [
+   "A) Subir a montanha é difícil e a paisagem compensa.",
+   "B) Subir a montanha não é difícil e a paisagem não compensa.",
+   "C) Se a paisagem não compensa, então subir a montanha não é difícil.",
+   "D) Se subir a montanha é difícil, então a paisagem não compensa.",
+   "E) Subir a montanha não é difícil ou a paisagem não compensa."
+  ],
+  "a": 2,
+  "why": "Resolução da página (conferida pela tabela-verdade). Gabarito: C. É a contrapositiva ¬Q → ¬P: inverte e nega. A alternativa E parece a forma com \"ou\", mas o certo seria \"não é difícil ou a paisagem compensa\" (¬P ∨ Q).",
+  "src": "Aula 05, desafio 3"
+ },
+ {
+  "id": "imp-q#4",
+  "q": "Considere: Hélio é casado ou Luana é solteira. Uma equivalência lógica é:",
+  "o": [
+   "A) Se Hélio não é casado, então Luana é solteira.",
+   "B) Hélio e Luana são solteiros.",
+   "C) Se Hélio é solteiro, então Luana é casada.",
+   "D) Hélio e Luana são casados.",
+   "E) Se Hélio é casado, então Luana não é solteira."
+  ],
+  "a": 0,
+  "why": "Resolução da página (conferida pela tabela-verdade). Gabarito: A. Com H: Hélio é casado e L: Luana é solteira, a frase é H ∨ L. Pela forma com \"ou\", ¬H → L ≡ ¬¬H ∨ L ≡ H ∨ L: a dupla negação some.",
+  "src": "Aula 05, desafio 4"
+ },
+ {
+  "id": "imp-q#5",
+  "q": "Uma proposição equivalente de P → Q é:",
+  "o": [
+   "A) ¬Q → ¬P",
+   "B) Q → P",
+   "C) Q ∨ P",
+   "D) Q ∧ P",
+   "E) Q ↔ P"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. É a contrapositiva: inverte e nega.",
+  "src": "Revisão, questão 08 (FUNDATEC)"
+ },
+ {
+  "id": "imp-q#6",
+  "q": "Analise os itens:A proposição Se Maria contribuiu durante 35 anos, então ela terá direito ao seguro é equivalente a Se Maria não contribuiu durante 35 anos, então ela não terá direito ao seguro.Se a afirmativa todos os beija-flores voam rapidamente for considerada falsa, então algum beija-flor não voa rapidamente tem de ser considerada verdadeira.Ele é um ótimo ator é uma proposição lógica simples.",
+  "o": [
+   "A) Apenas em I.",
+   "B) Apenas em II.",
+   "C) Apenas em III.",
+   "D) Apenas em I e II.",
+   "E) Apenas em I e III."
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: B. O item I está errado: a equivalência seria \"Se Maria não tiver direito ao seguro, então ela não contribuiu durante 35 anos\" (¬Q → ¬P, não ¬P → ¬Q). O item II está certo: nega-se o \"todo\" com o \"existe\" e nega-se a situação. O item III está errado: é uma sentença aberta, não uma proposição.",
+  "src": "Revisão, questão 09 (CESPE)"
+ },
+ {
+  "id": "rev-q#1",
+  "q": "Das cinco frases abaixo, quatro delas não são proposições. Esse item está:Que belo dia!Um excelente livro de raciocínio lógico.O jogo terminou empatado?João é professor de matemática.Escreva uma poesia.",
+  "o": [
+   "Certo",
+   "Errado"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: CORRETO. I é exclamativa, II não tem verbo (não afirma nada), III é interrogativa e V é imperativa. Só a IV é proposição.",
+  "src": "Revisão, questão 01 (CESPE)"
+ },
+ {
+  "id": "rev-q#2",
+  "q": "A negação da proposição Antônio passa na prova ou vai ao cinema em Novo Horizonte é:",
+  "o": [
+   "A) Antônio não passa na prova.",
+   "B) Antônio não vai ao cinema em Novo Horizonte.",
+   "C) Antônio não passa na prova ou não vai ao cinema em Novo Horizonte.",
+   "D) Antônio não passa na prova e não vai ao cinema em Novo Horizonte.",
+   "E) Se Antônio passa na prova, então vai ao cinema em Novo Horizonte."
+  ],
+  "a": 3,
+  "why": "Gabarito do slide: D. Pelas leis de De Morgan, para negar uma disjunção negamos as proposições e trocamos o \"ou\" por \"e\": ¬(A ∨ B) ≡ ¬A ∧ ¬B.",
+  "src": "Revisão, questão 02 (FUNDATEC)"
+ },
+ {
+  "id": "rev-q#3",
+  "q": "Considere a proposição composta O suspeito A estava sozinho, ou o suspeito A estava com o suspeito B. Qual expressão é equivalente à negação lógica dela?",
+  "o": [
+   "a) O suspeito A não estava sozinho, e o suspeito A não estava com o suspeito B",
+   "b) O suspeito A não estava sozinho, ou suspeito A não estava com o suspeito B",
+   "c) O suspeito A estava sozinho, e o suspeito A não estava com o suspeito B",
+   "d) Se o suspeito A não estava sozinho, então o suspeito A estava com o suspeito B"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: a. É De Morgan de novo: ¬(A ∨ B) ≡ ¬A ∧ ¬B. Nega as duas partes e troca \"ou\" por \"e\".",
+  "src": "Revisão, questão 03"
+ },
+ {
+  "id": "rev-q#4",
+  "q": "Se P, Q, R e S são proposições simples, o número de linhas da tabela-verdade de (P ∨ Q) ↔ (¬R ∨ S) é:",
+  "o": [
+   "A) 4",
+   "B) 8",
+   "C) 16",
+   "D) 32",
+   "E) 64"
+  ],
+  "a": 2,
+  "why": "Gabarito do slide: C. São 4 proposições simples distintas, então são 2⁴ = 16 linhas.",
+  "src": "Revisão, questão 04 (FUNDATEC)"
+ },
+ {
+  "id": "rev-q#5",
+  "q": "Observe a tabela-verdade parcialmente preenchida. Para preencher os espaços em branco, serão usados:[TABELA:p q ¬p ¬q ¬p → ¬q / V V ? F V / V F F ? ? / F V ? F ? / F F V V V]",
+  "o": [
+   "A) 1 valor lógico V e 4 valores lógicos F.",
+   "B) 2 valores lógicos V e 3 valores lógicos F.",
+   "C) 3 valores lógicos V e 2 valores lógicos F.",
+   "D) 4 valores lógicos V e 1 valor lógico F.",
+   "E) Apenas 5 valores lógicos V."
+  ],
+  "a": 2,
+  "why": "Gabarito do slide: C. A negação troca o valor lógico, e na condicional o único caso F é V → F. Tabela completa:[TABELA:p q ¬p ¬q ¬p → ¬q / V V F F V / V F F V V / F V V F F / F F V V V]Os cinco espaços recebem F, V, V, V, F: três V e dois F.",
+  "src": "Revisão, questão 05 (Fund. La Salle)"
+ },
+ {
+  "id": "rev-q#6",
+  "q": "Se P, Q e S são proposições verdadeiras, o valor lógico de (P ∨ Q) → ¬S é:",
+  "o": [
+   "A) Falso.",
+   "B) Verdadeiro.",
+   "C) Duvidoso.",
+   "D) Incerto.",
+   "E) Impossível de saber."
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Se P e Q são V, então P ∨ Q é V. Como S é V, ¬S é F. Fica V → F, que dá F: (V ∨ V) → ¬V · V → F · F. As alternativas C, D e E não fazem sentido: proposição é sempre V ou F.",
+  "src": "Revisão, questão 06 (FUNDATEC)"
+ },
+ {
+  "id": "rev-q#7",
+  "q": "A proposição composta (p ∧ q) → r é falsa. Os valores lógicos de p, q e r são, respectivamente:",
+  "o": [
+   "A) V – V – F",
+   "B) V – F – V",
+   "C) F – V – V",
+   "D) F – F – V",
+   "E) F – F – F"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. Condicional falsa: o que vem antes é V e o que vem depois é F. Logo r é F. Como p ∧ q precisa ser V, obrigatoriamente p e q são V.",
+  "src": "Revisão, questão 07 (Fund. La Salle)"
+ },
+ {
+  "id": "rev-q#8",
+  "q": "Uma proposição equivalente de P → Q é:",
+  "o": [
+   "A) ¬Q → ¬P",
+   "B) Q → P",
+   "C) Q ∨ P",
+   "D) Q ∧ P",
+   "E) Q ↔ P"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: A. É a contrapositiva: inverte e nega. Q → P é outra coisa, e a tabela-verdade mostra a diferença na parte 8.",
+  "src": "Revisão, questão 08 (FUNDATEC)"
+ },
+ {
+  "id": "rev-q#9",
+  "q": "Analise os itens:A proposição Se Maria contribuiu durante 35 anos, então ela terá direito ao seguro é equivalente a Se Maria não contribuiu durante 35 anos, então ela não terá direito ao seguro.Se a afirmativa todos os beija-flores voam rapidamente for considerada falsa, então algum beija-flor não voa rapidamente tem de ser considerada verdadeira.Ele é um ótimo ator é uma proposição lógica simples.",
+  "o": [
+   "A) Apenas em I.",
+   "B) Apenas em II.",
+   "C) Apenas em III.",
+   "D) Apenas em I e II.",
+   "E) Apenas em I e III."
+  ],
+  "a": 1,
+  "why": "Gabarito do slide: B. O item I está errado: a equivalência seria \"Se Maria não tiver direito ao seguro, então ela não contribuiu durante 35 anos\". O item II está correto: negamos o \"todo\" com o \"existe\" e negamos a situação. O item III está errado: é uma sentença aberta, não uma proposição.",
+  "src": "Revisão, questão 09 (CESPE)"
+ },
+ {
+  "id": "rev-q#10",
+  "q": "Quais das proposições são tautologias? As outras são contingentes ou contradições.p → (¬p → q)¬p ∨ q → (p → q)p → (q → (q → p))((p → q) ↔ q) → pp ∨ ¬q → (p → ¬q)¬p ∨ ¬q → (p → q)p → (p ∨ q) ∨ rp ∧ q → (p ↔ q ∨ r)",
+  "o": [
+   "(a), (b), (c), (g), (h) são tautologias e (d), (e), (f) são contingentes",
+   "Todas são tautologias",
+   "(d), (e), (f) são tautologias e as demais são contingentes",
+   "(a), (b), (c) são tautologias e as demais são contradições",
+   "Nenhuma é tautologia: todas são contingentes"
+  ],
+  "a": 0,
+  "why": "Gabarito do slide: (a), (b), (c), (g), (h) tautológicas e (d), (e), (f) contingentes. Conferido pela tabela-verdade, uma por uma:(a) p → (¬p → q): tautologia(b) ¬p ∨ q → (p → q): tautologia(c) p → (q → (q → p)): tautologia(d) ((p → q) ↔ q) → p: contingência(e) p ∨ ¬q → (p → ¬q): contingência(f) ¬p ∨ ¬q → (p → q): contingência(g) p → (p ∨ q) ∨ r: tautologia(h) p ∧ q → (p ↔ q ∨ r): tautologia",
+  "src": "Revisão, questão 10"
+ },
+ {
+  "id": "q-bits#1",
+  "q": "1 · 0 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "Produto é multiplicação: 1 × 0 = 0.",
+  "src": null
+ },
+ {
+  "id": "q-bits#2",
+  "q": "1 + 1 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "A soma lógica pergunta \"pelo menos um é 1?\". Sim. O máximo é 1.",
+  "src": null
+ },
+ {
+  "id": "q-bits#3",
+  "q": "0 + 0 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "Nenhum valor é 1, então a soma dá 0.",
+  "src": null
+ },
+ {
+  "id": "q-bits#4",
+  "q": "¬1 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "A barra inverte: 1 vira 0.",
+  "src": null
+ },
+ {
+  "id": "q-bits#5",
+  "q": "1 + 0 · 0 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "Primeiro o ·: 0·0 = 0. Depois 1 + 0 = 1.",
+  "src": null
+ },
+ {
+  "id": "q-bits#6",
+  "q": "¬(0 + 0) = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "Primeiro a conta debaixo da barra: 0+0 = 0. Depois a barra inverte: 1.",
+  "src": null
+ },
+ {
+  "id": "q-ex#1",
+  "q": "Exemplo 1: A=0, B=1, C=1.S = A · B + C = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "Primeiro A·B = 0·1 = 0. Depois 0 + C = 0 + 1 = 1.",
+  "src": null
+ },
+ {
+  "id": "q-ex#2",
+  "q": "Exemplo 2: A=0, B=1, C=1, D=1.S = (A + B) · (C + D) = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "(A+B) = 0+1 = 1. (C+D) = 1+1 = 1. Depois 1·1 = 1.",
+  "src": null
+ },
+ {
+  "id": "q-ex#3",
+  "q": "Exemplo 3: A=0, B=1.S = A + ¬B = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "A barra inverte B: ¬1 = 0. Depois A + 0 = 0 + 0 = 0.",
+  "src": null
+ },
+ {
+  "id": "q-gate#1",
+  "q": "AB = 001AB = 011AB = 101AB = 110Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 2,
+  "why": "É a NAND. Dá 0 só quando todas as entradas são 1.",
+  "src": null
+ },
+ {
+  "id": "q-gate#2",
+  "q": "AB = 000AB = 011AB = 101AB = 110Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 4,
+  "why": "É a XOR. Dá 1 quando as entradas são diferentes.",
+  "src": null
+ },
+ {
+  "id": "q-gate#3",
+  "q": "AB = 000AB = 011AB = 101AB = 111Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 1,
+  "why": "É a OR. Dá 1 quando pelo menos uma entrada é 1.",
+  "src": null
+ },
+ {
+  "id": "q-gate#4",
+  "q": "AB = 001AB = 010AB = 100AB = 110Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 3,
+  "why": "É a NOR. Dá 1 só quando todas as entradas são 0.",
+  "src": null
+ },
+ {
+  "id": "q-gate#5",
+  "q": "AB = 000AB = 010AB = 100AB = 111Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 0,
+  "why": "É a AND. Dá 1 só quando todas as entradas são 1.",
+  "src": null
+ },
+ {
+  "id": "q-gate#6",
+  "q": "AB = 001AB = 010AB = 100AB = 111Qual porta dá essa saída?",
+  "o": [
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR",
+   "XNOR"
+  ],
+  "a": 5,
+  "why": "É a XNOR. Dá 1 quando as entradas são iguais.",
+  "src": null
+ },
+ {
+  "id": "q-dm#1",
+  "q": "Pela lei de De Morgan, ¬((A + B)) = ?",
+  "o": [
+   "¬A + ¬B",
+   "¬A · ¬B",
+   "A · B"
+  ],
+  "a": 1,
+  "why": "A barra quebra e o + vira ·.",
+  "src": null
+ },
+ {
+  "id": "q-dm#2",
+  "q": "¬A + ¬B é igual a qual porta?",
+  "o": [
+   "NAND",
+   "NOR",
+   "AND"
+  ],
+  "a": 0,
+  "why": "Faça o caminho de volta: junte as barras e troque o + por ·. Fica ¬((A · B)), que é a NAND.",
+  "src": null
+ },
+ {
+  "id": "q-dm#3",
+  "q": "Exercício em sala 04: S = ¬(((A + B) + (C · D))).Quebre a barra grande. O que fica?",
+  "o": [
+   "(A + B) · (C · D)",
+   "(A + B) + (C · D)",
+   "¬((A + B)) · ¬((C · D))"
+  ],
+  "a": 0,
+  "why": "A barra grande quebra e o + do meio vira ·. Cada pedaço fica com duas barras, e duas barras se cancelam.",
+  "src": null
+ },
+ {
+  "id": "q-dm#4",
+  "q": "Com A=1 e B=0, quanto dá ¬A · ¬B?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "¬A = 0 e ¬B = 1. Então 0·1 = 0. Já ¬((A · B)) dá 1. Por isso quebrar a barra sem trocar o sinal dá errado.",
+  "src": null
+ },
+ {
+  "id": "q-k#1",
+  "q": "A\\B0¬B1B0¬A1A00102131Qual é a forma mais simples?",
+  "o": [
+   "A",
+   "B",
+   "A · B"
+  ],
+  "a": 0,
+  "why": "Grupo de 2:A fica 1→AB muda→sai",
+  "src": null
+ },
+ {
+  "id": "q-k#2",
+  "q": "A\\BC00011110010110302141507061Qual é a forma mais simples?",
+  "o": [
+   "C",
+   "¬C",
+   "¬A · ¬C"
+  ],
+  "a": 1,
+  "why": "Grupo de 4:A muda→saiB muda→saiC fica 0→¬C",
+  "src": null
+ },
+ {
+  "id": "q-k#3",
+  "q": "AB\\CD000111100001111001103021405070601201301501408190110101Qual é a forma mais simples?",
+  "o": [
+   "¬B",
+   "B · D",
+   "¬B · ¬D"
+  ],
+  "a": 2,
+  "why": "Grupo de 4:A muda→saiB fica 0→¬BC muda→saiD fica 0→¬D",
+  "src": null
+ },
+ {
+  "id": "q-k#4",
+  "q": "A\\BC00011110010010312040507161Qual é a forma mais simples?",
+  "o": [
+   "B · C + A · B",
+   "A · B · C",
+   "B"
+  ],
+  "a": 0,
+  "why": "Grupo de 2:A muda→saiB fica 1→BC fica 1→C Grupo de 2:A fica 1→AB fica 1→BC muda→sai",
+  "src": null
+ },
+ {
+  "id": "q-k#5",
+  "q": "A\\BC00011110010011302041517161Quantos grupos tem este mapa, usando os maiores grupos possíveis?",
+  "o": [
+   "1",
+   "2",
+   "3"
+  ],
+  "a": 1,
+  "why": "Um quarteto na linha de baixo (A) e um par na coluna 01 (!B·C). A célula 101 fica nos dois.",
+  "src": null
+ },
+ {
+  "id": "q-k#6",
+  "q": "AB\\CD000111100001111000103120415170601201301511408191111101Qual é o termo do grupo laranja?",
+  "o": [
+   "¬B · C · D",
+   "A · ¬B",
+   "A · C · D"
+  ],
+  "a": 0,
+  "why": "A muda→saiB fica 0→¬BC fica 1→CD fica 1→D Esse grupo dá a volta de cima para baixo.",
+  "src": null
+ },
+ {
+  "id": "q-k#7",
+  "q": "A linha 110 da tabela-verdade tem S = 1. Em qual célula do mapa de 3 variáveis vai esse 1?",
+  "o": [
+   "linha A = 1, coluna 10",
+   "linha A = 1, coluna 11",
+   "linha A = 0, coluna 10"
+  ],
+  "a": 0,
+  "why": "A=1 escolhe a linha de baixo, e BC=10 escolhe a coluna 10, que é a última, depois da 11.",
+  "src": null
+ },
+ {
+  "id": "quiz q3a#1",
+  "q": "Qual porta gera a saída F?",
+  "o": [
+   "XOR",
+   "OU",
+   "E"
+  ],
+  "a": 0,
+  "why": "O ⊕ fica fora dos parênteses. Ele é a última conta, então a porta da saída é a XOR.",
+  "src": null
+ },
+ {
+  "id": "quiz q3a#2",
+  "q": "Quantas portas NÃO o circuito precisa?",
+  "o": [
+   "1",
+   "2",
+   "3"
+  ],
+  "a": 1,
+  "why": "Há duas barras, uma sobre B e outra sobre C. Cada barra sobre uma letra é uma porta NÃO.",
+  "src": null
+ },
+ {
+  "id": "quiz q3a#3",
+  "q": "E quantas portas E?",
+  "o": [
+   "1",
+   "2",
+   "3"
+  ],
+  "a": 1,
+  "why": "Uma para A · ¬B e outra para A·B.",
+  "src": null
+ },
+ {
+  "id": "q-sim#1",
+  "q": "1 + 1 = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "Na soma lógica, o máximo é 1.",
+  "src": null
+ },
+ {
+  "id": "q-sim#2",
+  "q": "Porta NAND com A=1 e B=1. S = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "A NAND só dá 0 quando todas as entradas são 1.",
+  "src": null
+ },
+ {
+  "id": "q-sim#3",
+  "q": "Porta XOR com A=1 e B=0. S = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 1,
+  "why": "As entradas são diferentes, então a XOR dá 1.",
+  "src": null
+ },
+ {
+  "id": "q-sim#4",
+  "q": "AB\\CD000111100001111000103120415170601201301511408191111101Neste mapa, as células 0011 e 1011 formam um grupo que dá a volta de cima para baixo. Qual termo ele gera?",
+  "o": [
+   "¬B · C · D",
+   "A · C · D",
+   "B · C · D"
+  ],
+  "a": 0,
+  "why": "Nas duas células, B=0, C=1 e D=1. O A muda e sai. Sobra !B·C·D.",
+  "src": null
+ },
+ {
+  "id": "q-sim#5",
+  "q": "¬((A · B)) = ?",
+  "o": [
+   "¬A · ¬B",
+   "¬A + ¬B",
+   "A + B"
+  ],
+  "a": 1,
+  "why": "De Morgan: a barra quebra e o · vira +.",
+  "src": null
+ },
+ {
+  "id": "q-sim#6",
+  "q": "A\\B0¬B1B0¬A1A00112130Mapa de 2 variáveis, com 1 só nas células 01 e 10. Qual é a forma mais simples?",
+  "o": [
+   "A + B",
+   "¬A · B + A · ¬B",
+   "A · B"
+  ],
+  "a": 1,
+  "why": "Os dois 1 estão na diagonal, e na diagonal nada simplifica. Esta é a tabela da XOR: A ⊕ B.",
+  "src": null
+ },
+ {
+  "id": "q-sim#7",
+  "q": "Em S = A + B · C, qual porta gera a saída?",
+  "o": [
+   "OU",
+   "E",
+   "NÃO"
+  ],
+  "a": 0,
+  "why": "O · vem antes do +. O + é a última conta, então a porta da saída é a OU.",
+  "src": null
+ },
+ {
+  "id": "q-sim#8",
+  "q": "Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?",
+  "o": [
+   "00 01 10 11",
+   "00 01 11 10",
+   "00 11 01 10"
+  ],
+  "a": 1,
+  "why": "Vizinhos mudam só um bit: 00 → 01 → 11 → 10.",
+  "src": null
+ },
+ {
+  "id": "q-sim#9",
+  "q": "Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?",
+  "o": [
+   "1",
+   "2",
+   "3"
+  ],
+  "a": 0,
+  "why": "Um grupo de 4 apaga 2 letras. Sobra 3 − 2 = 1 letra.",
+  "src": null
+ },
+ {
+  "id": "q-sim#10",
+  "q": "Exemplo 4 dos slides: A=0, B=1, C=0, D=1.S = ¬(((A + B) + (C · D))) = ?",
+  "o": [
+   "0",
+   "1"
+  ],
+  "a": 0,
+  "why": "A+B = 1, e a NOR dá 0. C·D = 0, e a NAND dá 1. Depois 0 + 1 = 1, e a barra grande inverte: 0.",
+  "src": null
+ }
+]

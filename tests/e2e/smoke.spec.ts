@@ -38,3 +38,31 @@ for (const route of routes(dist)) {
     }
   }
 }
+
+// client:visible islands hydrate only once scrolled into view. Astro removes the `ssr` attribute of an
+// <astro-island> when it hydrates, so after scrolling the whole page none may keep it, and none may be empty.
+// One viewport and theme per route: hydration does not depend on them.
+for (const route of routes(dist)) {
+  test(`${route} hidrata todas as ilhas`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    await page.evaluate(async () => {
+      // islands inside a closed <details> are never visible, so open them first
+      document.querySelectorAll('details').forEach((d) => (d.open = true));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.6) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      scrollTo(0, document.documentElement.scrollHeight);
+    });
+    await expect.poll(() => page.locator('astro-island[ssr]').count(), { timeout: 10_000 }).toBe(0);
+    const vazias = await page.evaluate(() =>
+      [...document.querySelectorAll('astro-island')].filter((i) => i.innerHTML.trim() === '').map((i) => i.getAttribute('component-export')),
+    );
+    expect(vazias).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

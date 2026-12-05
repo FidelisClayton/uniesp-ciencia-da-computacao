@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { SlideColumnCheck } from './SlideColumnCheck';
+import { SlideColumnCheck, slideColumnItem } from './SlideColumnCheck';
 
 const ex3 = { expressao: 'A → (B → A)', ultimaColuna: 'VVVF', citacao: 'Aula 04, exercício 3', ordemLinhas: [[1, 1], [1, 0], [0, 0], [0, 1]] as (0 | 1)[][] };
 
@@ -26,4 +26,12 @@ test('Aula 04, exercício 6: a column that matches the table is Certo', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Certo' }));
   expect(screen.getByText('Você acertou.')).toBeInTheDocument();
   expect(screen.getByText('A coluna do slide está certa.')).toBeInTheDocument();
+});
+
+test('a gabarito that disagrees with the computed table throws, in the component and in the item', () => {
+  const ruim = { expressao: '(¬P) ∨ (Q → R)', ultimaColuna: 'VFVVVVVV', citacao: 'Aula 04, exercício 6', gabarito: false };
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  expect(() => render(<SlideColumnCheck {...ruim} />)).toThrow(/gabarito diz Errado/);
+  expect(() => slideColumnItem(ruim)).toThrow(/gabarito diz Errado/);
+  expect(() => slideColumnItem({ ...ruim, gabarito: true })).not.toThrow();
 });

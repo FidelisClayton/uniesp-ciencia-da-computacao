@@ -1,18 +1,23 @@
 import { readFileSync } from 'node:fs';
 import { builtHtml } from './helpers';
 
-/** Left-out items of AGENTS.md ("Content principles"). Later tasks extend this list. */
-export const PROIBIDOS: RegExp[] = [
-  /\b20\d\d\.[12]\b/,
-  /reposi[cç][aã]o/i,
-  /avalia[cç][aã]o\s*0?\d/i,
-  /classroom\.google/i,
-  /n[aã]o foi dado em sala/i,
-  /ca(i|ir) na prova/i,
-  /\bprova\s*[12]\b/i,
-  /\bunid(ade|\.)?\s*1\b/i,
-  /\bem \d+ dias\b/i,
+/** Left-out items of AGENTS.md ("Content principles"), each with a known-bad sample. Later tasks extend this list. */
+const PROIBIDOS_COM_AMOSTRA: [RegExp, string][] = [
+  [/\b20\d\d\.[12]\b/, 'Semestre 2026.2'],
+  [/reposi[cç][aã]o/i, 'Prova de Reposição'],
+  [/avalia[cç][aã]o\s*0?\d/i, 'Avaliação 02'],
+  [/classroom\.google/i, 'https://classroom.google.com/c/abc'],
+  [/n[aã]o foi dado em sala/i, 'Isso não foi dado em sala'],
+  [/ca(i|ir) na prova/i, 'Como cai na prova'],
+  [/\bprova\s*[12]\b/i, 'Prova 2'],
+  [/\bunid(ade|\.)?\s*1\b/i, 'Revisão da unidade 1'],
+  [/\bem \d+ dias\b/i, 'Falta pouco: em 6 dias'],
 ];
+export const PROIBIDOS: RegExp[] = PROIBIDOS_COM_AMOSTRA.map(([re]) => re);
+
+test.each(PROIBIDOS_COM_AMOSTRA)('o padrão %s acha a sua amostra ruim', (re, amostra) => {
+  expect(re.test(amostra)).toBe(true);
+});
 
 // Visible text only: scripts carry serialized props, styles carry nothing of interest.
 const texto = (html: string) =>

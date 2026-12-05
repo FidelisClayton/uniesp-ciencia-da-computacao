@@ -12,7 +12,7 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'node', environment: 'node', include: ['src/**/*.test.ts'] },
+        test: { name: 'node', environment: 'node', include: ['src/**/*.test.ts', 'tests/paridade.test.ts'] },
       },
       {
         extends: true,
@@ -26,7 +26,7 @@ export default defineConfig({
       // run against dist/: `pnpm test:dist`, after `pnpm build`
       {
         extends: true,
-        test: { name: 'dist', environment: 'node', include: ['tests/*.test.ts'] },
+        test: { name: 'dist', environment: 'node', include: ['tests/*.test.ts'], exclude: ['tests/paridade.test.ts'] },
       },
     ],
   },
