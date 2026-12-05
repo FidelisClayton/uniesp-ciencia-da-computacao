@@ -20,8 +20,18 @@ test.each(PROIBIDOS_COM_AMOSTRA)('o padrão %s acha a sua amostra ruim', (re, am
 });
 
 // Visible text only: scripts carry serialized props, styles carry nothing of interest.
+// A block boundary becomes ¶, so a heading never runs into the next element ("Golfo de avaliação" + stage "6").
 const texto = (html: string) =>
-  html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<\/(h[1-6]|p|li|td|th|div|button|figcaption)>/g, ' ¶ ')
+    .replace(/<[^>]+>/g, ' ');
+
+test('limite de bloco separa título e número, sem esconder o rótulo de prova', () => {
+  const re = /avalia[cç][aã]o\s*0?\d/i;
+  expect(re.test(texto('<h3>Golfo de avaliação</h3><button><span>6</span>Avaliação do estado</button>'))).toBe(false);
+  expect(re.test(texto('<p>Avaliação <b>02</b></p>'))).toBe(true);
+});
 
 const arquivos = builtHtml();
 

@@ -15,14 +15,11 @@ secoes:
   - { id: artefatos, titulo: Artefatos, resumo: O que são e suas quatro dimensões }
   - { id: heuristicas, titulo: Heurísticas de Nielsen, resumo: Dez princípios de usabilidade }
 visuais_pendentes:
-  - trecho: "Diagrama do MEX: indivíduo, artefatos, interações, atividades, contexto e momentos"
-    slide: 8
-    motivo: "O diagrama mostra camadas concêntricas e setas. Um diagrama interativo mostraria como os elementos se relacionam e quais se controlam."
   - trecho: "Quatro dimensões de um artefato"
     slide: 10
     motivo: "A matriz 2 por 2 posiciona cada dimensão entre dois rótulos de apelo. Ver a matriz ajuda a entender os eixos."
 ---
-import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+import { Secao, Callout, Reveal, Termo, DiagramaMex } from '@/materias/interacao-humano-computador/mdx';
 
 <Secao id="dados" titulo="Ferramentas de analytics transformam cliques em decisões">
 
@@ -96,6 +93,8 @@ O <Termo t="MEX">MEX</Termo> chama suas variáveis de **elementos**. São seis:
 | <Termo t="Artefatos">Artefatos</Termo> | Celular, janela de computador e controle de videogame, à direita |
 | <Termo t="Interação">Interação</Termo> | Seta de duas pontas entre o indivíduo e os artefatos ("INTERAÇÕES") |
 | <Termo t="Momentos">Momentos</Termo> | Camada "MOMENTOS" da esfera |
+
+<DiagramaMex client:visible controlavel />
 
 Artefatos e interação são os elementos **mais prováveis de se controlar**, pois tratam-se das coisas que nós desenvolvemos.
 

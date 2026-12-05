@@ -20,9 +20,6 @@ secoes:
   - { id: mex-dinamicos, titulo: Interação e momentos, resumo: Estímulos e o tempo da experiência }
   - { id: processo-interfaces, titulo: Processo de desenvolvimento de interfaces, resumo: Analisar e projetar, fazer, avaliar }
 visuais_pendentes:
-  - trecho: Diagrama do MEX com indivíduo, interações, artefatos e as camadas contexto, atividades e momentos
-    slide: 19
-    motivo: O diagrama mostra como as camadas envolvem a interação entre indivíduo e artefatos; uma lista dos seis elementos não mostra essa relação de camadas.
   - trecho: Setas de retorno do modelo cascata e voltas crescentes do modelo espiral
     slide: 11
     motivo: Ver a seta que volta de Teste para Requisitos, e a espiral que cruza os quatro quadrantes a cada volta, mostra a diferença entre linear e iterativo melhor do que o texto.
@@ -30,7 +27,7 @@ visuais_pendentes:
     slide: 27
     motivo: O ciclo só faz sentido ao ver que cada passo volta ao primeiro até o produto final.
 ---
-import { Secao, Callout, Termo } from '@/materias/interacao-humano-computador/mdx';
+import { Secao, Callout, Termo, DiagramaMex } from '@/materias/interacao-humano-computador/mdx';
 
 <Secao id="engenharia-software" titulo="A engenharia de software organiza o desenvolvimento, e a IHC garante que o sistema seja fácil de usar">
 
@@ -257,6 +254,10 @@ O <Termo t="MEX">MEX</Termo> (Modelo Genérico de Experiência do Usuário) foi 
 | <Termo t="Artefatos">Artefatos</Termo> | Elementos que preenchem o ambiente e são relevantes para a experiência |
 | <Termo t="Interação">Interação</Termo> | Constante troca de estímulos que define como os artefatos se relacionam |
 | <Termo t="Momentos">Momentos</Termo> | Como a experiência é afetada em função do transcorrer do tempo |
+
+<DiagramaMex client:visible />
+
+Aula 08, slides 19 a 25.
 
 Fonte do modelo, citada no slide: Carvalho, C. R. M. "MEX – Um Modelo Genérico para o Estudo das Experiências dos Usuários com Produtos Interativos".
 

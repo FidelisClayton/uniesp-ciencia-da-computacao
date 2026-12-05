@@ -1,0 +1,54 @@
+.wrap { display: grid; gap: 14px; max-width: 560px; }
+.svg { width: 100%; height: auto; display: block; touch-action: manipulation; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.svg text { font: 600 10px system-ui, sans-serif; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.svg .sm { font-size: 8.5px; }
+.hit { cursor: pointer; }
+.hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.shape { stroke: var(--line); stroke-width: 1; }
+.ctx { fill: color-mix(in oklch, var(--accent) 16%, var(--card)); }
+.act { fill: color-mix(in oklch, var(--accent) 12%, color-mix(in oklch, var(--ok) 18%, var(--card))); }
+.mom { fill: color-mix(in oklch, var(--ok) 30%, var(--card)); }
+.core { fill: var(--card); pointer-events: none; }
+.halo { fill: transparent; stroke: none; }
+.sel .shape { stroke: var(--accent); stroke-width: 3; }
+.sel .halo { stroke: var(--accent); stroke-width: 3; }
+.ctl .halo { stroke: var(--warn); stroke-width: 3; }
+.ico { fill: none; stroke: var(--ink2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ind { stroke: var(--danger); fill: var(--danger); }
+.arrow { stroke: var(--warn); stroke-width: 3; fill: none; }
+.big { fill: none; stroke: var(--ok); stroke-width: 5; opacity: .6; pointer-events: none; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; color: var(--ink); }
+.panel p { margin: 0; }
+.title { margin: 0; font-size: 1.05rem; }
+.def { color: var(--ink); }
+.cite { color: var(--ink2); font-size: .85rem; }
+.row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--accent); }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 20px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hit { transition: opacity .3s var(--ease); }
+  .shape, .halo { transition: stroke .2s var(--ease); }
+  @starting-style { .hit { opacity: 0; } }
+}

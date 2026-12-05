@@ -12,3 +12,6 @@ export { Reveal } from '@/components/Reveal/Reveal';
 export { Burst } from '@/components/Burst/Burst';
 export { Quiz } from '@/components/Quiz/Quiz';
 export { default as Termo } from '@/components/Termo/Termo.astro';
+export { CicloDaAcao } from './components/CicloDaAcao/CicloDaAcao';
+export { PadroesDeMenu } from './components/PadroesDeMenu/PadroesDeMenu';
+export { DiagramaMex } from './components/DiagramaMex/DiagramaMex';

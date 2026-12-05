@@ -19,10 +19,9 @@ secoes:
   - { id: atalhos, titulo: Atalhos, resumo: Teclas para usuários experientes }
   - { id: avaliando, titulo: Avaliando elementos de interface, resumo: Comparar um sistema bom e um ruim }
 visuais_pendentes:
-  - { trecho: "Padrões de menu: hambúrguer, barra de rolagem horizontal, tab bar, botão flutuante e menu em tela cheia", slide: 12, motivo: "O aluno só entende cada padrão ao ver como ele aparece na tela; texto e tabela não mostram a forma." }
   - { trecho: "Telas de arrastar e soltar e de assistentes passo a passo", slide: 16, motivo: "Mostrar a ação de arrastar e o avanço por etapas ajuda a ver o feedback imediato e a ordem fixa." }
 ---
-import { Secao, Callout, Termo } from '@/materias/interacao-humano-computador/mdx';
+import { Secao, Callout, Termo, PadroesDeMenu } from '@/materias/interacao-humano-computador/mdx';
 
 <Secao id="interface-interacao" titulo="A interface liga os sistemas; a interação é a comunicação entre usuário e sistema">
 
@@ -124,6 +123,8 @@ O sistema apresenta **listas de opções**, e o usuário escolhe uma delas. Isso
 
 - **Exemplos:** menus de softwares, caixas eletrônicos, menus de aplicativos.
 - **Padrões de menu que o slide mostra:** hamburger menu, barra de rolagem horizontal, tab bar, floating action button e menu de navegação em tela cheia.
+
+<PadroesDeMenu client:visible />
 
 Aula 03, slides 12 e 13.
 
