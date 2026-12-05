@@ -1,0 +1,25 @@
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: color-mix(in oklch, var(--accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { margin: 0; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 60px); font-weight: 700; }
+h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; }
+h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+code {
+  font-family: 'Noto Sans Math', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.9em;
+  font-weight: 500;
+  white-space: nowrap;
+}
