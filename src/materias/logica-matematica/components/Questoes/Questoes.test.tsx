@@ -13,9 +13,9 @@ test('a slide key that disagrees with the table fails the build', () => {
   expect(() => toQuizItem({ src: 's', q: 'q', entre: ['p ∨ q', 'p ∨ ¬p'], gabarito: 0 })).toThrow();
 });
 
-test('shows citation and explanation only after answering', () => {
+test('shows the citation before and after answering', () => {
   render(<Questoes itens={[{ src: 'Aula 04, slide 40', classificar: 'p ∨ q → p' }]} />);
-  expect(screen.queryByText('Aula 04, slide 40')).toBeNull();
+  expect(screen.getByText('Aula 04, slide 40')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Contingência' }));
   expect(screen.getByText('Aula 04, slide 40')).toBeInTheDocument();
 });

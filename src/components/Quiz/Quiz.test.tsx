@@ -9,7 +9,7 @@ const items: QuizItem[] = [
 test('right answer: feedback, explanation, citation, then next', () => {
   render(<Quiz items={items} />);
   expect(screen.getByText('Questão 1 de 2')).toBeInTheDocument();
-  expect(screen.queryByText('Aula 01, slide 24')).toBeNull();
+  expect(screen.getByText('Aula 01, slide 24')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'V' }));
   expect(screen.getByText('Você acertou.')).toBeInTheDocument();
   expect(screen.getByText('V ∧ V = V.')).toBeInTheDocument();

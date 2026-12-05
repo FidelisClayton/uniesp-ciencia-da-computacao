@@ -8,6 +8,7 @@
 .bar i.no { background: var(--danger); }
 .bar i.cur { background: var(--ink2); }
 .q { font-size: 19px; font-weight: 500; line-height: 1.5; }
+.qwrap { display: grid; gap: 4px; }
 .opts { display: grid; gap: 8px; }
 .row2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .opt {
@@ -47,7 +48,7 @@
 .warn > b { color: color-mix(in oklch, var(--warn) 72%, var(--ink)); }
 .bad > b { color: color-mix(in oklch, var(--danger) 72%, var(--ink)); }
 .fb code { white-space: normal; overflow-wrap: anywhere; }
-.src { font-size: 13px; color: var(--ink2); }
+.src { margin: 0; font-size: 13px; color: var(--ink2); }
 .next {
   all: unset;
   box-sizing: border-box;
@@ -73,7 +74,7 @@
 .resbig { position: relative; font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; justify-self: start; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .q { animation: swap 240ms var(--ease); }
+  .qwrap { animation: swap 240ms var(--ease); }
   .fb { transition: opacity 200ms ease-out, translate 200ms var(--ease); }
   @starting-style { .fb { opacity: 0; translate: 0 6px; } }
 }

@@ -27,9 +27,9 @@ test('plain items pass through, so a quiz can mix them with maps', () => {
   expect(toQuizItem({ src: 's', q: 'q', o: ['0', '1'], a: 1 }).a).toBe(1);
 });
 
-test('shows the citation only after answering', () => {
+test('shows the citation before and after answering', () => {
   render(<QuestoesKarnaugh itens={[{ src: 'Aula 09, vídeo', n: 2, ones: [2, 3], errados: ['B', 'A·B'] }]} />);
-  expect(screen.queryByText('Aula 09, vídeo')).toBeNull();
+  expect(screen.getByText('Aula 09, vídeo')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'A' }));
   expect(screen.getByText('Aula 09, vídeo')).toBeInTheDocument();
 });

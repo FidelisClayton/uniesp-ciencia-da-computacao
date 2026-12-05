@@ -9,7 +9,7 @@ test('Aula 04, exercício 3: shows the slide column, the slide row order and the
   expect(screen.getByText('V V V F')).toBeInTheDocument();
   expect(screen.getByText(/ordem do slide/)).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Certo' })).toBeInTheDocument();
-  expect(screen.queryByText('Aula 04, exercício 3')).toBeNull();
+  expect(screen.getByText('Aula 04, exercício 3')).toBeInTheDocument();
 });
 
 test('the printed column is wrong: Errado is the answer, and the explanation names the row', () => {

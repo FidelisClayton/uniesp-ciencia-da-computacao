@@ -29,7 +29,7 @@ Things the component and source tasks left for the migration (T7) or for review.
 
 ## All aulas
 
-- **Quiz citation** is shown after answering (it was visible before answering on the archived page).
+- **Quiz citation** is shown before answering, under the question, as on the archived page (user decision 2026-12-05).
 - **Progress tracking** (`markDone`, nav dots, hero meter) was dropped on purpose.
 - **Reveal label** is "Ver resposta" as on the archived page.
 - **Left-out items** found in the sources so far: aula 01 slide 4 (evaluation dates), aula 01 slides 33 and 36 (Classroom code and logo). The `fontes/` keep them; the aula pages leave them out.

@@ -113,8 +113,11 @@ export function Quiz({ items, label = 'Questão', win = 0.7, onDone }: Props) {
         {bar}
         <span className={styles.small}>{certas}</span>
       </div>
-      <div key={i} className={styles.q} id={`${qid}-q`}>
-        {it.q}
+      <div key={i} className={styles.qwrap}>
+        <div className={styles.q} id={`${qid}-q`}>
+          {it.q}
+        </div>
+        {it.src && <p className={styles.src}>{it.src}</p>}
       </div>
       <div className={`${styles.opts}${two ? ` ${styles.row2}` : ''}`} role="group" aria-labelledby={`${qid}-q`}>
         {it.o.map((t, j) => {
@@ -143,7 +146,6 @@ export function Quiz({ items, label = 'Questão', win = 0.7, onDone }: Props) {
           <div className={`${styles.fb} ${right ? styles.good : styles.bad}`}>
             <b>{right ? 'Você acertou.' : 'Não foi essa.'}</b>
             <span>{it.why}</span>
-            {it.src && <span className={styles.src}>{it.src}</span>}
           </div>
         )}
       </div>
