@@ -1,0 +1,208 @@
+---
+materia: logica-matematica
+numero: 7
+titulo: Portas lógicas
+resumo: Bits, as portas E, OU, NÃO e suas derivadas, e como montar um circuito a partir da expressão.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-07.md
+video: null
+secoes:
+  - { id: bits, titulo: "0 e 1 são um interruptor", resumo: "Os dois valores, as 3 operações primárias e a conta com bits" }
+  - { id: portas, titulo: "Portas E, OU e NÃO", resumo: "Interruptores e lâmpada: série é E, paralelo é OU" }
+  - { id: derivadas, titulo: "NAND, NOR, XOR e XNOR", resumo: "Bolinha na saída inverte o resultado; exemplos 4 e 5" }
+  - { id: montar, titulo: "Expressão vira circuito", resumo: "S = (A+B)·C·(B+D), de dentro para fora" }
+visuais_pendentes: []
+---
+import { Secao, Callout, Questoes, Termo, GateDemo, LiveCircuit, CircuitBuilderSteps, CircuitDiagram } from '@/materias/logica-matematica/mdx';
+
+<Secao id="bits" titulo="0 e 1 são um interruptor: desligado ou ligado">
+
+Um <Termo t="Sistema digital">sistema digital</Termo> só conhece dois valores. **Toda <Termo t="Porta lógica">porta lógica</Termo> faz uma conta com esses dois valores.** Eles são os "níveis lógicos" (Aula 07, slide 2).
+
+### Quatro nomes para o mesmo par
+
+| 0 | 1 |
+|---|---|
+| Desligado | Ligado |
+| Nível baixo | Nível alto |
+| <Termo t="GND (terra)">GND</Termo> (terra) | <Termo t="VCC">VCC</Termo> |
+| Falso | Verdadeiro |
+
+Truque do slide 17: "Fals**0**" e "Verda**de1**ro". O `0` e o `1` estão escondidos nas palavras.
+
+### As 3 operações primárias
+
+Todas as operações lógicas saem de apenas três (Aula 07, slide 3):
+
+- **Produto lógico** (porta `E`). É multiplicação normal: `1·1 = 1`. Qualquer `0` zera o resultado.
+- **Soma lógica** (porta `OU`). É soma, mas o máximo é `1`. Então `1+1 = 1`.
+- **Inversão** (porta `NÃO`). A barra troca o valor: `¬0 = 1` e `¬1 = 0`.
+
+### Por que `1 + 1 = 1`?
+
+O resultado só pode ser `0` ou `1`. A soma lógica pergunta: "pelo menos uma entrada é `1`?". Em `1+1` a resposta é sim, então o resultado é `1`.
+
+O produto pergunta outra coisa: "todas as entradas são `1`?". Por isso um único `0` zera o produto, igual na multiplicação.
+
+<Callout tipo="atencao" titulo="Armadilha">
+  O `·` vem antes do `+`, como na matemática. `A·B+C` quer dizer `(A·B)+C`.
+</Callout>
+
+### Sua vez: calcule
+
+<Questoes client:visible label="Conta" itens={[
+  { src: 'Aula 07, slide 5', q: '<code>1 · 0</code> = ?', valor: '1·0', gabarito: 0, why: 'Gabarito do slide (tabela da porta E, linha 1 e 0). Produto é multiplicação: <code>1 × 0 = 0</code>.' },
+  { src: 'Aula 07, slide 7', q: '<code>1 + 1</code> = ?', valor: '1+1', gabarito: 1, why: 'Gabarito do slide (tabela da porta OU, linha 1 e 1). A soma lógica pergunta "pelo menos um é <code>1</code>?". Sim. O máximo é <code>1</code>.' },
+  { src: 'Aula 07, slide 7', q: '<code>0 + 0</code> = ?', valor: '0+0', gabarito: 0, why: 'Gabarito do slide (tabela da porta OU, linha 0 e 0). Nenhum valor é <code>1</code>, então a soma dá <code>0</code>.' },
+  { src: 'Aula 07, slide 13', q: '<code>¬1</code> = ?', valor: '!1', gabarito: 0, why: 'Gabarito do slide (tabela da porta NÃO). A barra inverte: <code>1</code> vira <code>0</code>.' },
+  { src: 'Aula 07, slides 9 e 10', q: '<code>1 + 0 · 0</code> = ?', valor: '1+0·0', gabarito: 1, why: 'Resolução da página (conferida pela tabela-verdade). Primeiro o <code>·</code>: <code>0·0 = 0</code>. Depois <code>1 + 0 = 1</code>, a mesma ordem do exemplo 1 do slide.' },
+  { src: 'Aula 07, slides 22 e 23', q: '<code>¬(0 + 0)</code> = ?', valor: '!(0+0)', gabarito: 1, why: 'Resolução da página (conferida pela tabela-verdade). Primeiro a conta debaixo da barra: <code>0+0 = 0</code>. Depois a barra inverte: <code>1</code>.' },
+]} />
+
+</Secao>
+
+<Secao id="portas" titulo="A porta E precisa de todos. A porta OU precisa de um só.">
+
+Os slides 5 a 8 explicam as duas portas com interruptores e uma lâmpada. **Em série é `E`. Em paralelo é `OU`.** Clique nos interruptores.
+
+### Porta <Termo t="Porta E (AND)">E (AND)</Termo>: interruptores em série
+
+A saída é `1` se todas as entradas forem `1` (Aula 07, slides 5 e 6). Para a lâmpada acender, os dois interruptores precisam estar ligados.
+
+<GateDemo client:visible gate="AND" />
+
+### Porta <Termo t="Porta OU (OR)">OU (OR)</Termo>: interruptores em paralelo
+
+A saída é `1` se pelo menos uma entrada for `1` (Aula 07, slides 7 e 8). Para a lâmpada acender, basta um interruptor ligado.
+
+<GateDemo client:visible gate="OR" />
+
+### Porta <Termo t="Porta NÃO (NOT)">NÃO (NOT)</Termo>: uma entrada, inverte
+
+O triângulo com a bolinha é a porta `NÃO`. A bolinha é o sinal de "inverte". A saída é o complemento da entrada (Aula 07, slide 13).
+
+<GateDemo client:visible gate="NOT" />
+
+### Por que funciona
+
+Em série, a corrente passa pelos dois interruptores. Se um deles abre, a lâmpada apaga. Isso é multiplicar: um `0` zera tudo.
+
+Em paralelo, a corrente tem dois caminhos. Basta um caminho fechado para a lâmpada acender. Isso é a soma com máximo `1`.
+
+<Callout tipo="atencao" titulo="Armadilha">
+  Na tabela, a porta `E` só dá `1` na última linha (`1` e `1`). A porta `OU` só dá `0` na primeira (`0` e `0`). O slide 17 resume: "Fals**0**" para a `E` e "Verda**de1**ro" para a `OU`.
+</Callout>
+
+### Sua vez: os exemplos 1, 2 e 3 dos slides
+
+Calcule S antes de abrir a resposta. Depois confira o circuito do exemplo 1.
+
+<Questoes client:visible label="Exemplo" itens={[
+  { src: 'Aula 07, slides 9 e 10', q: 'Exemplo 1: <code>A=0, B=1, C=1</code>. Quanto vale <code>S = A·B + C</code>?', valor: 'A·B+C', entradas: { A: 0, B: 1, C: 1 }, gabarito: 1, why: 'Gabarito do slide: <code>S = 1</code>. Primeiro <code>A·B = 0·1 = 0</code>. Depois <code>0 + C = 0 + 1 = 1</code>.' },
+  { src: 'Aula 07, slides 11 e 12', q: 'Exemplo 2: <code>A=0, B=1, C=1, D=1</code>. Quanto vale <code>S = (A+B)·(C+D)</code>?', valor: '(A+B)·(C+D)', entradas: { A: 0, B: 1, C: 1, D: 1 }, gabarito: 1, why: 'Gabarito do slide: <code>S = 1</code>. <code>(A+B) = 0+1 = 1</code>. <code>(C+D) = 1+1 = 1</code>. Depois <code>1·1 = 1</code>.' },
+  { src: 'Aula 07, slides 14 e 15', q: 'Exemplo 3: <code>A=0, B=1</code>. Quanto vale <code>S = A + ¬B</code>?', valor: 'A+!B', entradas: { A: 0, B: 1 }, gabarito: 0, why: 'Gabarito do slide: <code>S = 0</code>. A barra inverte o B: <code>¬1 = 0</code>. Depois <code>A + 0 = 0 + 0 = 0</code>.' },
+]} />
+
+O circuito do exemplo 1, com `A=0`, `B=1` e `C=1` (Aula 07, slides 9 e 10):
+
+<LiveCircuit client:visible items={[{ expr: 'A·B+C' }]} initial={{ B: 1, C: 1 }} />
+
+</Secao>
+
+<Secao id="derivadas" titulo="Bolinha na saída quer dizer: inverta o resultado">
+
+`NAND`, `NOR`, `XOR` e `XNOR` saem das três operações. **Aprenda a regra de cada porta, não a tabela.** A tabela você monta quando precisar. Clique nas entradas para ver cada porta (Aula 07, slides 18 a 21 e 26 a 28).
+
+### <Termo t="Porta NAND (NÃO E)">NAND (NÃO E)</Termo>
+
+É uma porta `E` seguida de inversão. Dá `0` só quando **todas** as entradas são `1`. Faça a porta `E` e inverta o resultado (slide 18).
+
+<GateDemo client:visible gate="NAND" />
+
+### <Termo t="Porta NOR (NÃO OU)">NOR (NÃO OU)</Termo>
+
+É uma porta `OU` seguida de inversão. Dá `1` só quando **todas** as entradas são `0`. Faça a porta `OU` e inverta o resultado (slide 19).
+
+<GateDemo client:visible gate="NOR" />
+
+### <Termo t="Porta XOR (OU exclusivo)">XOR (OU exclusivo)</Termo>
+
+Dá `1` quando as entradas são **diferentes**. É um detector de diferença. Do slide 20: iguais = `0`, diferentes = `1`.
+
+<GateDemo client:visible gate="XOR" />
+
+### <Termo t="Porta XNOR (NÃO OU exclusivo)">XNOR (NÃO OU exclusivo)</Termo>
+
+Dá `1` quando as entradas são **iguais**. É um detector de igualdade, o inverso da `XOR`. Do slide 21: iguais = `1`, diferentes = `0`.
+
+<GateDemo client:visible gate="XNOR" />
+
+### Cada porta com bolinha é o avesso da porta sem bolinha
+
+Os slides 26 a 28 trazem as sete portas na mesma tabela. Cada par abaixo mostra as duas portas com as mesmas entradas. Mude uma entrada e compare as tabelas: em cada linha, os valores trocam. É só isso que a bolinha faz.
+
+<LiveCircuit client:visible items={[{ expr: 'A·B', title: 'E (AND)' }, { expr: '!(A·B)', title: 'NAND' }]} table="saida" />
+
+<LiveCircuit client:visible items={[{ expr: 'A+B', title: 'OU (OR)' }, { expr: '!(A+B)', title: 'NOR' }]} table="saida" />
+
+<LiveCircuit client:visible items={[{ expr: 'A^B', title: 'XOR' }, { expr: '!(A^B)', title: 'XNOR' }]} table="saida" />
+
+<Callout tipo="atencao" titulo="Armadilha">
+  `XOR` não é `OU`. Com `A=1` e `B=1`, a porta `OU` dá `1`, mas a `XOR` dá `0`, porque as entradas são iguais.
+</Callout>
+
+### Sua vez: qual porta é?
+
+<Questoes client:visible label="Porta" itens={[
+  { src: 'Aula 07, slide 18', porta: '!(A·B)', gabarito: 'NAND', why: 'Dá <code>0</code> só quando todas as entradas são <code>1</code>. Faça a porta <code>E</code> e inverta o resultado.' },
+  { src: 'Aula 07, slide 20', porta: 'A^B', gabarito: 'XOR', why: 'Dá <code>1</code> quando as entradas são diferentes. Do slide: iguais = <code>0</code>, diferentes = <code>1</code>.' },
+  { src: 'Aula 07, slide 7', porta: 'A+B', gabarito: 'OR', why: 'Dá <code>1</code> quando pelo menos uma entrada é <code>1</code>.' },
+  { src: 'Aula 07, slide 19', porta: '!(A+B)', gabarito: 'NOR', why: 'Dá <code>1</code> só quando todas as entradas são <code>0</code>. Faça a porta <code>OU</code> e inverta o resultado.' },
+  { src: 'Aula 07, slide 5', porta: 'A·B', gabarito: 'AND', why: 'Dá <code>1</code> só quando todas as entradas são <code>1</code>.' },
+  { src: 'Aula 07, slide 21', porta: '!(A^B)', gabarito: 'XNOR', why: 'Dá <code>1</code> quando as entradas são iguais. Do slide: iguais = <code>1</code>, diferentes = <code>0</code>.' },
+]} />
+
+### Exemplos 4 e 5 dos slides
+
+Os dois exemplos usam portas com bolinha. Calcule cada porta, da esquerda para a direita, e só então a saída.
+
+<Questoes client:visible label="Exemplo" itens={[
+  { src: 'Aula 07, slides 22 e 23', q: 'Exemplo 4: <code>A=0, B=1, C=0, D=1</code>. A NOR 1 recebe A e B, a NAND recebe C e D, e uma NOR 2 junta as duas. Quanto vale <code>S = ¬(¬(A+B) + ¬(C·D))</code>?', valor: '!(!(A+B)+!(C·D))', entradas: { A: 0, B: 1, C: 0, D: 1 }, gabarito: 0, why: 'Gabarito do slide: <code>S = 0</code>. NOR 1: <code>¬(0+1) = 0</code>. NAND: <code>¬(0·1) = 1</code>. NOR 2: <code>¬(0+1) = 0</code>.' },
+  { src: 'Aula 07, slides 24 e 25', q: 'Exemplo 5: <code>A=0, B=1, C=0</code>. Uma XNOR recebe A e B, uma E recebe B e C, e uma XOR junta as duas. Quanto vale <code>S = ¬(A ⊕ B) ⊕ (B·C)</code>?', valor: '!(A^B)^(B·C)', entradas: { A: 0, B: 1, C: 0 }, gabarito: 0, why: 'Gabarito do slide: <code>S = 0</code>. XNOR: <code>¬(0⊕1) = 0</code>. E: <code>1·0 = 0</code>. XOR: <code>0⊕0 = 0</code>.' },
+]} />
+
+<Callout tipo="nota" titulo="Nota sobre o slide 23">
+  Na expressão final do exemplo 4, o slide desenha uma barra só sobre `(A+B)+(C·D)`. Os valores que ele mostra usam as duas barras de dentro, uma sobre `A+B` e outra sobre `C·D`, e a barra de fora. Esta página usa a expressão que os valores do slide sustentam.
+</Callout>
+
+</Secao>
+
+<Secao id="montar" titulo="Expressão vira circuito de dentro para fora">
+
+Cada operação da expressão é uma porta. **Os parênteses viram as primeiras portas. A última conta vira a porta da saída.**
+
+### O exemplo da aula, passo a passo: S = (A+B)·C·(B+D)
+
+<CircuitBuilderSteps client:visible src="Aula 07, slides 33 e 34" />
+
+### Por que de dentro para fora
+
+Uma porta só calcula quando as entradas dela já existem. As contas de dentro dos parênteses ficam à esquerda, perto das entradas. A última conta fica na direita, na saída.
+
+Por isso a <Termo t="Última conta">última conta</Termo> da expressão é sempre a porta que gera S.
+
+### A <Termo t="Ordem das contas">ordem das contas</Termo> muda o circuito
+
+Sem parênteses, o `·` vem antes do `+`. Os parênteses mudam a ordem.
+
+**`S = A·B + C`.** Primeiro o `·`. A porta `OU` vem por último.
+
+<CircuitDiagram expr="A·B+C" />
+
+**`S = A·(B+C)`.** Primeiro o parêntese. A porta `E` vem por último.
+
+<CircuitDiagram expr="A·(B+C)" />
+
+Todo circuito, por mais complexo que seja, é uma combinação das portas básicas (Aula 07, slide 32). O caminho inverso, do circuito para a expressão, está na [Aula 08](../aula-08/#ler).
+
+</Secao>

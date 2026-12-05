@@ -1,0 +1,370 @@
+---
+materia: logica-matematica
+numero: 8
+titulo: Portas lógicas + exercício
+resumo: De Morgan, exercícios de circuito, tabela-verdade com uma coluna por porta e os exercícios finais.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-08.md
+video: null
+secoes:
+  - { id: morgan, titulo: "De Morgan", resumo: "Quebre a barra e troque o sinal" }
+  - { id: montar, titulo: "Exercícios em sala 01 a 06", resumo: "Expressão vira circuito, com desafio de valores" }
+  - { id: ler, titulo: "Circuito vira expressão", resumo: "Dê um nome a cada saída e junte tudo no fim" }
+  - { id: tabela, titulo: "Tabela-verdade de um circuito", resumo: "Todas as entradas, uma coluna para cada porta" }
+  - { id: finais, titulo: "Exercícios finais", resumo: "Questões 1 a 3 do fim da aula, no papel e ao vivo" }
+visuais_pendentes: []
+---
+import { Secao, Callout, Questoes, Termo, LiveCircuit, DeMorganProof, ValueChallenge, CircuitReader, CircuitDiagram, BooleanTruthTable, ExpressionCircuitCalculator } from '@/materias/logica-matematica/mdx';
+
+<Secao id="morgan" titulo="De Morgan: quebre a barra e troque o sinal">
+
+Uma barra sobre uma conta inteira pode ser dividida entre as letras. **Quando a barra quebra, o `·` vira `+` e o `+` vira `·`.** É o <Termo t="Teorema de De Morgan">teorema de De Morgan</Termo> (Aula 08, slide 5).
+
+O slide diz:
+
+- Uma operação `NAND` é igual a uma operação `OU` com todas as entradas invertidas.
+- Uma operação `NOR` é igual a uma operação `E` com todas as entradas invertidas.
+
+<DeMorganProof client:visible />
+
+### A prova: os dois circuitos dão sempre o mesmo S
+
+As duas entradas mudam os dois circuitos juntos. Teste as 4 combinações. A linha azul da tabela é a combinação atual.
+
+<LiveCircuit client:visible items={[{ expr: '!(A·B)', title: 'NAND' }, { expr: '!A+!B', title: 'OU com as entradas invertidas' }]} initial={{ A: 1 }} table="saida" />
+
+<LiveCircuit client:visible items={[{ expr: '!(A+B)', title: 'NOR' }, { expr: '!A·!B', title: 'E com as entradas invertidas' }]} table="saida" />
+
+### Por que funciona
+
+A `NAND` dá `0` só num caso: `A=1` e `B=1`.
+
+`¬A + ¬B` também dá `0` só num caso: quando `¬A=0` e `¬B=0`. Isso é `A=1` e `B=1`. O caso é o mesmo, então as tabelas são iguais.
+
+Duas barras uma sobre a outra se cancelam: inverter duas vezes volta ao valor inicial.
+
+<Callout tipo="atencao" titulo="Armadilha">
+  Quebrar a barra sem trocar o sinal dá errado. Com `A=1` e `B=0`, a barra sobre `A·B` dá `1`, mas `¬A·¬B` dá `0`.
+</Callout>
+
+### Sua vez
+
+<Questoes client:visible itens={[
+  { src: 'Aula 08, slide 5', q: 'Pela lei de De Morgan, <code>¬(A+B)</code> = ?', igual: '!(A+B)', opcoes: ['!A+!B', '!A·!B', 'A·B'], gabarito: 1, why: 'A barra quebra e o <code>+</code> vira <code>·</code>. É a figura da <code>NOR</code> do slide.' },
+  { src: 'Aula 08, slide 5', q: '<code>¬A + ¬B</code> é igual a qual porta?', porta: '!A+!B', opcoes: ['NAND', 'NOR', 'AND'], gabarito: 'NAND', why: 'Faça o caminho de volta: junte as barras e troque o <code>+</code> por <code>·</code>. Fica <code>¬(A·B)</code>.' },
+  { src: 'Aula 08, slides 5, 19 e 20', q: 'Exercício em sala 04: <code>S = ¬(¬(A+B) + ¬(C·D))</code>.<br>Quebre a barra grande. O que fica?', igual: '!(!(A+B)+!(C·D))', opcoes: ['(A+B)·(C·D)', '(A+B)+(C·D)', '!(A+B)·!(C·D)'], gabarito: 0, why: 'A barra grande quebra e o <code>+</code> do meio vira <code>·</code>. Cada pedaço fica com duas barras, e duas barras se cancelam. Resolução da página (conferida pela tabela-verdade).' },
+  { src: 'Aula 08, slide 5', q: 'Com <code>A=1</code> e <code>B=0</code>, quanto dá <code>¬A·¬B</code>?', valor: '!A·!B', entradas: { A: 1, B: 0 }, gabarito: 0, why: 'Já <code>¬(A·B)</code> dá <code>1</code>. Por isso quebrar a barra sem trocar o sinal dá errado.' },
+]} />
+
+</Secao>
+
+<Secao id="montar" titulo="Exercícios em sala 01 a 06: expressão vira circuito">
+
+Os slides 6 a 9 resumem a ideia da [Aula 07](../aula-07/#montar): cada operação da expressão é uma porta, e a última conta vira a porta da saída.
+
+Para cada exercício:
+
+1. Esboce o circuito no papel.
+2. Abra a dica se travar.
+3. Mostre o circuito e compare.
+4. Faça o desafio de valores.
+
+Para testar à mão, os slides 10 a 12 usam dois simuladores online: [logic.ly](https://logic.ly/demo/) e [academo.org](https://academo.org/demos/logic-gate-simulator/).
+
+### Exercício em sala 01
+
+`S = (A+B) · (C+D)` (Aula 08, slides 13 e 14).
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+A última conta é o `·` entre os dois parênteses. Então a saída é uma porta `E`. Antes dela, duas portas `OU`.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '(A+B)·(C+D)' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="(A+B)·(C+D)" />
+
+### Exercício em sala 02
+
+`S = (A · B) + C` (Aula 08, slides 15 e 16). É o circuito dos exemplos dos slides 10 a 12.
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+A última conta é o `+`. Então a saída é uma porta `OU`. Antes dela, uma porta `E` faz `A·B`.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '(A·B)+C' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="(A·B)+C" />
+
+### Exercício em sala 03
+
+`S = (A + ¬B)` (Aula 08, slides 17 e 18).
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+A barra está só no B. O B passa por uma porta `NÃO` e depois entra na porta `OU` com o A.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '(A+!B)' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="(A+!B)" />
+
+### Exercício em sala 04
+
+`S = ¬(¬(A+B) + ¬(C·D))` (Aula 08, slides 19 e 20).
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+Três barras. A barra sobre `A+B` vira `NOR`. A barra sobre `C·D` vira `NAND`. A barra grande sobre a soma vira uma `NOR` na saída.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '!(!(A+B)+!(C·D))' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="!(!(A+B)+!(C·D))" />
+
+### Exercício em sala 05
+
+`S = ¬(A ⊕ B) ⊕ (B · C)` (Aula 08, slides 21 e 22). A barra cobre só `A ⊕ B`.
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+A barra sobre `A⊕B` vira `XNOR`. `B·C` é uma porta `E`. O `⊕` do meio é a última conta: uma porta `XOR` na saída.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '!(A^B)^(B·C)' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="!(A^B)^(B·C)" />
+
+### Exercício em sala 06
+
+`S = ¬(B+¬D) · [(B · ¬C) + ¬(A+¬D)]` (Aula 08, slides 23 e 24).
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+O `·` fora dos colchetes é a última conta: uma porta `E` na saída. Uma entrada dela é a `NOR` de B e `¬D`. A outra é uma `OU` que junta `B·¬C` com a `NOR` de A e `¬D`.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '!(B+!D)·[(B·!C)+!(A+!D)]' }]} />
+
+</details>
+
+<ValueChallenge client:visible expr="!(B+!D)·[(B·!C)+!(A+!D)]" />
+
+<Callout tipo="atencao" titulo="Armadilha">
+  Uma barra sobre o grupo não é igual a uma barra em cada letra. A barra sobre `A+B` é uma porta <Termo t="Porta NOR (NÃO OU)">NOR</Termo>. Já `¬A + ¬B` é uma porta `OU` com duas portas `NÃO`.
+</Callout>
+
+</Secao>
+
+<Secao id="ler" titulo="Circuito vira expressão: dê um nome a cada saída">
+
+Leia o circuito da esquerda para a direita. **Escreva a saída de cada porta como `S1`, `S2` e junte tudo no fim.** O slide 6 mostra a ideia: com expressões booleanas, dá para determinar a expressão de saída de um circuito. Todo circuito, por mais complexo que seja, é formado pela interligação das portas básicas (Aula 08, slides 6 e 7).
+
+1. Ache as portas que só recebem entradas (A, B, C, D). Escreva a conta de cada uma: `S1`, `S2`.
+2. Vá para a próxima porta. As entradas dela agora são `S1`, `S2`. Escreva a conta.
+3. Bolinha na porta? Ponha uma barra sobre **tudo** que a porta calculou. Repita até chegar em S.
+
+O circuito do slide 6, com `C = ¬(A·B)` e `E = C + D`:
+
+<LiveCircuit client:visible items={[{ expr: '!(A·B)+D' }]} table="none" />
+
+### Sua vez: escreva a expressão deste circuito
+
+<CircuitReader client:visible circuits={[
+  { expr: 'A+!B', label: 'Exemplo 3', src: 'Aula 07, slides 14 e 15' },
+  { expr: '!(!(A+B)+!(C·D))', label: 'Exercício 04', src: 'Aula 08, slides 19 e 20' },
+  { expr: '!(A^B)^(B·C)', label: 'Exercício 05', src: 'Aula 08, slides 21 e 22' },
+  { expr: '!(!(A·B)+!(C·D))', label: 'Exercício final 2', src: 'Aula 08, slide 30' },
+]} />
+
+### Como o conferidor sabe que você acertou
+
+Ele monta a tabela-verdade da sua expressão e a do circuito. Se as tabelas são iguais, as expressões são <Termo t="Expressões equivalentes">equivalentes</Termo>. Então ele aceita qualquer forma correta, até uma que usa De Morgan.
+
+</Secao>
+
+<Secao id="tabela" titulo="A tabela-verdade testa todas as entradas, uma por linha">
+
+Com n entradas há 2<sup>n</sup> combinações. **Cada entrada nova dobra o número de linhas.** Uma entrada tem 2 linhas, duas entradas têm 4, três têm 8 e quatro têm 16.
+
+### Como escrever as entradas sem esquecer nenhuma
+
+A primeira coluna fica metade `0` e metade `1`. Cada coluna seguinte troca duas vezes mais rápido. A última alterna `0`, `1`, `0`, `1`. Isso é contar em binário. Com 3 entradas, as colunas A, B e C:
+
+<BooleanTruthTable client:visible expr="A·B·C" intermediate={false} />
+
+<details>
+<summary>Com 4 entradas (16 linhas)</summary>
+
+<BooleanTruthTable client:visible expr="A·B·C·D" intermediate={false} />
+
+</details>
+
+<Callout tipo="atencao" titulo="Armadilha">
+  Não pule linhas. Escreva as entradas na ordem da contagem binária: `000, 001, 010, 011…` Assim nenhuma combinação falta.
+</Callout>
+
+### O truque da aula: uma coluna para cada porta
+
+Em `S = A·B + C`, crie a coluna `S1 = A·B` antes de S. Assim cada conta é pequena (Aula 08, slides 26 a 28). Clique numa linha para ver o circuito com aqueles valores.
+
+<LiveCircuit client:visible items={[{ expr: 'A·B+C' }]} initial={{ A: 1, B: 1 }} />
+
+### Sua vez: preencha a tabela
+
+Clique numa célula para trocar entre `0` e `1`. Preencha as colunas `S1`, `S2` primeiro. Depois confira.
+
+**`S = A·B + C`** (Aula 08, slide 26)
+
+<BooleanTruthTable client:visible expr="A·B+C" mode="practice" />
+
+**`S = A + ¬B`** (Aula 08, slide 29)
+
+<BooleanTruthTable client:visible expr="A+!B" mode="practice" />
+
+**`S = ¬(A ⊕ B) ⊕ (B · C)`** (Aula 08, slides 21 e 22)
+
+<BooleanTruthTable client:visible expr="!(A^B)^(B·C)" mode="practice" />
+
+### Calculadora: digite qualquer expressão e veja circuito e tabela
+
+Use as letras A, B, C, D. Use `+` `·` `^` e `!` (barra). Use parênteses para agrupar.
+
+<ExpressionCircuitCalculator client:visible />
+
+</Secao>
+
+<Secao id="finais" titulo="Exercícios finais: resolva no papel antes de abrir a resposta">
+
+São as questões 1 a 3 do fim da aula (Aula 08, slides 30 e 31). **Tente primeiro. Depois compare com o circuito ao vivo.**
+
+### Questão 1: esboce à mão os circuitos destas expressões
+
+**`S = A·B + ¬C + ¬(C·D)`**
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+O `+` é a última conta, e há três termos. Então a saída é uma porta `OU` de 3 entradas. Os termos são `A·B` (porta `E`), `¬C` (porta `NÃO`) e a barra sobre `C·D` (porta `NAND`).
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: 'A·B+!C+!(C·D)' }]} table="none" showExpression={false} />
+
+</details>
+
+**`S = (A+B)·(C+D)`**
+
+<details>
+<summary>Dica: qual é a última conta?</summary>
+
+É o mesmo do exercício em sala 01. O `·` entre os parênteses é a última conta: uma porta `E` com duas portas `OU` antes.
+
+</details>
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '(A+B)·(C+D)' }]} table="none" showExpression={false} />
+
+</details>
+
+<Callout tipo="atencao" titulo="Armadilha">
+  Na questão 1, a barra sobre `C·D` é uma porta `NAND`, não duas portas `NÃO`. Barra sobre o grupo inverte o resultado do grupo inteiro.
+</Callout>
+
+### Questão 2: escreva a expressão e calcule com A=1, B=0, C=0, D=1
+
+O slide 30 mostra um circuito: duas portas `NAND` (A e B; C e D) e uma `NOR` que junta as duas saídas. Escreva a expressão no papel. Depois escolha: quanto vale S?
+
+<CircuitDiagram expr="!(!(A·B)+!(C·D))" />
+
+<ValueChallenge client:visible expr="!(!(A·B)+!(C·D))" values={{ A: 1, B: 0, C: 0, D: 1 }} />
+
+<details>
+<summary>Mostrar a resolução</summary>
+
+<LiveCircuit client:visible items={[{ expr: '!(!(A·B)+!(C·D))' }]} initial={{ A: 1, D: 1 }} />
+
+</details>
+
+Com De Morgan, a barra grande quebra, o `+` vira `·`, e as barras duplas se cancelam:
+
+- `¬(¬(A·B) + ¬(C·D))`
+- `= ¬¬(A·B) · ¬¬(C·D)`
+- `= (A·B) · (C·D)`
+
+O circuito vale `1` só quando A, B, C e D valem `1`.
+
+No simulador da aula, [academo.org/demos/logic-gate-simulator](https://academo.org/demos/logic-gate-simulator/), monte duas `NAND` e uma `NOR`. Ligue A e D e deixe B e C desligados, e compare com a resolução.
+
+### Questão 3: circuito e tabela-verdade de uma função
+
+`F(A, B, C) = (A·¬B + ¬C) ⊕ (A·B)` (Aula 08, slide 31).
+
+**a) O circuito, com AND, OR, NOT e XOR**
+
+<Questoes client:visible label="Circuito" itens={[
+  { src: 'Aula 08, slide 31', q: 'Qual porta gera a saída F?', circuito: '(A·!B+!C)^(A·B)', contar: 'saida', o: ['XOR', 'OR', 'AND'], gabarito: 'XOR', why: 'O <code>⊕</code> fica fora dos parênteses. Ele é a última conta, então a porta da saída é a <code>XOR</code>. Resolução da página (conferida pelo circuito).' },
+  { src: 'Aula 08, slide 31', q: 'Quantas portas <code>NÃO</code> o circuito precisa?', circuito: '(A·!B+!C)^(A·B)', contar: 'NOT', o: ['1', '2', '3'], gabarito: '2', why: 'Há duas barras, uma sobre B e outra sobre C. Cada barra sobre uma letra é uma porta <code>NÃO</code>. Resolução da página (conferida pelo circuito).' },
+  { src: 'Aula 08, slide 31', q: 'E quantas portas <code>E</code>?', circuito: '(A·!B+!C)^(A·B)', contar: 'AND', o: ['1', '2', '3'], gabarito: '2', why: 'Uma para <code>A·¬B</code> e outra para <code>A·B</code>. Resolução da página (conferida pelo circuito).' },
+]} />
+
+<details>
+<summary>Mostrar circuito</summary>
+
+<LiveCircuit client:visible items={[{ expr: '(A·!B+!C)^(A·B)' }]} table="none" showExpression={false} />
+
+</details>
+
+**b) A tabela-verdade, uma coluna por vez**
+
+Aqui a saída S do circuito é o F. Preencha cada coluna no papel e depois revele.
+
+<BooleanTruthTable client:visible expr="(A·!B+!C)^(A·B)" mode="steps" outputName="F" />
+
+</Secao>
