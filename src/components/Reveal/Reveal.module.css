@@ -1,0 +1,33 @@
+.reveal { display: grid; gap: 12px; justify-items: start; }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:active { background: color-mix(in oklch, var(--ink) 12%, var(--bg2)); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); }
+}
+.ans {
+  justify-self: stretch;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--accent) 9%, var(--card));
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ans { transition: opacity 200ms ease-out, translate 200ms var(--ease); }
+  @starting-style { .ans { opacity: 0; translate: 0 6px; } }
+}
