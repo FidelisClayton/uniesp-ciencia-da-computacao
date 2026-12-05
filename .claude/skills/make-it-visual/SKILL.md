@@ -63,7 +63,7 @@ Craft floor, each checkable in the render:
 - **Icons:** drawn with CSS or SVG, never emoji.
 - **Focus and names:** visible `:focus-visible`, accessible names on controls, state changes announced (`aria-live`).
 
-For a deeper floor read `/home/clayton/.claude-lab/skills/impeccable/reference/craft-floor.md`.
+For a deeper floor, read the impeccable skill's `reference/craft-floor.md` when that skill is installed.
 
 Done when the four files and the lib test exist and the story shows the component in light and dark.
 
