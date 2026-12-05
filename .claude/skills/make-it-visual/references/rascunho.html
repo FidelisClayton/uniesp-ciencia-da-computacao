@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rascunho</title>
+<style>
+/* Tokens copied from src/styles/tokens.css; keep in sync. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(1 0 none), oklch(0 0 none));
+  --bg2: light-dark(oklch(0.97 0.002 286), oklch(0.2 0.003 286));
+  --card: light-dark(oklch(1 0 none), oklch(0.26 0.004 286));
+  --ink: light-dark(oklch(0.22 0.004 286), oklch(0.96 0.002 286));
+  --ink2: light-dark(oklch(0.52 0.008 286), oklch(0.74 0.007 286));
+  --line: light-dark(oklch(0.89 0.006 286), oklch(0.34 0.004 286));
+  --accent: light-dark(oklch(0.56 0.19 257), oklch(0.68 0.17 252));
+  --danger: light-dark(oklch(0.55 0.21 25), oklch(0.7 0.19 27));
+  --ok: light-dark(oklch(0.55 0.15 150), oklch(0.78 0.18 150));
+  --r: 18px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; }
+button { min-height: 44px; padding: 6px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+code { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ideia A: título curto</h1>
+  <div class="card">
+    <!-- the draft goes here -->
+  </div>
+</main>
+<script>
+// Draft logic only; the real component computes values with src/materias/<materia>/lib/.
+</script>
+</body>
+</html>
