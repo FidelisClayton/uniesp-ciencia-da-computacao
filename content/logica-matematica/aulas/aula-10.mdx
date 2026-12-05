@@ -1,0 +1,237 @@
+---
+materia: logica-matematica
+numero: 10
+titulo: Mapa de Karnaugh com 3 e 4 variáveis
+resumo: Rótulos em código Gray, a volta nas bordas, grupos de 4 e 8, e o resumo das aulas 07 a 10.
+tipo: video
+fonte: content/logica-matematica/fontes/aula-10.md
+video: https://www.youtube.com/watch?v=xB99jX9QMOE
+secoes:
+  - { id: rotulos, titulo: Rótulos com 3 e 4 variáveis, resumo: Ordem 00, 01, 11, 10, a volta nas bordas e o grupo dos cantos }
+  - { id: passo-a-passo, titulo: "Passo a passo: da tabela-verdade ao mapa simplificado", resumo: Preencher o mapa de 3 variáveis, ler dois grupos e resolver um mapa de 4 variáveis }
+  - { id: exemplos, titulo: Exemplos 1 a 6, resumo: Os seis exemplos do vídeo, com mapas de 3 e 4 variáveis }
+  - { id: editor, titulo: Monte o mapa, resumo: Clique nas células e veja os grupos e a expressão }
+  - { id: treino, titulo: "Treino: da tabela-verdade ao mapa simplificado", resumo: Tabelas sorteadas para montar o mapa e digitar a expressão }
+  - { id: formatos, titulo: Como aparece nos exercícios, resumo: Tabela-verdade, expressão ou mapa pronto }
+  - { id: sua-vez, titulo: "Sua vez: qual é a forma mais simples?", resumo: Forma mais simples, número de grupos e posição de uma célula }
+  - { id: simulado, titulo: Simulado das aulas 07 a 10, resumo: 10 questões de portas, circuitos e mapas de Karnaugh }
+  - { id: resumo, titulo: Resumo das aulas 07 a 10, resumo: Portas, De Morgan, tabela-verdade e Karnaugh numa tela, com links para cada aula }
+visuais_pendentes: []
+---
+import { Secao, Callout, QuestoesKarnaugh, BoolExpression, GateSymbol, KarnaughMap, KarnaughWalkthrough, KarnaughExamples, KarnaughEditor, KarnaughTrainer, Termo } from '@/materias/logica-matematica/mdx';
+
+<Secao id="rotulos" titulo="Rótulos com 3 e 4 variáveis: a ordem 00, 01, 11, 10">
+
+Esta aula continua o [mapa de 2 variáveis](../aula-09/) e acompanha o [vídeo da aula 10, com 3 e 4 variáveis](https://www.youtube.com/watch?v=xB99jX9QMOE). As regras dos grupos são as mesmas da [aula 09](../aula-09/#regras). Mudam os rótulos e a volta nas bordas.
+
+### 3 variáveis
+
+O `A` fica nas linhas e o `BC` nas colunas. A ordem das colunas é `00, 01, 11, 10`, nunca `00, 01, 10, 11`. Entre duas colunas vizinhas, só 1 bit muda (<Termo t="Código Gray">código Gray</Termo>).
+
+<KarnaughMap n={3} ones={[]} label="Mapa de 3 variáveis, vazio" />
+
+- **De `00` para `01`:** só o `C` muda.
+- **De `01` para `11`:** só o `B` muda.
+- **De `11` para `10`:** só o `C` muda.
+- **De `10` para `00`:** só o `B` muda. As bordas se tocam, como no Pac-Man: a coluna `10` encosta na `00`.
+
+### 4 variáveis
+
+O `AB` fica nas linhas e o `CD` nas colunas, as duas na ordem `00, 01, 11, 10`. Além da volta nas colunas, a linha de cima encosta na de baixo.
+
+<KarnaughMap n={4} ones={[]} label="Mapa de 4 variáveis, vazio" />
+
+### A volta nas bordas
+
+Um grupo pode sair por uma borda e entrar pela outra. Com 3 variáveis, as colunas `00` e `10` formam um quarteto: o `B` e o `A` mudam, e sobra <BoolExpression expr="!C" />.
+
+<KarnaughMap n={3} ones={[0, 2, 4, 6]} groups legend label="Quarteto que dá a volta de uma coluna à outra" />
+
+Com 4 variáveis, as quatro pontas formam um grupo só: o `B` e o `D` mudam e saem, e sobra <BoolExpression expr="!B·!D" />.
+
+<KarnaughMap n={4} ones={[0, 2, 8, 10]} groups legend label="Os quatro cantos formam um grupo" />
+
+<Callout tipo="atencao" titulo="Armadilha">
+  O erro mais comum é copiar a tabela-verdade errado para o mapa, em especial a ordem das colunas `11` e `10`. E não esqueça a volta: a coluna `10` é vizinha da coluna `00`.
+</Callout>
+
+</Secao>
+
+<Secao id="passo-a-passo" titulo="Passo a passo: da tabela-verdade ao mapa simplificado">
+
+### 1. Preencher o mapa de 3 variáveis
+
+Cada linha da tabela-verdade vai para a sua célula. Com 3 variáveis, `000` é a linha `S1`, `001` é a `S2`, e assim por diante até `111`, a `S8`. Por causa da ordem das colunas, `S3` e `S4` trocam de lugar:
+
+| | `BC = 00` | `01` | `11` | `10` |
+|---|---|---|---|---|
+| `A = 0` | S1 | S2 | S4 | S3 |
+| `A = 1` | S5 | S6 | S8 | S7 |
+
+A linha `A=0` recebe `S1 S2 S4 S3`. A linha `A=1` recebe `S5 S6 S8 S7`, na mesma ordem das colunas. Outro jeito, o do vídeo: marque só os `1` e preencha o resto com `0`.
+
+### 2. Um exemplo com 3 variáveis
+
+Exemplo do vídeo: o mapa tem `1` nas células `010`, `011`, `110`, `111` e `101`.
+
+<KarnaughMap n={3} ones={[2, 3, 6, 7, 5]} groups legend label="Exemplo 2 da aula 10" />
+
+**Grupo 1:** um quarteto com as células `010`, `011`, `110` e `111`.
+
+- **`A`:** vale `0` e `1`. Muda, então sai.
+- **`B`:** vale só `1`. Fica `1`, então entra: `B`.
+- **`C`:** vale `0` e `1`. Muda, então sai.
+- **Termo do grupo:** `B`.
+
+**Grupo 2:** o par `101` e `111`.
+
+- **`A`:** vale só `1`. Entra: `A`.
+- **`B`:** vale `0` e `1`. Muda, então sai.
+- **`C`:** vale só `1`. Entra: `C`.
+- **Termo do grupo:** <BoolExpression expr="A·C" />.
+
+Somando os dois termos: S = <BoolExpression expr="B+A·C" />. A célula `111` fica nos dois grupos, e isso é permitido.
+
+### 3. Um exemplo com 4 variáveis
+
+Com 4 variáveis, as bordas se tocam nos dois sentidos: a linha de cima encosta na de baixo, e a coluna `10` encosta na `00`.
+
+<KarnaughMap n={4} ones={[3, 4, 5, 8, 9, 10, 11, 15]} groups legend label="Exemplo 6 da aula 10" />
+
+- **Grupo 1:** as células `1111` e `1011`. O `B` muda e sai. Termo: <BoolExpression expr="A·C·D" />.
+- **Grupo 2:** a linha `10` inteira. O `C` e o `D` mudam e saem. Termo: <BoolExpression expr="A·!B" />.
+- **Grupo 3:** as células `0100` e `0101`. O `D` muda e sai. Termo: <BoolExpression expr="!A·B·!C" />.
+- **Grupo 4:** as células `0011` e `1011`, que dão a volta de cima para baixo. O `A` muda e sai. Termo: <BoolExpression expr="!B·C·D" />.
+
+Resultado: S = <BoolExpression expr="A·C·D+A·!B+!A·B·!C+!B·C·D" />. A ordem dos termos não importa.
+
+### 4. Refaça passo a passo
+
+Percorra os dois mapas acima, uma etapa de cada vez: copiar as linhas, achar os grupos, ler cada letra e somar os termos.
+
+**3 variáveis**
+
+<KarnaughWalkthrough client:visible n={3} ones={[2, 3, 6, 7, 5]} />
+
+**4 variáveis**
+
+<KarnaughWalkthrough client:visible n={4} ones={[3, 4, 5, 8, 9, 10, 11, 15]} />
+
+</Secao>
+
+<Secao id="exemplos" titulo="Exemplos 1 a 6">
+
+Toque num exemplo para resolvê-lo numa bancada: monte o mapa, simplifique e compare com a resposta do vídeo. Exemplos 1 a 6 do vídeo da aula 10. O exemplo 6 usa 4 variáveis.
+
+<KarnaughExamples client:visible aulas={[10]} />
+
+</Secao>
+
+<Secao id="editor" titulo="Monte o mapa">
+
+Clique numa célula para trocar `0` e `1`. Os grupos e a expressão mais curta aparecem ao lado. Escolha 2, 3 ou 4 variáveis.
+
+<KarnaughEditor client:visible initialN={3} />
+
+</Secao>
+
+<Secao id="treino" titulo="Treino: da tabela-verdade ao mapa simplificado">
+
+Cada sorteio traz uma tabela-verdade. Monte o mapa, marque os grupos e digite a expressão mais curta. A página confere o mapa e depois a expressão.
+
+<KarnaughTrainer client:visible />
+
+</Secao>
+
+<Secao id="formatos" titulo="Como aparece nos exercícios">
+
+Os exercícios de Karnaugh vêm em três formatos:
+
+- **Tabela-verdade:** monte o mapa e simplifique.
+- **Expressão:** monte o mapa a partir da expressão e simplifique. O exemplo 6 da [aula 09](../aula-09/#exemplos) tem esse formato.
+- **Mapa pronto:** diga quantos grupos tem e quais são.
+
+O treino acima cobre os dois primeiros, e a próxima seção cobre o terceiro.
+
+</Secao>
+
+<Secao id="sua-vez" titulo="Sua vez: qual é a forma mais simples?">
+
+Neste texto, `!B` é o `B` com barra em cima. Monte os grupos na cabeça, escolha uma resposta e só depois veja a resolução.
+
+<QuestoesKarnaugh client:visible label="Mapa" itens={[
+  { src: 'Aula 10, vídeo', n: 3, ones: [0, 2, 4, 6], errados: ['C', '!A·!C'], posicao: 1, why: 'Resolução da página (conferida pelo mapa).' },
+  { src: 'Aula 10, vídeo', n: 4, ones: [0, 2, 8, 10], errados: ['!B', 'B·D'], posicao: 2, why: 'Resolução da página (conferida pelo mapa).' },
+  { src: 'Aula 10, vídeo', n: 3, ones: [3, 6, 7], errados: ['A·B·C', 'B'], why: 'Resolução da página (conferida pelo mapa).' },
+  { src: 'Aula 10, exemplo 4', n: 3, ones: [1, 5, 4, 7, 6], contar: true, why: 'A célula 101 fica nos dois grupos.' },
+  { src: 'Aula 10, exemplo 6', n: 4, ones: [3, 4, 5, 8, 9, 10, 11, 15], celulas: [3, 11], errados: ['A·C·D', 'B·C·D'], q: 'Qual é o termo do grupo que dá a volta de cima para baixo?', why: 'Esse grupo dá a volta de cima para baixo.' },
+  {
+    src: 'Aula 10, vídeo',
+    q: 'A linha <code>110</code> da tabela-verdade tem <code>S = 1</code>. Em qual célula do mapa de 3 variáveis vai esse <code>1</code>?',
+    o: ['linha A = 1, coluna 10', 'linha A = 1, coluna 11', 'linha A = 0, coluna 10'],
+    a: 0,
+    why: '<code>A=1</code> escolhe a linha de baixo, e <code>BC=10</code> escolhe a coluna <code>10</code>, que é a última, depois da <code>11</code>.',
+  },
+]} />
+
+</Secao>
+
+<Secao id="simulado" titulo="Simulado das aulas 07 a 10">
+
+Dez questões de portas lógicas, circuitos, De Morgan e Karnaugh. Neste texto, `!A` é o `A` com barra em cima. Faça as contas no papel e só depois escolha.
+
+<QuestoesKarnaugh client:visible label="Questão" itens={[
+  { src: 'Aula 07, slide 7', q: '<code>1 + 1</code> = ?', o: ['0', '1'], a: 1, why: 'Na soma lógica, o máximo é <code>1</code>.' },
+  { src: 'Aula 07, slide 18', q: 'Porta <code>NAND</code> com <code>A=1</code> e <code>B=1</code>. <code>S = ?</code>', o: ['0', '1'], a: 0, why: 'A <code>NAND</code> só dá <code>0</code> quando todas as entradas são <code>1</code>.' },
+  { src: 'Aula 07, slide 20', q: 'Porta <code>XOR</code> com <code>A=1</code> e <code>B=0</code>. <code>S = ?</code>', o: ['0', '1'], a: 1, why: 'As entradas são diferentes, então a <code>XOR</code> dá <code>1</code>.' },
+  { src: 'Aula 10, exemplo 6', n: 4, ones: [3, 4, 5, 8, 9, 10, 11, 15], celulas: [3, 11], errados: ['A·C·D', 'B·C·D'], q: 'Neste mapa, as células <code>0011</code> e <code>1011</code> formam um grupo que dá a volta de cima para baixo. Qual termo ele gera?' },
+  { src: 'Aula 08, slide 5', q: '<code>!(A·B)</code> = ?', o: ['!A·!B', '!A+!B', 'A+B'], a: 1, why: 'De Morgan: a barra quebra e o <code>·</code> vira <code>+</code>.' },
+  { src: 'Aula 09, exemplo 5', n: 2, ones: [1, 2], errados: ['A+B', 'A·B'], posicao: 1, q: 'Mapa de 2 variáveis, com <code>1</code> só nas células <code>01</code> e <code>10</code>. Qual é a forma mais simples?', why: 'Os dois <code>1</code> estão na diagonal, e na diagonal nada simplifica. Esta é a tabela da <code>XOR</code>: <code>A ⊕ B</code>.' },
+  { src: 'Aula 07, exemplo 1 (slides 9 e 10)', q: 'Em <code>S = A+B·C</code>, qual porta gera a saída?', o: ['OU', 'E', 'NÃO'], a: 0, why: 'O <code>·</code> vem antes do <code>+</code>. O <code>+</code> é a última conta, então a porta da saída é a <code>OU</code>.' },
+  { src: 'Aula 10, vídeo', q: 'Qual é a ordem das colunas de 2 bits no mapa de Karnaugh?', o: ['00 01 10 11', '00 01 11 10', '00 11 01 10'], a: 1, why: 'Vizinhos mudam só um bit: <code>00 → 01 → 11 → 10</code>.' },
+  { src: 'Aula 10, vídeo', q: 'Num mapa de 3 variáveis, um grupo de 4 células vira um termo com quantas letras?', o: ['1', '2', '3'], a: 0, why: 'Um grupo de 4 apaga 2 letras. Sobra <code>3 − 2 = 1</code> letra.' },
+  { src: 'Aula 07, exemplo 4 (slides 22 e 23)', q: 'Exemplo 4 dos slides: <code>A=0, B=1, C=0, D=1</code>.<br><code>S = !(!(A+B)+!(C·D))</code> = ?', o: ['0', '1'], a: 0, why: '<code>A+B = 1</code>, e a <code>NOR</code> dá <code>0</code>. <code>C·D = 0</code>, e a <code>NAND</code> dá <code>1</code>. Depois <code>0 + 1 = 1</code>, e a barra grande inverte: <code>0</code>.' },
+]} />
+
+</Secao>
+
+<Secao id="resumo" titulo="Resumo das aulas 07 a 10">
+
+Revise esta tela depois de fazer o simulado. Cada tópico leva de volta à seção da aula que o explica.
+
+### As sete portas
+
+Detalhes na [aula 07](../aula-07/#portas) e nas [portas derivadas](../aula-07/#derivadas).
+
+| Porta | Símbolo | Expressão | A saída |
+|---|---|---|---|
+| `AND` (E) | <GateSymbol gate="AND" /> | <BoolExpression expr="A·B" /> | `1` só se todas as entradas são `1` |
+| `OR` (OU) | <GateSymbol gate="OR" /> | <BoolExpression expr="A+B" /> | `1` se alguma é `1` |
+| `NOT` (NÃO) | <GateSymbol gate="NOT" /> | <BoolExpression expr="!A" /> | inverte o valor |
+| `NAND` (NÃO E) | <GateSymbol gate="NAND" /> | <BoolExpression expr="!(A·B)" /> | `0` só se todas são `1` |
+| `NOR` (NÃO OU) | <GateSymbol gate="NOR" /> | <BoolExpression expr="!(A+B)" /> | `1` só se todas são `0` |
+| `XOR` (OU exclusivo) | <GateSymbol gate="XOR" /> | <BoolExpression expr="A^B" /> | `1` se as entradas são diferentes |
+| `XNOR` (NÃO OU exclusivo) | <GateSymbol gate="XNOR" /> | <BoolExpression expr="!(A^B)" /> | `1` se as entradas são iguais |
+
+### Regras de conta
+
+- **Ordem das contas:** parênteses e barras, depois `·`, depois `+`. Exemplo: <BoolExpression expr="A·B+C" /> é <BoolExpression expr="(A·B)+C" />. Veja [montar o circuito a partir da expressão](../aula-07/#montar).
+- **De Morgan:** quebre a barra e troque o sinal. <BoolExpression expr="!(A·B)" /> `=` <BoolExpression expr="!A+!B" /> e <BoolExpression expr="!(A+B)" /> `=` <BoolExpression expr="!A·!B" />. Veja a [seção de De Morgan](../aula-08/#morgan).
+- **Duas barras:** inverter duas vezes volta ao início: <BoolExpression expr="!!A" /> `= A`.
+- **Tabela-verdade:** `n` entradas dão `2ⁿ` linhas: 2 entradas, 4 linhas; 3 entradas, 8; 4 entradas, 16. Escreva as entradas contando em binário. Veja [ler o circuito e montar a tabela](../aula-08/#ler) e [a tabela-verdade do circuito](../aula-08/#tabela).
+- **Karnaugh:** colunas e linhas em `00, 01, 11, 10`. Grupos de 1, 2, 4 ou 8, só com `1`, o maior possível. As bordas se tocam. Veja as [regras dos grupos](../aula-09/#regras) e os [rótulos com 3 e 4 variáveis](#rotulos).
+
+<Callout tipo="atencao" titulo="As três armadilhas mais comuns">
+  `1 + 1 = 1`. Barra sobre o grupo não é barra em cada letra. `XOR` com `1` e `1` dá `0`.
+</Callout>
+
+### Onde estudar cada parte
+
+- **Bits e as três operações primárias:** [aula 07, bits](../aula-07/#bits).
+- **Portas e circuitos:** [aula 07, portas](../aula-07/#portas), [derivadas](../aula-07/#derivadas) e [montar](../aula-07/#montar).
+- **De Morgan e exercícios de circuitos:** [aula 08, De Morgan](../aula-08/#morgan) e [exercícios](../aula-08/#montar).
+- **Ler circuitos e tabelas:** [aula 08, ler](../aula-08/#ler), [tabela](../aula-08/#tabela) e [exercícios finais](../aula-08/#finais).
+- **Karnaugh com 2 variáveis:** [aula 09, passo a passo](../aula-09/#passo-a-passo) e [por que funciona](../aula-09/#porque).
+- **Karnaugh com 3 e 4 variáveis:** [rótulos](#rotulos), [passo a passo](#passo-a-passo) e [exemplos](#exemplos).
+
+</Secao>

@@ -1,0 +1,195 @@
+---
+materia: logica-matematica
+numero: 9
+titulo: Mapa de Karnaugh com 2 variáveis
+resumo: A tabela-verdade em grade, grupos de 1 vizinhos e a expressão mais curta.
+tipo: video
+fonte: content/logica-matematica/fontes/aula-09.md
+video: https://www.youtube.com/watch?v=ZtQLsH1SxC4
+secoes:
+  - { id: mapa, titulo: O mapa de Karnaugh, resumo: A tabela-verdade arrumada em grade, com rótulos 0 e 1 }
+  - { id: passo-a-passo, titulo: "Passo a passo: da tabela-verdade ao mapa simplificado", resumo: Cada linha vira uma célula, os 1 vizinhos viram grupos e cada grupo vira um termo }
+  - { id: regras, titulo: As regras dos grupos, resumo: Tamanhos, vizinhas, bordas e como ler um grupo }
+  - { id: porque, titulo: Por que funciona, resumo: Juntar dois 1 vizinhos usa a regra X + barra de X = 1 }
+  - { id: exemplos, titulo: Exemplos 1 a 6, resumo: Os seis exemplos do vídeo, resolvidos num mapa de 2 variáveis }
+  - { id: editor, titulo: Monte o mapa, resumo: Clique nas células e veja os grupos e a expressão }
+  - { id: sua-vez, titulo: Sua vez, resumo: Qual é a forma mais simples deste mapa? }
+visuais_pendentes: []
+---
+import { Secao, Callout, QuestoesKarnaugh, BooleanTruthTable, BoolExpression, KarnaughMap, KarnaughWalkthrough, KarnaughExamples, KarnaughEditor, Termo } from '@/materias/logica-matematica/mdx';
+
+<Secao id="mapa" titulo="O mapa de Karnaugh: junte os 1 vizinhos e apague a letra que muda">
+
+O <Termo t="Mapa de Karnaugh">mapa de Karnaugh</Termo> é a tabela-verdade arrumada em grade. **Cada grupo de `1` vizinhos vira um termo curto, e a expressão fica menor.**
+
+Esta aula acompanha o [vídeo da aula 09, com 2 variáveis](https://www.youtube.com/watch?v=ZtQLsH1SxC4). Com 2 variáveis, o mapa tem 4 células, uma para cada linha da tabela-verdade.
+
+### Os rótulos
+
+<KarnaughMap n={2} ones={[]} label="Mapa de 2 variáveis, vazio" />
+
+- **Linhas:** a primeira linha é `A = 0` (`A` barrado) e a segunda é `A = 1`.
+- **Colunas:** a primeira coluna é `B = 0` (`B` barrado) e a segunda é `B = 1`.
+- **Nome de cada célula:** a letra que vale `0` entra barrada e a que vale `1` entra normal. A célula de cima, à esquerda, é <BoolExpression expr="!A·!B" />.
+- **O número pequeno** em cada célula é o <Termo t="Mintermo">mintermo</Termo>: a linha da tabela-verdade daquela célula.
+
+Nos livros, o mais comum é rotular só com `0` e `1`. As letras barradas ajudam a entender de onde vem o mapa. O mapa também pode vir na vertical ou com `A` e `B` trocados: o método é o mesmo.
+
+### A ordem das colunas
+
+Entre duas células vizinhas, só **um bit** muda. É o <Termo t="Código Gray">código Gray</Termo>: `00, 01, 11, 10`. Com 2 variáveis, a ordem `0, 1` já cumpre a regra. Com 3 e 4 variáveis, as colunas e as linhas de 2 bits seguem essa ordem, e a volta de uma borda à outra passa a importar: veja os [rótulos com 3 e 4 variáveis](../aula-10/#rotulos).
+
+</Secao>
+
+<Secao id="passo-a-passo" titulo="Passo a passo: da tabela-verdade ao mapa simplificado">
+
+Os capítulos abaixo seguem a mesma tabela-verdade, a de `S = 1` nas linhas `00` e `10`. No fim, o passo a passo da página refaz o caminho com outra tabela.
+
+### 1. Para que serve
+
+A tabela-verdade tem toda a informação: para cada combinação de `A` e `B`, ela diz o valor de `S`.
+
+<BooleanTruthTable expr="!A·!B+A·!B" />
+
+Para escrever `S` direto da tabela, pegue um termo para cada `1`: S = <BoolExpression expr="!A·!B+A·!B" />. Funciona, mas a expressão é longa. O mapa de Karnaugh leva da expressão longa até a curta: S = <BoolExpression expr="!B" />.
+
+### 2. Cada linha vira uma célula
+
+O mapa é a mesma tabela, arrumada em grade. Cada linha da tabela vira uma célula:
+
+- a linha `00` vira a célula de cima, à esquerda: <BoolExpression expr="!A·!B" />;
+- a linha `01` vira a célula de cima, à direita: <BoolExpression expr="!A·B" />;
+- a linha `10` vira a célula de baixo, à esquerda: <BoolExpression expr="A·!B" />;
+- a linha `11` vira a célula de baixo, à direita: <BoolExpression expr="A·B" />.
+
+### 3. Rótulos
+
+Veja a linha de cima: o `A` vale `0` nas duas células, e só o `B` muda. Ela é a linha de <BoolExpression expr="!A" />. Na linha de baixo, o `A` vale `1` nas duas células: é a linha de `A`.
+
+Agora as colunas. Na da esquerda, o `B` vale `0` nas duas células: é a coluna de <BoolExpression expr="!B" />. Na da direita, o `B` vale `1`: é a coluna de `B`. Com os rótulos nas bordas, os nomes das células saem deles.
+
+<KarnaughMap n={2} ones={[0, 2]} highlight={new Set([0, 2])} groups={false} label="Coluna do B barrado em destaque" />
+
+### 4. Preencher
+
+Copie cada saída `S` da tabela para a sua célula, uma por uma. A linha `00` tem `S = 1`: o `1` vai para a linha `0`, coluna `0` do mapa. A linha `01` tem `S = 0`, a linha `10` tem `S = 1` e a linha `11` tem `S = 0`.
+
+<KarnaughMap n={2} ones={[0, 2]} groups={false} label="Mapa preenchido, sem grupos" />
+
+O erro mais comum é copiar para a célula errada: confira a linha e a coluna. Outro jeito, o do vídeo: marque só os `1` e preencha o resto com `0`.
+
+### 5. Vizinhas
+
+Cada célula tem <Termo t="Célula vizinha (adjacente)">vizinhas</Termo>. Escolha uma, como a `00`.
+
+- **Em cima ou embaixo:** a vizinha é a `10`. Só o `A` muda entre as duas.
+- **Do lado:** a vizinha é a `01`. Só o `B` muda entre as duas.
+- **Na diagonal:** nunca. Entre células na diagonal mudam duas letras ao mesmo tempo, e nada simplifica.
+
+<KarnaughMap n={2} ones={[0, 2]} groups={false} highlight={new Set([0, 2])} label="Vizinha de cima para baixo: 00 e 10" />
+
+<KarnaughMap n={2} ones={[0, 1]} groups={false} highlight={new Set([0, 1])} label="Vizinha do lado: 00 e 01" />
+
+<KarnaughMap n={2} ones={[0, 3]} groups={false} highlight={new Set([0])} marked={new Set([3])} label="Diagonal: 00 e 11 não são vizinhas" />
+
+
+### 6. Formar grupos
+
+Procure os `1` vizinhos. Aqui, as células `00` e `10` têm `1` e são vizinhas. Junte os dois num retângulo: isso é um <Termo t="Grupo (Karnaugh)">grupo</Termo> de 2 células.
+
+<KarnaughMap n={2} ones={[0, 2]} groups label="Um grupo de 2 células" />
+
+O grupo é um retângulo de 1, 2, 4 ou 8 células. Nunca 3 ou 6. Um L de 3 células está errado, mesmo com todas as células sendo `1`:
+
+<KarnaughMap n={2} ones={[0, 1, 2]} groups={false} marked={new Set([0, 1, 2])} label="Errado: um L de 3 células" />
+
+Use o maior grupo possível e o menor número de grupos. Um `1` sozinho, que não tem vizinho, vira um grupo de 1.
+
+### 7. Ler o grupo
+
+Olhe o valor de cada letra dentro do grupo das células `00` e `10`:
+
+- **`A`:** vale `0` e `1`. Muda, então **sai**.
+- **`B`:** vale `0` nas duas células. Fica `0`, então entra barrada: <BoolExpression expr="!B" />.
+
+A letra que muda sai e a que fica `0` entra barrada: S = <BoolExpression expr="!B" />. Confira na tabela: em todas as linhas, o `S` é igual a <BoolExpression expr="!B" />.
+
+### 8. Dois grupos
+
+Este mapa tem três `1` e um `0`.
+
+<KarnaughMap n={2} ones={[0, 1, 2]} groups legend label="Dois pares que se sobrepõem" />
+
+- **Primeiro par:** as células `00` e `01`. O `A` fica `0` e o `B` muda, então o termo é <BoolExpression expr="!A" />.
+- **Segundo par:** as células `00` e `10`. O `B` fica `0`, e o termo é <BoolExpression expr="!B" />. Um `1` pode estar em dois grupos.
+
+Os termos se juntam com `+`, em qualquer ordem: S = <BoolExpression expr="!A+!B" />. Curiosidade (não é exigido): é uma `NAND`.
+
+### 9. Quando não simplifica
+
+Este mapa tem `1` só nas células `01` e `10`. Dois `1` na diagonal não se juntam, então não vale agrupar os dois.
+
+<KarnaughMap n={2} ones={[1, 2]} groups legend label="Dois 1 na diagonal" />
+
+Cada `1` vira um grupo de 1, com os termos <BoolExpression expr="!A·B" /> e <BoolExpression expr="A·!B" />. Nada simplifica: S = <BoolExpression expr="!A·B+A·!B" />. Curiosidade (não é exigido): é a tabela da `XOR`, `A ⊕ B`.
+
+### 10. Refaça passo a passo
+
+Agora percorra o caminho completo com a tabela do capítulo 8: copiar cada linha, achar os grupos, ler cada letra e somar os termos.
+
+<KarnaughWalkthrough client:visible n={2} ones={[0, 1, 2]} />
+
+As regras que você acabou de usar estão resumidas na [próxima seção](#regras). Com 3 e 4 variáveis o caminho é o mesmo, e o [passo a passo da aula 10](../aula-10/#passo-a-passo) mostra os novos cuidados.
+
+</Secao>
+
+<Secao id="regras" titulo="As regras dos grupos, em resumo">
+
+- **Só `1`, só vizinhas.** Um grupo tem só células com `1`, todas vizinhas: lado a lado ou uma sobre a outra. **Nunca na diagonal.** Um `1` sozinho vira um grupo de 1.
+- **Tamanho.** O grupo é um retângulo de 1, 2, 4 ou 8 células (<Termo t="Par, quarteto, octeto">par, quarteto, octeto</Termo>). Nunca uma quantidade ímpar, exceto o grupo de 1, e nunca em L.
+- **O maior possível.** Use sempre o maior grupo possível e o menor número de grupos. Um `1` pode estar em mais de um grupo.
+- **As bordas se tocam,** como no Pac-Man. Com 2 variáveis isso já está dentro da grade. Com 3 e 4 variáveis a volta decide grupos: veja a [aula 10](../aula-10/#rotulos).
+- **De grupo a termo.** Cada grupo vira um termo com `·`. A letra que fica `1` entra, a que fica `0` entra barrada, e a que muda sai. Os termos se juntam com `+`, em qualquer ordem: `A + B = B + A`. O resultado é uma <Termo t="Soma de produtos">soma de produtos</Termo>.
+- **Quanto cada grupo apaga.** Um grupo de 2 apaga 1 letra, um de 4 apaga 2 e um de 8 apaga 3.
+
+</Secao>
+
+<Secao id="porque" titulo="Por que funciona">
+
+Juntar dois `1` vizinhos é usar a regra <BoolExpression expr="X+!X" /> `= 1`. Exemplo, com 3 variáveis:
+
+<BoolExpression expr="A·!B·C+A·B·C" /> `=` <BoolExpression expr="A·C·(!B+B)" /> `= A·C·1 = A·C`
+
+As duas células só diferem no `B`. Ele aparece com e sem barra, então a soma dele dá `1` e some. Um grupo de 2 apaga 1 letra, um grupo de 4 apaga 2 letras e um grupo de 8 apaga 3 letras.
+
+<Callout tipo="atencao" titulo="Armadilha">
+  O erro mais comum é copiar a tabela-verdade errado para o mapa, em especial a ordem das colunas `11` e `10` (com 3 e 4 variáveis). E não esqueça a volta: a coluna `10` é vizinha da coluna `00`.
+</Callout>
+
+</Secao>
+
+<Secao id="exemplos" titulo="Exemplos 1 a 6">
+
+Toque num exemplo para resolvê-lo numa bancada: monte o mapa, simplifique e compare com a resposta do vídeo. Exemplos 1 a 6 do vídeo da aula 09.
+
+<KarnaughExamples client:visible aulas={[9]} />
+
+</Secao>
+
+<Secao id="editor" titulo="Monte o mapa">
+
+Clique numa célula para trocar `0` e `1`. Os grupos e a expressão mais curta aparecem ao lado. Com 2 variáveis, o mapa começa com `1` nas células `01`, `10` e `11`.
+
+<KarnaughEditor client:visible initialN={2} />
+
+</Secao>
+
+<Secao id="sua-vez" titulo="Sua vez: qual é a forma mais simples?">
+
+Neste texto, `!B` é o `B` com barra em cima. Monte os grupos na cabeça, escolha uma forma e só depois veja a resolução.
+
+<QuestoesKarnaugh client:visible label="Mapa" itens={[
+  { src: 'Aula 09, exemplo 6', n: 2, ones: [2, 3], errados: ['B', 'A·B'] },
+]} />
+
+</Secao>
