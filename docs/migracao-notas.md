@@ -14,6 +14,10 @@ Things the component and source tasks left for the migration (T7) or for review.
 
 - **Exercícios em sala 03–06:** the slide text layer has no overbars. The archived page used e.g. `!(!(A+B)+!(C·D))` for 04. Use what `fontes/aula-08.md` reads from the images; report any difference from the archived page.
 
+## Aula 05
+
+- **Desafio 1–4 (slides 28–31) have no key on the slides.** The archived 1B 2B 3C 4A were computed. Mark them "Resolução da página (conferida pela tabela-verdade)".
+
 ## All aulas
 
 - **Quiz citation** is shown after answering (it was visible before answering on the archived page).
