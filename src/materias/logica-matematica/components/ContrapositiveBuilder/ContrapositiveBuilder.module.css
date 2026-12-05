@@ -1,0 +1,72 @@
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(14px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
+.titulo { font-size: 20px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
+.small { font-size: 14px; color: var(--ink2); }
+.dado { font-size: 18px; }
+.linha { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 18px; background: var(--bg2); gap: 2px; }
+.seg button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.seg button[aria-pressed='true'] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px color-mix(in oklch, var(--ink) 15%, transparent); }
+.seg button:focus-visible, .peca:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.montagem, .banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.montagem { min-height: 60px; padding: 8px; border-radius: 14px; border: 1.5px dashed var(--line); align-items: center; }
+.vazio { color: var(--ink2); font-size: 15px; padding-inline: 6px; }
+.peca {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+}
+.posta { background: color-mix(in oklch, var(--accent) 13%, var(--card)); border-color: var(--accent); }
+.palavra { font-weight: 700; color: var(--ink2); }
+.peca:disabled { opacity: 0.35; cursor: default; }
+.confere { position: relative; }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.pbtn { background: var(--ink); color: var(--bg); }
+.fb { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; font-size: 16px; background: var(--bg2); }
+.good { background: color-mix(in oklch, var(--ok) 17%, var(--card)); box-shadow: inset 3px 0 0 var(--ok); }
+.warn { background: color-mix(in oklch, var(--warn) 14%, var(--card)); box-shadow: inset 3px 0 0 var(--warn); }
+.bad { background: color-mix(in oklch, var(--danger) 12%, var(--card)); box-shadow: inset 3px 0 0 var(--danger); }
+.good > b { color: color-mix(in oklch, var(--ok) 72%, var(--ink)); }
+.warn > b { color: color-mix(in oklch, var(--warn) 72%, var(--ink)); }
+.bad > b { color: color-mix(in oklch, var(--danger) 72%, var(--ink)); }
+@media (hover: hover) and (pointer: fine) {
+  .peca:not(:disabled):hover { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peca, .btn { transition: transform 160ms ease-out, background-color 150ms ease, opacity 150ms ease; }
+  .peca:active:not(:disabled), .btn:active { transform: scale(0.97); }
+}

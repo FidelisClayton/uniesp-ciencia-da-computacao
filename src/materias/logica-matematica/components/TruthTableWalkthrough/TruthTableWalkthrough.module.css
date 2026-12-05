@@ -1,0 +1,37 @@
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(14px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
+.titulo { font-size: 20px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
+.small { font-size: 14px; color: var(--ink2); }
+.fala { min-height: 5.6em; padding: 12px 14px; border-radius: 12px; background: var(--bg2); font-size: 17px; line-height: 1.45; }
+.controles { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pos { display: grid; gap: 6px; justify-items: center; font-size: 14px; color: var(--ink2); order: 2; }
+.barra { display: flex; gap: 3px; }
+.barra i { width: 14px; height: 4px; border-radius: 2px; background: var(--line); }
+.barra i.feito { background: var(--accent); }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 96px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.btn[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+.pbtn { background: var(--ink); color: var(--bg); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(.pbtn):not([aria-disabled='true']) { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); }
+  .pbtn:hover { background: color-mix(in oklch, var(--ink) 82%, var(--bg)); }
+}
+@media (max-width: 520px) { .pos { order: 3; flex: 1 0 100%; } .controles > .btn { flex: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 150ms ease, transform 160ms ease-out; }
+  .btn:active { transform: scale(0.97); }
+}

@@ -1,0 +1,9 @@
+.raiz { display: grid; gap: 18px; }
+.painel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(14px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
+.titulo { font-size: 20px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
+.small { font-size: 14px; color: var(--ink2); }
+.chaves { display: flex; flex-wrap: wrap; gap: 8px; }
+.resumo { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; font-size: 14px; color: var(--ink2); }
+.resumo li { display: inline-flex; gap: 6px; align-items: center; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.cabeca { display: flex; justify-content: space-between; align-items: center; gap: 8px; }

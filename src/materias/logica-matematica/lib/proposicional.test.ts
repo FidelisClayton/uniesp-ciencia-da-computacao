@@ -374,3 +374,67 @@ describe('quiz legado: traduções (Aula 02 e 03)', () => {
     expect(equivalent('A ∧ B → C', '(A ∨ B) → C').ok).toBe(false);
   });
 });
+
+import { checkRebuild, walkthroughSteps } from './proposicional';
+
+describe('walkthroughSteps (Aula 02, atividade 1)', () => {
+  const steps = walkthroughSteps('(¬p) ∨ (q → r)');
+  it('tem um passo por etapa: introdução, linhas, 3 variáveis, 3 colunas, fim', () => {
+    expect(steps.map((s) => s.kind)).toEqual(['intro', 'linhas', 'variavel', 'variavel', 'variavel', 'sub', 'sub', 'sub', 'fim']);
+  });
+  it('preenche toda coluna exatamente uma vez, a última variável primeiro', () => {
+    expect(steps.flatMap((s) => s.add)).toEqual([2, 1, 0, 3, 4, 5]);
+  });
+  it('destaca as linhas que decidem: q → r falsa (linhas 2 e 6), ∨ com as duas partes F (linha 2), resultado F (linha 2)', () => {
+    expect(steps[6].hr).toEqual([1, 5]);
+    expect(steps[7].hr).toEqual([1]);
+    expect(steps[8].hr).toEqual([1]);
+    expect(steps[7].hc).toEqual([3, 4]);
+  });
+});
+
+describe('checkRebuild (Monte a equivalente)', () => {
+  it('contrapositiva certa, original, forma com "ou" e frase incompleta', () => {
+    expect(checkRebuild(['Se', 'nQ', 'então', 'nP'], 'c').kind).toBe('certa');
+    expect(checkRebuild(['Se', 'P', 'então', 'Q'], 'c').kind).toBe('original');
+    expect(checkRebuild(['nP', 'ou', 'Q'], 'o').kind).toBe('certa');
+    expect(checkRebuild(['Q', 'ou', 'nP'], 'o').kind).toBe('certa');
+    expect(checkRebuild(['Se', 'nQ'], 'c').kind).toBe('incompleta');
+  });
+  it('equivalente de outra forma e errada com a linha que difere', () => {
+    expect(checkRebuild(['nP', 'ou', 'Q'], 'c')).toMatchObject({ kind: 'outra-forma', condicional: false });
+    expect(checkRebuild(['Se', 'nQ', 'então', 'nP'], 'o')).toMatchObject({ kind: 'outra-forma', condicional: true });
+    expect(checkRebuild(['Se', 'nP', 'então', 'nQ'], 'c')).toMatchObject({ kind: 'errada', a: false, b: true });
+  });
+});
+
+import { analyze } from './proposicional';
+
+describe('analyze', () => {
+  it('devolve expressão, erro com posição ou limite de variáveis', () => {
+    expect(analyze('p ∧ q').expr).not.toBeNull();
+    expect(analyze('').erro).toBe('');
+    expect(analyze('p ∧ ∨ q')).toEqual({ expr: null, erro: expect.stringContaining('posição 5') });
+    expect(analyze('a ∧ b ∧ c ∧ d ∧ e ∧ f').erro).toBe('Use no máximo 5 proposições diferentes.');
+  });
+});
+
+import { checkColumn } from './proposicional';
+
+describe('checkColumn (Aula 04, exercícios 3 a 6)', () => {
+  it('ex. 3, linhas na ordem do slide (VV, VF, FF, FV): A → (B → A) é V em todas, o slide traz F na 4ª', () => {
+    const c = checkColumn('A → (B → A)', 'VVVF', [[1, 1], [1, 0], [0, 0], [0, 1]]);
+    expect(c.correct).toEqual([true, true, true, true]);
+    expect(c.differ).toEqual([false, false, false, true]);
+    expect(c.reordered).toBe(true);
+  });
+  it('ex. 6 na ordem da aula, 8 linhas', () => {
+    const c = checkColumn('(¬P) ∨ (Q → R)', 'VFVVVVVV');
+    expect(vf(c.correct)).toBe('VFVVVVVV');
+    expect(c.differ.some(Boolean)).toBe(false);
+    expect(c.reordered).toBe(false);
+  });
+  it('recusa uma coluna com o número errado de linhas', () => {
+    expect(() => checkColumn('p ∧ q', 'VF')).toThrow(LogicError);
+  });
+});

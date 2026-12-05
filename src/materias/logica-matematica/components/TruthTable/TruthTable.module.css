@@ -1,0 +1,66 @@
+.raiz { display: grid; gap: 10px; justify-items: start; max-width: 100%; }
+.rolagem { overflow-x: auto; max-width: 100%; border-radius: 12px; justify-self: stretch; }
+.rolagem:focus-visible { outline-offset: 2px; }
+.tt {
+  font-family: 'Noto Sans Math', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  margin-inline: auto;
+}
+.tt th, .tt td { text-align: center; }
+.tt th {
+  font-size: 13px;
+  color: var(--ink2);
+  font-weight: 600;
+  border-block-end: 1px solid var(--line);
+  vertical-align: bottom;
+  white-space: nowrap;
+  padding: 8px 12px;
+}
+.tt th code { font-size: 14px; background: none; padding: 0; }
+.tt td { padding: 4px 8px; }
+.vr { color: var(--ink); }
+.vsep { border-inline-start: 1px solid var(--line); }
+.tt th.res { color: var(--ink); }
+.tt td.res { background: color-mix(in oklch, var(--ink2) 5%, transparent); }
+.tt td.res.t { background: color-mix(in oklch, var(--ok) 14%, var(--card)); }
+.tt td.res.f { background: color-mix(in oklch, var(--danger) 12%, var(--card)); }
+.tt td.res.t > span { background: transparent; color: var(--ok); }
+.tt td.res.f > span { background: transparent; color: var(--danger); }
+.tt tr.cur td { background: color-mix(in oklch, var(--accent) 14%, transparent); }
+.tt tr.cur td.res.t { background: color-mix(in oklch, var(--ok) 26%, var(--card)); }
+.tt tr.cur td.res.f { background: color-mix(in oklch, var(--danger) 22%, var(--card)); }
+.tt tr.cur td:first-child { border-radius: 8px 0 0 8px; }
+.tt tr.cur td:last-child { border-radius: 0 8px 8px 0; }
+.tt th.hc, .tt td.hc { background: color-mix(in oklch, var(--accent) 15%, transparent); }
+.tt th.rn, .tt td.rn { color: var(--ink2); font-size: 13px; font-weight: 500; padding-inline: 6px 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.erro { color: var(--danger); font-size: 15px; }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); }
+}
+@media (max-width: 520px) {
+  .tt th, .tt td { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tt tbody tr { transition: background-color 150ms ease; }
+  .novo > span { animation: entra 320ms 120ms var(--ease) both; }
+}
+@keyframes entra { from { opacity: 0; scale: 0.6; } }

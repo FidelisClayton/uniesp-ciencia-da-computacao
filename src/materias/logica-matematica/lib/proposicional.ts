@@ -252,3 +252,113 @@ export function tryParse(source: string): Expr | null {
 export function parseError(source: string): string {
   try { parse(source); return ''; } catch (e) { return (e as Error).message; }
 }
+
+/**
+ * One step of the build-a-table walkthrough. Column indexes count the variables first, then the subexpressions
+ * (the same order as `truthTable`). `add` are the columns filled by the step, `hc` the highlighted columns
+ * and `hr` the highlighted rows (0-based).
+ */
+export interface WalkthroughStep {
+  kind: 'intro' | 'linhas' | 'variavel' | 'sub' | 'fim';
+  /** false only for the intro, which shows the headers before any row */
+  rows: boolean;
+  add: number[];
+  hc: number[];
+  hr: number[];
+  /** the column built by a `variavel` or `sub` step */
+  col?: number;
+}
+
+/**
+ * Steps of aula 02, atividade 1: headers, count rows, one column per variable (last first, "ideia do dobro"),
+ * one column per subexpression (smaller parts first), result. A highlighted row is the one that decides the
+ * connective: V for ∧, F for ∨ and →.
+ */
+export function walkthroughSteps(a: string | Expr): WalkthroughStep[] {
+  const t = truthTable(a);
+  const nv = t.vars.length;
+  const find = (x: Expr) => (x.t === 'var' ? t.vars.indexOf(x.name) : t.strs.indexOf(format(x)) + nv);
+  const out: WalkthroughStep[] = [
+    { kind: 'intro', rows: false, add: [], hc: [], hr: [] },
+    { kind: 'linhas', rows: true, add: [], hc: t.vars.map((_, j) => j), hr: [] },
+  ];
+  for (let j = nv - 1; j >= 0; j--) out.push({ kind: 'variavel', rows: true, add: [j], hc: [j], hr: [], col: j });
+  t.subs.forEach((x, i) => {
+    const c = nv + i;
+    const kids = x.t === 'not' ? [x.arg] : x.t === 'bin' ? [x.left, x.right] : [];
+    const decisive = x.t === 'bin' ? ({ and: true, or: false, imp: false } as Partial<Record<BinOp, boolean>>)[x.op] : undefined;
+    const hr = decisive === undefined ? [] : t.rows.flatMap((r, k) => (r.vals[i] === decisive ? [k] : []));
+    out.push({ kind: 'sub', rows: true, add: [c], hc: kids.filter((k) => k.t !== 'lit').map(find), hr, col: c });
+  });
+  out.push({ kind: 'fim', rows: true, add: [], hc: [nv + t.subs.length - 1], hr: t.res.flatMap((r, k) => (r ? [] : [k])) });
+  return out;
+}
+
+export type RebuildToken = 'Se' | 'então' | 'ou' | 'P' | 'nP' | 'Q' | 'nQ';
+export type RebuildResult =
+  | { kind: 'incompleta' }
+  | { kind: 'original'; formula: string }
+  | { kind: 'certa'; formula: string }
+  /** equivalent to P → Q but not the shape asked for */
+  | { kind: 'outra-forma'; formula: string; condicional: boolean }
+  | { kind: 'errada'; formula: string; env: Env; a: boolean; b: boolean };
+
+const PIECE: Record<string, string> = { P: 'P', nP: '¬P', Q: 'Q', nQ: '¬Q' };
+
+/** Checks the pieces of "Monte a equivalente" against P → Q. `modo`: 'c' contrapositive, 'o' form with "ou". */
+export function checkRebuild(line: RebuildToken[], modo: 'c' | 'o'): RebuildResult {
+  const p = (k: RebuildToken) => PIECE[k];
+  let f: string | null = null;
+  if (line.length === 4 && line[0] === 'Se' && line[2] === 'então' && p(line[1]) && p(line[3])) f = `${p(line[1])} → ${p(line[3])}`;
+  else if (line.length === 3 && line[1] === 'ou' && p(line[0]) && p(line[2])) f = `${p(line[0])} ∨ ${p(line[2])}`;
+  if (!f) return { kind: 'incompleta' };
+  if (modo === 'c' && f === 'P → Q') return { kind: 'original', formula: f };
+  if (modo === 'c' ? f === '¬Q → ¬P' : f === '¬P ∨ Q' || f === 'Q ∨ ¬P') return { kind: 'certa', formula: f };
+  const r = equivalent('P → Q', f);
+  if (r.ok) return { kind: 'outra-forma', formula: f, condicional: f.includes('→') };
+  const bad = r.rows.find((x) => x.a !== x.b)!;
+  return { kind: 'errada', formula: f, env: bad.env, a: bad.a, b: bad.b };
+}
+
+/** Parse plus the variable limit, for fields that take what the student types. Empty text gives no error. */
+export function analyze(source: string, maxVars = 5): { expr: Expr | null; erro: string } {
+  if (!source.trim()) return { expr: null, erro: '' };
+  try {
+    const expr = parse(source);
+    if (variables(expr).length > maxVars) return { expr: null, erro: `Use no máximo ${maxVars} proposições diferentes.` };
+    return { expr, erro: '' };
+  } catch (e) {
+    return { expr: null, erro: (e as Error).message };
+  }
+}
+
+export interface ColumnCheck {
+  vars: string[];
+  /** rows in the order of the slide */
+  envs: Env[];
+  given: boolean[];
+  correct: boolean[];
+  /** true where the slide's value is not the computed one */
+  differ: boolean[];
+  /** the slide does not follow the class row order */
+  reordered: boolean;
+}
+
+/**
+ * Compares the last column printed on a slide ("VVVF", top to bottom) with the computed one.
+ * `order` lists each row's values for the sorted variables (1 = V), when the slide's rows are not in class order.
+ */
+export function checkColumn(a: string | Expr, given: string, order?: (0 | 1 | boolean)[][]): ColumnCheck {
+  const e = asExpr(a);
+  const vars = variables(e);
+  const classOrder = rows(vars);
+  const envs = order ? order.map((r) => Object.fromEntries(vars.map((v, i) => [v, !!r[i]]))) : classOrder;
+  const g = [...given.replace(/\s/g, '')].map((c) => c === 'V');
+  if (g.length !== envs.length) throw new LogicError(`A coluna tem ${g.length} valores, mas a tabela tem ${envs.length} linhas.`);
+  const correct = envs.map((env) => evaluate(e, env));
+  return {
+    vars, envs, given: g, correct,
+    differ: g.map((x, i) => x !== correct[i]),
+    reordered: envs.some((env, i) => vars.some((v) => env[v] !== classOrder[i][v])),
+  };
+}

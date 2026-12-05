@@ -1,0 +1,12 @@
+.veredito {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--bg2);
+}
+.verdadeiro { background: color-mix(in oklch, var(--ok) 15%, var(--card)); color: color-mix(in oklch, var(--ok) 70%, var(--ink)); }
+.falso { background: color-mix(in oklch, var(--danger) 13%, var(--card)); color: color-mix(in oklch, var(--danger) 70%, var(--ink)); }
+.variavel { background: color-mix(in oklch, var(--warn) 15%, var(--card)); color: color-mix(in oklch, var(--warn) 70%, var(--ink)); }

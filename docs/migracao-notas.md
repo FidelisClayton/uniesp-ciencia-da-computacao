@@ -12,7 +12,16 @@ Things the component and source tasks left for the migration (T7) or for review.
 
 ## Aula 08
 
-- **Exercícios em sala 03–06:** the slide text layer has no overbars. The archived page used e.g. `!(!(A+B)+!(C·D))` for 04. Use what `fontes/aula-08.md` reads from the images; report any difference from the archived page.
+- **Exercícios em sala 03–06:** checked against the slide images in `fontes/aula-08.md` (slides 19–30): all four match the archived page's expressions. The text layer's versions without overbars are wrong; do not use them.
+- **Aula 07 slide 23 (example 4):** the slide's final expression shows a single bar over `(A+B)+(C*D)` although its own values use the two inner negations. `fontes/aula-07.md` notes it. On the page, use the expression the values support and add a short note.
+
+## Aulas 07–08 (gates and circuits)
+
+- **Slide citations in stories/tests** are ranges guessed from the archived page (examples 10–12, exercícios em sala 13–24, finais 30–31, tables 26 and 29, De Morgan 5). Use the exact slide numbers from `fontes/aula-07.md` and `fontes/aula-08.md` in the MDX.
+- **Widgets with no component:** the `pairs` panel in `derivadas` and the `pcols` binary-count widget in `tabela`. Carry their content over (as prose, a static table, or a small new component if the content needs interaction). Do not drop them.
+- **Static panels** "Quatro nomes para o mesmo par" and "As 3 operações primárias" (`bits`) are MDX prose.
+- **Exercícios finais** are composed: `Reveal` + `LiveCircuit`, `<details>` hints, `ValueChallenge` with `values`, `BooleanTruthTable mode="steps"` (see the `LiveCircuit` story `ExerciciosFinaisComReveal`).
+- **Multiple-choice items** `q-bits`, `q-ex`, `q-gate`, `q-dm`, `q3a` use the shared `Quiz` (answers computed with `gateOutput`/`evaluateBool`).
 
 ## Aula 05
 
