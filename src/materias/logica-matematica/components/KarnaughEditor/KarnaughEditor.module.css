@@ -1,0 +1,15 @@
+.root { display: grid; gap: 16px; padding: 16px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
+.head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.body { display: grid; gap: 20px; align-items: start; }
+.left { display: grid; gap: 12px; justify-items: start; }
+.right { display: grid; gap: 14px; }
+.small { font-size: 14px; color: var(--ink2); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 99px; font-size: 13px; font-weight: 600; background: color-mix(in oklch, var(--accent) 13%, var(--card)); color: var(--accent); }
+.btn {
+  all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 8px 18px;
+  display: inline-flex; align-items: center; border-radius: 99px; background: var(--bg2); color: var(--ink); font-size: 15px; font-weight: 500;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: color-mix(in oklch, var(--ink) 9%, var(--bg2)); } }
+@media (min-width: 760px) { .body { grid-template-columns: auto minmax(0, 1fr); gap: 32px; } }
