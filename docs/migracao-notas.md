@@ -33,3 +33,7 @@ Things the component and source tasks left for the migration (T7) or for review.
 - **Progress tracking** (`markDone`, nav dots, hero meter) was dropped on purpose.
 - **Reveal label** is "Ver resposta" as on the archived page.
 - **Left-out items** found in the sources so far: aula 01 slide 4 (evaluation dates), aula 01 slides 33 and 36 (Classroom code and logo). The `fontes/` keep them; the aula pages leave them out.
+
+## Aula 06
+
+- **Revisão 10 (a)–(h)**: the archived `tauto` section held 8 classification items for revisão 10. They were left out of aula 04 on purpose and belong to aula 06 (`Questoes` with `classificar`, keys from `fontes/aula-06.md`).

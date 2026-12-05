@@ -57,6 +57,18 @@ Run `pnpm verify` before reporting work.
 - `tests/e2e/`: Playwright. `.storybook/`: Storybook config.
 - `.slides/` (gitignored): input PDFs. `.migracao/` (gitignored): archived site, read-only.
 
+## Writing an aula (MDX)
+
+An aula is `content/<materia>/aulas/aula-NN.mdx`. `content/logica-matematica/aulas/aula-04.mdx` is the reference.
+
+- **Frontmatter** follows the `aulas` schema in `src/content.config.ts`: `materia`, `numero`, `titulo`, `resumo`, `tipo` (aula | revisao | video), `fonte`, `video`, `secoes` (`{id, titulo, resumo}`, in page order; each id must exist as a `<Secao id>` in the body, a test checks it), `visuais_pendentes`.
+- **One import** from the subject barrel: `import { Secao, Callout, TruthTable, Questoes, Termo } from '@/materias/logica-matematica/mdx';`. Never pass components through a `components` map: client directives only work on components imported in the `.mdx`.
+- **Interactive components need `client:visible`** (`<Classifier client:visible />`, `<Questoes client:visible itens={[…]} />`). Static ones (TruthTable without interaction, Callout, VF, Secao) render without it.
+- **Island props must be serializable**: no JSX in props. Question text is an HTML string limited to `<code>` and `<b>`.
+- **Questions** use `Questoes` (a data-driven `Quiz`): answers a truth table decides are computed by the engine (`classificar`, `tautologia`, `entre`, `coluna`); a `gabarito` that disagrees with the engine fails the build. `src` is the citation only ("Aula 04, slide 33").
+- **Glossary terms**: `<Termo t="Tautologia">tautologia</Termo>`; `t` must exist in `content/<materia>/glossario.yaml` (an unknown term fails the build).
+- **Citations**: slide numbers come from `content/<materia>/fontes/aula-NN.md`.
+
 ## Conventions
 
 - Internal links go through the base path: `import.meta.env.BASE_URL` (no trailing slash), as in `` `${import.meta.env.BASE_URL}/pagina/` ``.
