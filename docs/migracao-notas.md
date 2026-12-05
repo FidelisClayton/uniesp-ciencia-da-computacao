@@ -37,3 +37,14 @@ Things the component and source tasks left for the migration (T7) or for review.
 ## Aula 06
 
 - **Revisão 10 (a)–(h)**: the archived `tauto` section held 8 classification items for revisão 10. They were left out of aula 04 on purpose and belong to aula 06 (`Questoes` with `classificar`, keys from `fontes/aula-06.md`).
+
+## Follow-ups from the migration
+
+- **Hand-keyed answers in aulas 01–03:** valor lógico, connective, translation and table-count items are `Questoes` `Texto` items with the key typed (checked once by a temporary test, since deleted). Add computed kinds to `Questoes` (e.g. `valor`: expression + values → V/F; `colunas`: row count) and switch these items, so the answer rule holds for them too.
+- **Atividade 1** appears in aula 01 (slides 34–35) and aula 02 (slides 5–6); it lives only in aula 01.
+- **Section ids for cross-links:** aula-01 `proposicao`, `conectivos`, `traduzir`; aula-02 `tabela`, `valor`, `traduzir`, `morgan`; aula-03 `proposicoes`, `compostas`, `tabela`.
+- **`ComparisonTable` overflow:** its sr-only caption is `position: absolute` and adds ~84px page overflow at 390 when the table is wider than the viewport. Fix in the component (clip the caption / `position: relative` on the wrapper); then aula 06's split tables can be merged back if clearer.
+- **`Questoes` equivalence kind:** aula 05 desafios 1–4 and aula 06 questions 2, 3, 8, 9 use typed answers; add an `equivalente` kind (options are expressions; the right one is equivalent to the given one, computed with `equivalent`).
+- **Partial tables:** aula 06 question 5 describes blank cells in text; `TruthTable` could accept a mask of hidden cells.
+- **Markdown tables** in MDX render unstyled (aula 05 "Forma lógica / Nome / Lê-se"): add base table styles to `global.css` or the aula prose wrapper.
+- **Hand-keyed answers in the aula 10 simulado** (9 items listed in the 09–10 report: 1+1, NAND 1 1, XOR 1 0, De Morgan of !(A·B), last gate of A+B·C, Gray order, letters left by a 4-cell group, aula 07 ex 4 S=0, where cell 110 goes): switch to computed kinds once `Questoes` has boolean kinds.
