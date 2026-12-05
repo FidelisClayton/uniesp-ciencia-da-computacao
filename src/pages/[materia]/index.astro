@@ -1,0 +1,52 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { JumpBar } from '@/components/JumpBar/JumpBar';
+import { LinkRows } from '@/components/LinkRows/LinkRows';
+import { Secao } from '@/components/Secao/Secao';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('materias')).map((m) => ({ params: { materia: m.id } }));
+}
+const { materia } = Astro.params;
+const m = (await getEntry('materias', materia))!.data;
+const base = import.meta.env.BASE_URL;
+const nn = (n: number) => String(n).padStart(2, '0');
+const aulas = (await getCollection('aulas')).map((a) => a.data).filter((a) => a.materia === materia).sort((a, b) => a.numero - b.numero);
+const url = (n: number) => `${base}/${materia}/aula-${nn(n)}/`;
+---
+<BaseLayout title={m.nome} description={m.descricao}>
+  <main>
+    <header class="hero pad">
+      <div class="in">
+        <p class="voltar"><a href={`${base}/`}>← Ciência da Computação</a></p>
+        <h1>{m.nome}</h1>
+        <p class="lede">{m.descricao}</p>
+      </div>
+    </header>
+    <JumpBar
+      client:load
+      items={aulas.map((a) => ({ href: `#aula-${nn(a.numero)}`, label: nn(a.numero), aria: `Aula ${nn(a.numero)}` }))}
+    />
+    {aulas.map((a) => (
+      <Secao id={`aula-${nn(a.numero)}`} numero={nn(a.numero)} titulo={a.titulo} resumo={a.resumo}>
+        <LinkRows
+          items={[
+            ...a.secoes.map((s) => ({ href: `${url(a.numero)}#${s.id}`, label: s.titulo, sub: s.resumo })),
+            ...(a.tipo === 'video' && a.video ? [{ href: a.video, label: 'Vídeo da aula', sub: 'Abre no YouTube', external: true }] : []),
+          ]}
+        />
+      </Secao>
+    ))}
+    <Secao id="glossario" titulo="Glossário" resumo="Os termos da matéria, por assunto, com busca.">
+      <LinkRows items={[{ href: `${base}/${materia}/glossario/`, label: 'Abrir o glossário' }]} />
+    </Secao>
+  </main>
+</BaseLayout>
+<style>
+  .pad { padding-inline: max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .in { max-width: 1180px; margin-inline: auto; display: grid; gap: 14px; }
+  .hero { padding-block: clamp(40px, 7vw, 88px) clamp(28px, 4vw, 48px); }
+  .voltar a { color: var(--ink2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .lede { font-size: clamp(19px, 2vw, 23px); line-height: 1.4; color: var(--ink2); max-width: 50ch; font-weight: 450; }
+</style>

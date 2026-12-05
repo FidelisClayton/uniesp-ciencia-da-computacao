@@ -27,7 +27,7 @@
   text-align: start;
   box-shadow: 0 12px 32px color-mix(in oklch, var(--ink) 14%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 6%, transparent);
 }
-.card b { display: block; font-size: 15px; margin-block-end: 4px; }
+.card > b { display: block; font-size: 15px; margin-block-end: 4px; }
 .card > span { display: block; font-size: 14px; line-height: 1.5; color: var(--ink2); }
 @media (prefers-reduced-motion: no-preference) {
   .card { transition: opacity 140ms var(--ease); }

@@ -1,0 +1,66 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { PartsNav } from '@/components/PartsNav/PartsNav';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props { aula: { numero: number; titulo: string; resumo: string; materia: string; secoes: { id: string; titulo: string }[] } }
+const { aula } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const materia = (await getEntry('materias', aula.materia))!.data;
+const nn = (n: number) => String(n).padStart(2, '0');
+const todas = (await getCollection('aulas')).map((a) => a.data).filter((a) => a.materia === aula.materia);
+const anterior = todas.find((a) => a.numero === aula.numero - 1);
+const proxima = todas.find((a) => a.numero === aula.numero + 1);
+const href = (n: number) => `${base}/${aula.materia}/aula-${nn(n)}/`;
+---
+<BaseLayout title={`Aula ${nn(aula.numero)}: ${aula.titulo} · ${materia.nome}`} description={aula.resumo}>
+  <PartsNav
+    client:load
+    home={{ href: `${base}/${aula.materia}/`, label: materia.nome }}
+    items={aula.secoes.map((s) => ({ href: `#${s.id}`, label: s.titulo }))}
+  />
+  <main>
+    <header class="topo pad">
+      <div class="in">
+        <div class="n" aria-hidden="true">{nn(aula.numero)}</div>
+        <h1><span class="vh">Aula {nn(aula.numero)}: </span>{aula.titulo}</h1>
+        <p class="lede">{aula.resumo}</p>
+      </div>
+    </header>
+    <slot />
+    <footer class="fim pad">
+      <div class="in">
+        <p class="fonte">Baseado nos slides da aula {nn(aula.numero)} de {materia.nome} ({materia.autoria}).</p>
+        <nav class="vizinhas" aria-label="Outras aulas">
+          {anterior ? <a href={href(anterior.numero)}><small>Aula anterior</small><b>{nn(anterior.numero)} · {anterior.titulo}</b></a> : <span />}
+          {proxima ? <a class="dir" href={href(proxima.numero)}><small>Próxima aula</small><b>{nn(proxima.numero)} · {proxima.titulo}</b></a> : <span />}
+        </nav>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>
+<style>
+  .pad { padding-inline: max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .in { max-width: 1180px; margin-inline: auto; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
+  .topo { padding-block: clamp(40px, 7vw, 88px) clamp(28px, 4vw, 48px); }
+  .topo .in { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 14px; align-items: baseline; }
+  .n { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .topo .lede { grid-column: 1 / -1; font-size: clamp(19px, 2vw, 23px); line-height: 1.4; color: var(--ink2); max-width: 50ch; font-weight: 450; }
+  @media (min-width: 900px) {
+    .topo .in { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
+    .n { grid-column: 1 / 4; grid-row: 1 / 3; font-size: clamp(64px, 10vw, 128px); }
+    h1, .topo .lede { grid-column: 4 / 13; }
+  }
+  .fim { padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
+  .fonte { color: var(--ink2); font-size: 15px; }
+  .vizinhas { display: grid; gap: 12px; margin-top: 28px; }
+  .vizinhas a { display: grid; gap: 2px; padding: 14px 18px; border-radius: var(--r); background: var(--bg2); color: var(--ink); text-decoration: none; min-height: 44px; }
+  .vizinhas small { color: var(--ink2); font-size: 13px; }
+  .vizinhas b { font-weight: 600; }
+  @media (min-width: 700px) {
+    .vizinhas { grid-template-columns: 1fr 1fr; }
+    .vizinhas .dir { grid-column: 2; text-align: right; }
+  }
+  @media (hover: hover) and (pointer: fine) { .vizinhas a:hover b { color: var(--accent); } }
+</style>

@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from 'astro:content';
+import AulaLayout from '@/layouts/AulaLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('aulas')).map((a) => ({
+    params: { materia: a.data.materia, aula: `aula-${String(a.data.numero).padStart(2, '0')}` },
+    props: { entry: a },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<AulaLayout aula={entry.data}><Content /></AulaLayout>

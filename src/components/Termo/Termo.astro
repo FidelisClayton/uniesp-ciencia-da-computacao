@@ -1,0 +1,12 @@
+---
+import { getEntry } from 'astro:content';
+import { GlossaryTermHtml } from '@/components/GlossaryTerm/GlossaryTermHtml';
+
+/** A word with a hover/tap definition from the subject's glossary: <Termo t="Tautologia">tautologia</Termo> */
+interface Props { t: string; materia?: string }
+const { t, materia = Astro.params.materia } = Astro.props;
+const g = await getEntry('glossarios', materia as string);
+const entry = g?.data.termos.find((e) => e.termo.toLowerCase() === t.toLowerCase());
+if (!entry) throw new Error(`Termo "${t}" não está no glossário de ${materia}`);
+---
+<GlossaryTermHtml client:visible titulo={entry.termo} definicao={entry.definicao}><slot /></GlossaryTermHtml>

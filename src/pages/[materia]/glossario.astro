@@ -1,0 +1,30 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { GlossaryHtml } from '@/components/Glossary/GlossaryHtml';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('glossarios')).map((g) => ({ params: { materia: g.id }, props: { termos: g.data.termos } }));
+}
+const { materia } = Astro.params;
+const { termos } = Astro.props;
+const m = (await getEntry('materias', materia))!.data;
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`Glossário · ${m.nome}`} description={`Os termos de ${m.nome}, por assunto.`}>
+  <nav class="voltar pad"><a href={`${base}/${materia}/`}>← {m.nome}</a></nav>
+  <main class="pad">
+    <div class="in">
+      <h1>Glossário</h1>
+      <p class="lede">Os termos de {m.nome}, por assunto.</p>
+      <GlossaryHtml client:load entries={termos} />
+    </div>
+  </main>
+</BaseLayout>
+<style>
+  .pad { padding-inline: max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .in { max-width: 1180px; margin-inline: auto; display: grid; gap: 14px; padding-block: clamp(24px, 5vw, 56px) 80px; }
+  .voltar { padding-block: 14px; border-bottom: 1px solid var(--line); }
+  .voltar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .lede { font-size: 20px; color: var(--ink2); }
+</style>

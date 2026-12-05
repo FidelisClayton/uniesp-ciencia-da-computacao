@@ -23,6 +23,11 @@ export default defineConfig({
           setupFiles: ['src/test-setup.ts'],
         },
       },
+      // run against dist/: `pnpm test:dist`, after `pnpm build`
+      {
+        extends: true,
+        test: { name: 'dist', environment: 'node', include: ['tests/*.test.ts'] },
+      },
     ],
   },
 });

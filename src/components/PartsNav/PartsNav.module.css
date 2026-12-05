@@ -1,0 +1,50 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in oklch, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-block-end: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.bar {
+  max-width: 1180px;
+  margin-inline: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-block: 4px;
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-sizing: content-box;
+  overscroll-behavior-x: contain;
+}
+.bar::-webkit-scrollbar { display: none; }
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink2);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.bar a[aria-current='true'] { background: var(--ink); color: var(--bg); }
+.bar a.home {
+  color: var(--ink);
+  font-weight: 600;
+  margin-inline-end: 6px;
+  padding-inline-end: 16px;
+  border-radius: 99px 0 0 99px;
+  border-inline-end: 1px solid var(--line);
+  gap: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar a:hover:not([aria-current='true']) { background: var(--bg2); color: var(--ink); }
+}

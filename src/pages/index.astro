@@ -1,13 +1,77 @@
 ---
-import Head from '@/partials/Head.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const aulas = await getCollection('aulas');
+const materias = (await getCollection('materias'))
+  .map((m) => ({ id: m.id, ...m.data, n: aulas.filter((a) => a.data.materia === m.id).length }))
+  .filter((m) => m.n > 0);
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head><Head title="Ciência da Computação" /></head>
-  <body>
-    <main style="padding: 72px 24px; display: grid; gap: 16px;">
-      <h1>Ciência da Computação.</h1>
-      <p style="color: var(--ink2);">Material de estudo de cada matéria, feito a partir das aulas.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Ciência da Computação" description="Material de estudo das matérias do curso, feito a partir das aulas.">
+  <main>
+    <header class="hero pad">
+      <div class="in">
+        <h1>Ciência da Computação.</h1>
+        <p class="lede">Material de estudo das matérias do curso, feito a partir das aulas.</p>
+      </div>
+    </header>
+    <section class="pad" aria-label="Matérias">
+      <div class="in">
+        <ul class="grid" data-solo={materias.length === 1 || undefined}>
+          {materias.map((m, i) => (
+            <li style="display: contents">
+              <a class:list={['tile', 'tint', { big: i === 0 }]} href={`${base}/${m.id}/`} style={`--h: ${m.hue}`}>
+                <span class="glyph" aria-hidden="true">{m.glyph}</span>
+                <div>
+                  {i === 0 ? <h2>{m.nome}</h2> : <h3>{m.nome}</h3>}
+                  <p>{m.descricao}</p>
+                  <p>{m.n} {m.n === 1 ? 'aula' : 'aulas'}</p>
+                  {i === 0 && <span class="btn">Abrir</span>}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  .pad { padding-inline: max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+  .in { max-width: 1180px; margin-inline: auto; }
+  main { padding-bottom: 64px; }
+  .hero { padding-block: clamp(56px, 10vw, 128px) clamp(32px, 5vw, 56px); }
+  .hero h1 { font-size: clamp(44px, 9.5vw, 96px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; max-width: 12ch; }
+  .lede { margin-top: 20px; font-size: clamp(19px, 2vw, 23px); line-height: 1.4; color: var(--ink2); max-width: 50ch; font-weight: 450; }
+  @media (prefers-reduced-motion: no-preference) { main { animation: up 500ms var(--ease) both; } @keyframes up { from { opacity: 0; translate: 0 10px; } } }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; grid-auto-flow: dense; }
+  .tile {
+    --t: light-dark(oklch(0.93 0.045 var(--h)), oklch(0.33 0.06 var(--h)));
+    --g: light-dark(oklch(0.38 0.13 var(--h)), oklch(0.88 0.09 var(--h)));
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    border-radius: 28px; padding: 24px; min-height: 200px;
+    background: var(--t); color: var(--g); text-decoration: none;
+    transition: transform 250ms var(--ease);
+  }
+  .glyph { font-family: 'Noto Sans Math', 'SF Pro Display', -apple-system, 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; line-height: 1; font-size: 44px; }
+  .tile h2, .tile h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--g); }
+  .tile p { font-size: 15px; margin-top: 6px; max-width: 34ch; }
+  .big { min-height: 380px; }
+  .big .glyph { font-size: clamp(72px, 18vw, 150px); }
+  .big h2 { font-size: clamp(30px, 5vw, 48px); }
+  .big p { font-size: 17px; }
+  .btn { display: inline-grid; place-items: center; min-height: 44px; padding: 0 22px; margin-top: 18px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; }
+  @media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-4px); } }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .big { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(220px, auto); }
+    .big { grid-column: span 2; grid-row: span 2; padding: 36px; }
+    /* one subject: the tile takes the whole row, glyph on the right */
+    .grid[data-solo] .big { grid-column: 1 / -1; grid-row: auto; flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; min-height: 420px; }
+    .grid[data-solo] .big .glyph { font-size: 200px; align-self: center; }
+  }
+</style>

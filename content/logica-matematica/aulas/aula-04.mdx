@@ -1,0 +1,123 @@
+---
+materia: logica-matematica
+numero: 4
+titulo: Tautologia, contradição e contingência
+resumo: Sempre V, sempre F ou depende da linha.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-04.md
+video: null
+secoes:
+  - { id: definicoes, titulo: "Tautologia, contradição e contingência", resumo: "Sempre V, sempre F ou depende da linha" }
+  - { id: classificador, titulo: Classifique você, resumo: Digite uma expressão e veja o veredito }
+  - { id: exercicios, titulo: Exercícios 1 a 6, resumo: Tautologia e tabelas dos slides conferidas }
+  - { id: concurso, titulo: Questões de concurso, resumo: Alternativas e tabelas dos slides 33 a 42 }
+visuais_pendentes: []
+---
+import { Secao, Callout, TruthTable, Classifier, Questoes, Termo } from '@/materias/logica-matematica/mdx';
+
+<Secao id="definicoes" titulo="Olhe a última coluna: tudo V, tudo F ou varia">
+
+Monte a tabela-verdade e leia **só a coluna do resultado**. Ela diz se a proposição composta é uma <Termo t="Tautologia">tautologia</Termo>, uma <Termo t="Contradição">contradição</Termo> ou uma <Termo t="Contingência">contingência</Termo>.
+
+### Tautologia
+
+O resultado é **todo verdadeiro**. Exemplo do slide: `(p ∧ q) → (p ∨ q)`.
+
+<TruthTable expressao="(p ∧ q) → (p ∨ q)" />
+
+Exemplo em frase: "Renato é vascaíno **ou** Renato não é vascaíno".
+
+<Callout tipo="dica" titulo="Bizu do slide">
+  Afirmação **ou** negação da afirmação é tautologia: `p ∨ ¬p`.
+</Callout>
+
+### Contradição
+
+O resultado é **todo falso**. Exemplo do slide: `p ↔ ¬p`.
+
+<TruthTable expressao="p ↔ ¬p" />
+
+Exemplo em frase: "Marcos Antônio é flamenguista **e** Marcos Antônio não é flamenguista".
+
+<Callout tipo="dica" titulo="Bizu do slide">
+  Afirmação **e** negação da afirmação é contradição: `p ∧ ¬p`.
+</Callout>
+
+### Contingência
+
+O resultado **varia**: nem tudo `V`, nem tudo `F`. Exemplo do slide: `p ↔ (p ∧ q)`.
+
+<TruthTable expressao="p ↔ (p ∧ q)" />
+
+Exemplo em frase: "Renato é vascaíno **ou** Marcos Antônio é flamenguista".
+
+Aula 04, slides 3 a 8.
+
+</Secao>
+
+<Secao id="classificador" titulo="Classifique você">
+
+Escreva uma expressão ou toque em uma das expressões dos slides. Faça a tabela no papel e só depois abra a resposta.
+
+<Classifier client:visible praticar />
+
+</Secao>
+
+<Secao id="exercicios" titulo="Exercícios 1 a 6">
+
+Os exercícios 3 a 6 trazem a última coluna da tabela já preenchida no slide. Preencha a tabela no papel e diga se a coluna está certa.
+
+<Questoes client:visible label="Exercício" itens={[
+  {
+    src: 'Aula 04, slides 9 e 10',
+    q: 'Considere a proposição: "Ao participar de um concurso público, João será aprovado <b>ou</b> não será aprovado." Do ponto de vista lógico, ela é um exemplo de:',
+    o: ['tautologia', 'silogismo', 'contradição', 'equivalência'],
+    a: 0,
+    why: 'Gabarito do slide: A. É "afirmação <b>ou</b> negação da afirmação": <code>p ∨ ¬p</code>, todas as linhas <code>V</code>. Com "e" no lugar do "ou", seria contradição.',
+    tabela: 'p ∨ ¬p',
+  },
+  { src: 'Aula 04, slides 11 a 16', tautologia: '(A ∧ B) → (A ∨ B)', why: 'Resolução da página (conferida pela tabela-verdade).' },
+  { src: 'Aula 04, slides 17 a 21', why: 'Resolução da página (conferida pela tabela-verdade).', coluna: { expressao: 'A → (B → A)', ultimaColuna: 'VVVF', ordemLinhas: [[1, 1], [1, 0], [0, 0], [0, 1]] } },
+  { src: 'Aula 04, slides 22 a 26', coluna: { expressao: '(¬A) ∨ B → ¬(A ∨ B)', ultimaColuna: 'VFVV', gabarito: false } },
+  { src: 'Aula 04, slides 27 e 28', coluna: { expressao: '¬(A ∧ B) → A ∧ (¬B)', ultimaColuna: 'FVVV', gabarito: false } },
+  { src: 'Aula 04, slides 29 a 32', coluna: { expressao: '(¬P) ∨ (Q → R)', ultimaColuna: 'VFVVVVVV', gabarito: true } },
+]} />
+
+</Secao>
+
+<Secao id="concurso" titulo="Questões de concurso">
+
+Questões dos slides 33 a 42.
+
+<Questoes client:visible itens={[
+  {
+    src: 'Aula 04, slides 33 e 34',
+    q: 'Considerando as alternativas, assinale a que representa uma tautologia.',
+    entre: ['p ∨ q', 'p ∧ q', 'p ∧ p', 'p ∨ ¬p', 'p → q'],
+    gabarito: 3,
+    why: 'Gabarito do slide: D. <code>p ∨ ¬p</code> é afirmação ou negação da afirmação.',
+  },
+  {
+    src: 'Aula 04, slides 35 e 36',
+    q: 'Um exemplo de <b>tautologia</b> é apresentado na alternativa:',
+    o: ['A prova está fácil.', 'João estudou para a prova do concurso público.', 'Porto Alegre é a capital do Rio Grande do Sul.', 'Maria é uma moça estudiosa.', 'O Brasil é um país grande.'],
+    a: 2,
+    why: 'Gabarito do slide: C. Em lógica formal, uma proposição simples é uma contingência. Questões de concurso como esta chamam de tautologia um fato que é sempre verdadeiro. Ao resolver, siga o gabarito do slide.',
+  },
+  {
+    src: 'Aula 04, slides 37 e 38',
+    q: 'É uma <b>tautologia</b>, ou seja, uma proposição sempre verdadeira, a proposição mostrada na alternativa:',
+    o: ['A prova está difícil.', 'João é alto.', 'Tapejara é uma cidade bonita.', 'O Brasil é um país localizado na América do Sul.', 'Maria é alta.'],
+    a: 3,
+    why: 'Gabarito do slide: D. Em lógica formal, uma proposição simples é uma contingência. Questões de concurso como esta chamam de tautologia um fato que é sempre verdadeiro. Ao resolver, siga o gabarito do slide.',
+  },
+  { src: 'Aula 04, slides 39 e 40', classificar: 'p ∨ q → p', gabarito: 'contingência', why: 'Gabarito do slide: contingência.' },
+  {
+    src: 'Aula 04, slides 41 e 42',
+    classificar: 'p ∧ ¬(p ∨ q)',
+    gabarito: 'contradição',
+    why: 'Gabarito do slide: contradição. Na última linha, a tabela do slide mostra V na última coluna, mas o valor certo é F.',
+  },
+]} />
+
+</Secao>
