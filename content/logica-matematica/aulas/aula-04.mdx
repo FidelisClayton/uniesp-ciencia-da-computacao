@@ -13,7 +13,7 @@ secoes:
   - { id: concurso, titulo: Questões de concurso, resumo: Alternativas e tabelas dos slides 33 a 42 }
 visuais_pendentes: []
 ---
-import { Secao, Callout, TruthTable, Classifier, Questoes, Termo } from '@/materias/logica-matematica/mdx';
+import { Secao, Callout, TruthTable, Classifier, Questoes, Termo, AfirmacaoNegacao } from '@/materias/logica-matematica/mdx';
 
 <Secao id="definicoes" titulo="Olhe a última coluna: tudo V, tudo F ou varia">
 
@@ -30,6 +30,8 @@ Exemplo em frase: "Renato é vascaíno **ou** Renato não é vascaíno".
 <Callout tipo="dica" titulo="Bizu do slide">
   Afirmação **ou** negação da afirmação é tautologia: `p ∨ ¬p`.
 </Callout>
+
+<AfirmacaoNegacao client:visible />
 
 ### Contradição
 
