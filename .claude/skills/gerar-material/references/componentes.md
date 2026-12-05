@@ -4,6 +4,94 @@
 
 Import only from the subject barrel (`@/materias/<materia>/mdx`). **Directive** is a heuristic: "client:visible" means the component, or one it imports, keeps React state. Without the directive an island still renders its static first state; add it whenever the student should interact. Confirm in the story when unsure. Props marked with `?` are optional.
 
+## interacao-humano-computador
+
+### Secao (shared)
+
+No source comment; the story title and props say what it does.
+
+- **Directive:** none (static)
+- **Story:** Comum/Secao (Padrao, SemNumero, TituloLongo)
+- **File:** `src/components/Secao/Secao.tsx`
+- **Props:**
+  - `id: string`
+  - `titulo: ReactNode`
+  - `nivel?: 2 | 3` — heading level, 2 by default
+  - `numero?: string` — big side number (e.g. "04"), decorative
+  - `resumo?: ReactNode`
+  - `alt?: boolean` — force the tinted background on or off; by default every even section is tinted
+  - `children?: ReactNode`
+
+### Callout (shared)
+
+No source comment; the story title and props say what it does.
+
+- **Directive:** none (static)
+- **Story:** Comum/Callout (Padrao, Dica, Atencao, TextoLongo)
+- **File:** `src/components/Callout/Callout.tsx`
+- **Props:**
+  - `tipo?: Tipo`
+  - `titulo?: ReactNode`
+  - `children: ReactNode`
+
+### VF (shared)
+
+No source comment; the story title and props say what it does.
+
+- **Directive:** none (static)
+- **Story:** Comum/VF (Padrao, Bits, Grande, NaTabela)
+- **File:** `src/components/VF/VF.tsx`
+- **Props:**
+  - `value: boolean | null` — true = V (or 1), false = F (or 0), null = empty cell
+  - `bit?: boolean` — show 1/0 instead of V/F (gates and Karnaugh)
+  - `large?: boolean`
+
+### Reveal (shared)
+
+No source comment; the story title and props say what it does.
+
+- **Directive:** `client:visible` (island: static HTML without it)
+- **Story:** Comum/Reveal (Padrao, RotulosProprios, TextoLongo)
+- **File:** `src/components/Reveal/Reveal.tsx`
+- **Props:**
+  - `children: ReactNode`
+  - `label?: string`
+  - `hideLabel?: string`
+
+### Burst (shared)
+
+Confetti that bursts from the top centre of the nearest positioned ancestor, once, when mounted.
+
+- **Directive:** `client:visible` (island: static HTML without it)
+- **Story:** Comum/Burst (Padrao, Grande)
+- **File:** `src/components/Burst/Burst.tsx`
+- **Props:**
+  - none
+
+### Quiz (shared)
+
+No source comment; the story title and props say what it does.
+
+- **Directive:** `client:visible` (island: static HTML without it)
+- **Story:** Comum/Quiz (Padrao, ComRotulo, TextoLongo, MuitosItens, UmItem, Vazio)
+- **File:** `src/components/Quiz/Quiz.tsx`
+- **Props:**
+  - `items: QuizItem[]`
+  - `label?: string`
+  - `win?: number` — share of right answers that counts as a win
+  - `onDone?: (score: number, total: number) => void`
+
+### Termo (shared)
+
+A word with a hover/tap definition from the subject's glossary: <Termo t="Tautologia">tautologia</Termo>
+
+- **Directive:** none (static)
+- **Story:** none
+- **File:** `src/components/Termo/Termo.astro`
+- **Props:**
+  - `t: string`
+  - `materia?: string`
+
 ## logica-matematica
 
 ### Secao (shared)
@@ -367,9 +455,14 @@ A Quiz for MDX.
   - `Entre` = `Base & { q: string; entre: string[]; gabarito?: number }` — Options are expressions; the right one is the only tautology. `gabarito`: index of the slide's key.
   - `Coluna` = `{ why?: string; coluna: { expressao: string; ultimaColuna: string; ordemLinhas?: (0 | 1)[][]; gabarito?: boolean }; src: string }` — Exercise with the last column printed on the slide (see `slideColumnItem`).
   - `Porta` = `Base & { porta: string; q?: string; opcoes?: GateKind[]; gabarito?: GateKind }` — "Qual porta dá essa saída?": the gate whose table (inputs A, B) matches `porta`, an expression such as `!(A·B)`.
-  - `Valor` = `Base & { valor: string; entradas?: Record<string, Bit>; q?: string; gabarito?: Bit }` — "Quanto vale S?" with the given inputs. `gabarito`: 0 or 1.
-  - `Igual` = `Base & { q: string; igual: string; opcoes: string[]; gabarito?: number }` — Options are expressions; the right one is the only one equivalent to `igual`. `gabarito`: index of the slide's key.
+  - `Valor` = `Base & { valor: string; entradas?: Record<string, Bit>; q?: string; /** option texts for 0 and 1 */ o?: [string, string]; gabarito?: Bit }` — "Quanto vale S?" with the given inputs. `gabarito`: 0 or 1.
+  - `Igual` = `Base & { q: string; igual: string; opcoes: string[]; /** option texts as shown, when they differ from the formatted expressions */ o?: string[]; gabarito?: number }` — Options are expressions; the right one is the only one equivalent to `igual`. `gabarito`: index of the slide's key.
   - `Circuito` = `Base & { q: string; circuito: string; contar: GateKind | 'saida'; o: string[]; gabarito?: string }` — Questions about the circuit of `circuito`: how many gates of one kind (`contar`), or which gate gives S (`'saida'`). `o` holds the options.
+  - `VL` = `Prop & { vl: string; com: Env; afirma?: boolean; o?: string[]; ifV?: number; ifF?: number; gabarito?: boolean | number }` — "Qual é o valor de `vl` com `com`?" Options V/F. With `afirma`, the item claims that value and the options are Certo/Errado (`gabarito`: true = Certo). With custom `o`, `ifV`/`ifF` are the indexes of the options for V and F, and `gabarito` is the index of the slide's key.
+  - `Linhas` = `Prop & { linhas: string; resultado?: boolean; o: string[]; gabarito?: number }` — Rows of the truth table of `linhas` (all of them, or those where the result is `resultado`). `o` holds numbers as text.
+  - `ColunaDe` = `Prop & { colunaDe: string; variaveis: string[]; o: string[]; gabarito?: number }` — "Qual é a coluna de `colunaDe`?" in the table of `variaveis` (class order). Options are the columns as text ("V F V F"; tags are ignored).
+  - `Brancos` = `Prop & { brancos: string; ocultas: [number, number][]; o: string[]; contagens: [number, number][]; gabarito?: number }` — A partly filled table: `ocultas` are blank cells (see `TruthTable`). Each option states how many V and F fill them: `contagens[i] = [V, F]`.
+  - `Modelo` = `Prop & { modelo: string; valor: boolean; variaveis: string[]; o: string[]; gabarito?: number }` — "`modelo` vale `valor`. Quais os valores de `variaveis`?" Options list letters V/F in that order ("V – F – V"); exactly one makes the expression have that value.
 
 ### SlideColumnCheck
 
@@ -402,6 +495,7 @@ No source comment; the story title and props say what it does.
   - `novas?: number[]` — columns that were just filled (they animate in)
   - `numerar?: boolean` — add a column with the row number
   - `semLinhas?: boolean` — headers only
+  - `ocultas?: [number, number][]` — cells left blank, as `[row, column]` (0-based; columns count the variables first), like a slide's partly filled table
 
 ### TruthTableWalkthrough
 
@@ -479,3 +573,17 @@ Multiple-choice items about a Karnaugh map for MDX.
   - `Simplificar` = `Base & { errados: string[]; gabarito?: string }` — "Qual é a forma mais simples?": the options are `errados` plus the engine's expression.
   - `Contar` = `Base & { contar: true; gabarito?: number }` — "Quantos grupos tem este mapa?" (draws no groups, so the map does not give the answer away).
   - `Termo` = `Base & { celulas: number[]; errados: string[]; gabarito?: string }` — "Qual termo o grupo destas células gera?": `celulas` must be one of the minimal groups.
+  - `Ordem` = `Solta & { ordem: 1 | 2 }` — "Qual é a ordem das colunas (ou linhas) de `bits` bits?" The options list the labels, as "00 01 11 10".
+  - `Onde` = `Solta & { n: MapSize; onde: number }` — "Em qual célula vai a linha `linha` da tabela-verdade?" in a map of `n` variables. Options read "linha A = 1, coluna 10".
+  - `Letras` = `Solta & { n: MapSize; tamanho: 1 | 2 | 4 | 8 }` — "Um grupo de `tamanho` células vira um termo com quantas letras?" (an `n`-variable map). Options are numbers as text.
+  - `ItemKarnaugh` = `Simplificar | Contar | Termo | Ordem | Onde | Letras | ItemQuestao` — Everything `Questoes` takes (plain items, truth-table and boolean kinds) can sit in the same quiz as the maps.
+
+### AfirmacaoNegacao
+
+Aula 04, slide 3 bizu: flip p and see that exactly one of p and ¬p is V, so "ou" is always V and "e" always F.
+
+- **Directive:** `client:visible` (island: static HTML without it)
+- **Story:** Lógica/Proposições/AfirmacaoNegacao (Padrao, Celular)
+- **File:** `src/materias/logica-matematica/components/AfirmacaoNegacao/AfirmacaoNegacao.tsx`
+- **Props:**
+  - `src?: string` — citation shown under the panel
