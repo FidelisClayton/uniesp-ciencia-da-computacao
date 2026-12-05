@@ -1,0 +1,232 @@
+---
+materia: interacao-humano-computador
+numero: 3
+titulo: Estilos de interação
+resumo: Interface e interação, as dimensões da qualidade e os seis estilos clássicos.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-03.md
+video: null
+secoes:
+  - { id: interface-interacao, titulo: Interface e interação, resumo: Uma liga os sistemas, a outra é a comunicação }
+  - { id: qualidade, titulo: Qualidade em IHC, resumo: Efetividade, eficiência e satisfação }
+  - { id: estilos, titulo: Seis estilos de interação, resumo: Todas as formas de o usuário se comunicar }
+  - { id: linha-comando, titulo: Linha de comando, resumo: O usuário digita comandos }
+  - { id: menus, titulo: Menus, resumo: O usuário escolhe em listas }
+  - { id: manipulacao-direta, titulo: Manipulação direta, resumo: O usuário age sobre objetos na tela }
+  - { id: formularios, titulo: Formulários, resumo: Campos estruturados }
+  - { id: pergunta-resposta, titulo: Pergunta e resposta, resumo: O sistema conduz }
+  - { id: linguagem-natural, titulo: Linguagem natural, resumo: Fala ou texto livre }
+  - { id: atalhos, titulo: Atalhos, resumo: Teclas para usuários experientes }
+  - { id: avaliando, titulo: Avaliando elementos de interface, resumo: Comparar um sistema bom e um ruim }
+visuais_pendentes:
+  - { trecho: "Padrões de menu: hambúrguer, barra de rolagem horizontal, tab bar, botão flutuante e menu em tela cheia", slide: 12, motivo: "O aluno só entende cada padrão ao ver como ele aparece na tela; texto e tabela não mostram a forma." }
+  - { trecho: "Telas de arrastar e soltar e de assistentes passo a passo", slide: 16, motivo: "Mostrar a ação de arrastar e o avanço por etapas ajuda a ver o feedback imediato e a ordem fixa." }
+---
+import { Secao, Callout, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="interface-interacao" titulo="A interface liga os sistemas; a interação é a comunicação entre usuário e sistema">
+
+A <Termo t="Interface">interface</Termo> é aquilo que interliga dois sistemas: o software e o hardware que permitem a comunicação entre usuário e sistema. A <Termo t="Interação">interação</Termo> é o processo dessa comunicação.
+
+| Interface | Interação |
+|---|---|
+| Aquilo que interliga dois sistemas | Processo de comunicação usuário-sistema |
+| Software e hardware para comunicação entre usuário e sistema | Engloba as ações dos usuários no sistema e as interpretações dos resultados |
+| | É a capacidade do sistema de dar respostas ao usuário |
+| | Envolve a capacidade de o usuário se comunicar com o sistema |
+
+A interface tem dois lados:
+
+| | Contato físico | Contato conceitual |
+|---|---|---|
+| Tipo | Interação material | Interação cognitiva |
+| Pergunta | O que o usuário pode tocar | O que o usuário pode entender |
+| Itens do slide | Teclado, mouse, tela touch, joystick / controle, dispositivos vestíveis | Menus e ícones, layouts e navegação, metáforas (simbolismo) |
+
+Aula 03, slides 2 e 3.
+
+</Secao>
+
+<Secao id="qualidade" titulo="Qualidade é o quanto o sistema atende o usuário durante a interação">
+
+Para o slide, bons sistemas são aqueles em que os usuários aproveitam ao máximo o apoio computacional. A <Termo t="Qualidade em IHC">qualidade</Termo> é a adequação de uso e requisitos: mede quão bem o sistema atende às necessidades do usuário durante a interação.
+
+### Três dimensões principais
+
+| Dimensão | O que é | Pergunta | Exemplo do slide |
+|---|---|---|---|
+| <Termo t="Efetividade">Efetividade</Termo> | Capacidade do usuário de completar suas tarefas corretamente | O usuário consegue atingir seu objetivo? | Fazer uma transferência bancária em um aplicativo sem erros |
+| <Termo t="Eficiência">Eficiência</Termo> | Tempo e esforço necessários para realizar uma tarefa | Quanto esforço o usuário precisa para concluir a tarefa? | Quantos cliques são necessários para comprar um produto online |
+| <Termo t="Satisfação do usuário">Satisfação</Termo> | Experiência subjetiva do usuário durante a interação | O usuário se sente confortável e satisfeito usando o sistema? | Interface agradável, intuitiva e que não causa frustração |
+
+### Dimensões que muitos autores incluem
+
+| Dimensão | O que é |
+|---|---|
+| <Termo t="Aprendibilidade">Aprendibilidade</Termo> | Facilidade para aprender a usar o sistema |
+| <Termo t="Memorização">Memorização</Termo> | Facilidade de lembrar como usar depois de um tempo sem utilizar |
+| <Termo t="Prevenção de erros">Prevenção de erros</Termo> | Capacidade do sistema de evitar erros ou ajudar a corrigi-los |
+| <Termo t="Acessibilidade">Acessibilidade</Termo> | Capacidade de ser utilizado por pessoas com diferentes limitações |
+| <Termo t="Experiência do usuário (UX)">Experiência do usuário (UX)</Termo> | Qualidade emocional e perceptiva da interação |
+
+<Callout tipo="dica" titulo="Resumo do slide">
+  Um sistema de alta qualidade em IHC é fácil de aprender, é eficiente de usar, evita erros e é agradável e satisfatório para o usuário.
+</Callout>
+
+Aula 03, slides 5 a 8.
+
+</Secao>
+
+<Secao id="estilos" titulo="Estilo de interação é qualquer forma de o usuário se comunicar com o sistema">
+
+<Termo t="Estilo de interação">Estilo de interação</Termo> é um termo genérico que inclui todas as formas como os usuários se comunicam ou interagem com os sistemas computacionais (Preece et al., 1994; Shneiderman, 1998).
+
+| Estilo | Em uma frase | Exemplos do mapa |
+|---|---|---|
+| <Termo t="Linha de comando">Linha de comando</Termo> | Comandos textuais | Terminal; Shell |
+| <Termo t="Menus">Menus</Termo> | Escolha em listas | Caixas eletrônicos; softwares |
+| <Termo t="Formulários">Preenchimento de formulários</Termo> | Entrada estruturada de dados | Cadastros; sistemas administrativos |
+| <Termo t="Linguagem natural">Linguagem natural</Termo> | Fala ou texto natural | Chatbots; assistentes virtuais |
+| <Termo t="Pergunta e resposta">Pergunta e resposta</Termo> | O sistema faz perguntas | Assistentes de instalação |
+| <Termo t="Manipulação direta">Manipulação direta</Termo> | Arrastar, soltar | Desktop; smartphones |
+
+O slide 10 lista os estilos clássicos (segundo livros como Preece, Rogers e Sharp, *Interaction Design*) nesta ordem: linha de comando, menus, manipulação direta, preenchimento de formulários, pergunta e resposta / seleção, linguagem natural. As próximas seções seguem essa ordem.
+
+Aula 03, slides 9 e 10.
+
+</Secao>
+
+<Secao id="linha-comando" titulo="Linha de comando: rápida para quem sabe os comandos, difícil para quem começa">
+
+O usuário interage digitando **comandos textuais** que o sistema interpreta. O estilo se baseia em sintaxe e comandos específicos.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Alta eficiência | Exige memorização de comandos |
+| Grande controle sobre o sistema | Curva de aprendizado considerável |
+
+- É eficiente e rápida para usuários experientes.
+- É pouco intuitiva para iniciantes.
+- **Exemplos:** terminal do Linux, prompt de comando do Windows, Git no terminal.
+
+Aula 03, slide 11.
+
+</Secao>
+
+<Secao id="menus" titulo="Menus: o sistema mostra as opções e o usuário escolhe">
+
+O sistema apresenta **listas de opções**, e o usuário escolhe uma delas. Isso reduz a necessidade de memorização e organiza os comandos em uma estrutura.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Fácil aprendizado | Pode ser lento se houver muitos níveis |
+| Boa orientação ao usuário | |
+
+- **Exemplos:** menus de softwares, caixas eletrônicos, menus de aplicativos.
+- **Padrões de menu que o slide mostra:** hamburger menu, barra de rolagem horizontal, tab bar, floating action button e menu de navegação em tela cheia.
+
+Aula 03, slides 12 e 13.
+
+</Secao>
+
+<Secao id="manipulacao-direta" titulo="Manipulação direta: o usuário age sobre objetos visíveis e vê o resultado na hora">
+
+O usuário interage **diretamente com objetos na tela**, geralmente com mouse ou toque. As ações são visíveis, o <Termo t="Feedback">feedback</Termo> é imediato e há <Termo t="Metáfora visual">metáforas visuais</Termo>: arrastar, soltar, abrir.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Intuitivo | Pode ser limitado para tarefas complexas |
+| Fácil para iniciantes | |
+
+- **Exemplos:** arrastar arquivos em um desktop, redimensionar imagens, interfaces de smartphones.
+- O estilo é o da <Termo t="Interface gráfica (GUI)">GUI</Termo> (Graphical User Interface) ou <Termo t="WIMP">WIMP</Termo> (Windows, icons, mouse, pointers).
+- O usuário manipula objetos visíveis e visualiza objetos interativos.
+
+Aula 03, slides 14 a 16.
+
+</Secao>
+
+<Secao id="formularios" titulo="Formulários: o usuário preenche campos estruturados">
+
+O usuário insere informações em **campos estruturados**. A interface é organizada e os dados entram de forma estruturada.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Estrutura clara | Pode ser repetitivo |
+| Reduz erros | |
+
+**Exemplos:** cadastro em sites, sistemas administrativos, formulários online.
+
+Aula 03, slide 17.
+
+</Secao>
+
+<Secao id="pergunta-resposta" titulo="Pergunta e resposta: o sistema conduz a interação por etapas">
+
+O usuário responde aos questionamentos feitos pelo sistema. A interação é totalmente conduzida pelo sistema.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Fácil para **usuários iniciantes** | Pode ser **lento** para usuários experientes |
+| Evita erros | Menos flexível |
+| Processo **estruturado e orientado** | Usuário precisa seguir **ordem fixa de passos** |
+| Facilita tarefas complexas, divididas em etapas | |
+
+**Exemplos do slide:** programas de instalação, assistente de instalação de software (wizards), chatbots, assistentes virtuais, sistemas de suporte técnico, configuração inicial de smartphones.
+
+Aula 03, slides 18 e 19.
+
+</Secao>
+
+<Secao id="linguagem-natural" titulo="Linguagem natural: o usuário fala ou escreve como fala com pessoas">
+
+O usuário interage usando **linguagem humana**, escrita ou falada. A comunicação é mais natural e o sistema interpreta intenções.
+
+| Vantagens | Desvantagens |
+|---|---|
+| Natural para o usuário | Ambiguidade da linguagem |
+| Reduz barreiras técnicas | Dependência de IA |
+
+**Exemplos:** assistentes virtuais, chatbots, interfaces conversacionais.
+
+Aula 03, slide 20.
+
+</Secao>
+
+<Secao id="atalhos" titulo="Atalhos: teclas que acionam uma função direto, para usuários experientes">
+
+Um <Termo t="Atalho">atalho</Termo> é uma combinação de teclas que aciona diretamente uma função do sistema.
+
+| Atalho | Função |
+|---|---|
+| `CTRL + C` | copiar (`cmd + c` no Mac) |
+| `CTRL + V` | colar |
+
+Os atalhos são para usuários experientes e dão agilidade.
+
+Aula 03, slide 21.
+
+</Secao>
+
+<Secao id="avaliando" titulo="Compare um sistema bem projetado com um sistema com problemas de interface">
+
+O slide propõe escolher dois sistemas: um site ou aplicativo bem projetado e um com problemas de interface. Depois responda:
+
+1. Quais elementos de interface aparecem?
+2. O sistema apresenta qualidade em IHC?
+3. Como os dois sistemas se comparam?
+
+Compare os dois nestes critérios:
+
+| Critério | Sistema bom | Sistema ruim |
+|---|---|---|
+| Facilidade de uso | | |
+| Clareza da interface | | |
+| Organização | | |
+| Elementos de interface | | |
+
+Use as dimensões da qualidade e os seis estilos desta aula como vocabulário. O slide não traz gabarito.
+
+Aula 03, slide 23.
+
+</Secao>

@@ -1,0 +1,354 @@
+---
+materia: interacao-humano-computador
+numero: 8
+titulo: UI / UX
+resumo: Processo de desenvolvimento de software, modelos cascata, espiral e ágil, o modelo MEX e o processo de desenvolvimento de interfaces.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-08.md
+video: null
+secoes:
+  - { id: engenharia-software, titulo: Engenharia de software, resumo: O que é, o que faz e por que importa em IHC }
+  - { id: tirinha, titulo: A tirinha do balanço, resumo: Dez versões do mesmo produto }
+  - { id: documentacao, titulo: Documentação do projeto, resumo: Dar memória ao projeto }
+  - { id: foco-usuario, titulo: O problema não é técnico, resumo: Foco no usuário, comunicabilidade e engenharia cognitiva }
+  - { id: cascata, titulo: Modelo cascata, resumo: Linear, com entrega final única }
+  - { id: espiral, titulo: Modelo espiral, resumo: Ciclos com análise de riscos }
+  - { id: agil, titulo: Modelo ágil, resumo: Sprints e feedback constante }
+  - { id: comparacao, titulo: Comparação dos três modelos, resumo: Qual se alinha mais à IHC }
+  - { id: mex, titulo: MEX, resumo: Os seis elementos de uma experiência }
+  - { id: mex-elementos, titulo: Indivíduo, atividades, contexto e artefatos, resumo: Perguntas de cada elemento }
+  - { id: mex-dinamicos, titulo: Interação e momentos, resumo: Estímulos e o tempo da experiência }
+  - { id: processo-interfaces, titulo: Processo de desenvolvimento de interfaces, resumo: Analisar e projetar, fazer, avaliar }
+visuais_pendentes:
+  - trecho: Diagrama do MEX com indivíduo, interações, artefatos e as camadas contexto, atividades e momentos
+    slide: 19
+    motivo: O diagrama mostra como as camadas envolvem a interação entre indivíduo e artefatos; uma lista dos seis elementos não mostra essa relação de camadas.
+  - trecho: Setas de retorno do modelo cascata e voltas crescentes do modelo espiral
+    slide: 11
+    motivo: Ver a seta que volta de Teste para Requisitos, e a espiral que cruza os quatro quadrantes a cada volta, mostra a diferença entre linear e iterativo melhor do que o texto.
+  - trecho: Ciclo analisar e projetar, fazer, avaliar
+    slide: 27
+    motivo: O ciclo só faz sentido ao ver que cada passo volta ao primeiro até o produto final.
+---
+import { Secao, Callout, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="engenharia-software" titulo="A engenharia de software organiza o desenvolvimento, e a IHC garante que o sistema seja fácil de usar">
+
+A <Termo t="Engenharia de software">engenharia de software</Termo> é a área da computação que trata do desenvolvimento de sistemas de forma **organizada, planejada e com qualidade**. Ela envolve cinco etapas, nesta ordem:
+
+1. Análise de requisitos
+2. Projeto (design)
+3. Implementação (codificação)
+4. Testes
+5. Manutenção
+
+O engenheiro de software é o profissional responsável por **planejar, desenvolver e manter sistemas**.
+
+### O que o engenheiro de software faz
+
+- Entende o que o usuário precisa (requisitos).
+- Projeta o sistema (estrutura e interface).
+- Desenvolve o software.
+- Testa e corrige erros.
+- Melhora o sistema ao longo do tempo.
+
+Em IHC, ele também deve considerar usabilidade, acessibilidade e experiência do usuário.
+
+<Callout tipo="dica" titulo="Engenharia de software e IHC">
+  A engenharia de software garante que o sistema funcione corretamente. A IHC garante que ele seja fácil de usar. Juntas: sistema que funciona bem e é fácil de usar.
+</Callout>
+
+### Por que é importante
+
+| Com engenharia de software | Sem engenharia de software |
+|---|---|
+| Garante qualidade no sistema | Sistemas confusos |
+| Reduz erros e falhas | Instáveis |
+| Organiza o processo de desenvolvimento | Difíceis de usar |
+| Melhora a experiência do usuário | Retrabalho constante |
+| Evita retrabalho e desperdício | Baixa satisfação do usuário |
+
+A conexão com a IHC segue esta cadeia: entende o usuário, desenvolve com qualidade, interface fácil de usar, melhor experiência, sistema útil, eficiente e satisfatório.
+
+Aula 08, slides 3 e 4.
+
+</Secao>
+
+<Secao id="tirinha" titulo="Cada pessoa do processo entendeu um balanço diferente">
+
+A tirinha mostra a mesma encomenda, um balanço pendurado em uma árvore, em cada etapa do projeto.
+
+| Quadro | Legenda | O que o desenho mostra |
+|---|---|---|
+| 1 | Como o cliente explicou… | Balanço de madeira com três tábuas, em escada, preso à árvore |
+| 2 | Como o líder de projeto entendeu… | Balanço com assento em uma tábua, fixado no tronco |
+| 3 | Como o analista projetou… | Balanço preso a dois troncos, com um toco abaixo e um tronco no meio |
+| 4 | Como o programador construiu… | Corda enrolada no tronco e a tábua caída no chão |
+| 5 | Como o consultor de negócios descreveu… | Poltrona azul pendurada no balanço, com sol ao fundo |
+| 6 | Como o projeto foi documentado… | Quadro vazio, só céu, grama e sombra |
+| 7 | Que funcionalidades foram instaladas… | Árvore com apenas uma corda solta pendurada |
+| 8 | Como o cliente foi cobrado… | Uma montanha-russa com bandeiras no lugar da árvore |
+| 9 | Como foi mantido… | Só um toco de árvore |
+| 10 | O que o cliente realmente queria… | Um pneu pendurado por uma corda na árvore |
+
+Aula 08, slide 5.
+
+<Callout tipo="atencao" titulo="A leitura do slide">
+  O problema não é técnico: é de comunicação, entendimento e foco no usuário. O último quadro mostra o que o cliente realmente queria: algo simples, mas que nunca foi corretamente entendido.
+</Callout>
+
+Aula 08, slide 6.
+
+</Secao>
+
+<Secao id="documentacao" titulo="Documentar é dar memória ao projeto">
+
+No slide 7, a tirinha volta com o quadro "Como o projeto foi documentado…" em destaque: ele está vazio porque nada foi registrado de forma útil e fiel ao que o cliente precisava.
+
+A <Termo t="Documentação do projeto">documentação do projeto</Termo> registra, de forma clara, organizada e acessível, tudo o que foi planejado, decidido, projetado, construído e testado. Ela transforma ideias, conversas e decisões em registros formais que qualquer pessoa da equipe pode consultar, agora ou no futuro.
+
+### Qual o papel da documentação
+
+- Comunica e alinha o entendimento entre todos os envolvidos.
+- Registra decisões, requisitos e justificativas.
+- Serve de guia para desenvolvimento, testes e manutenção.
+- Facilita manutenção, evolução e novas implementações.
+
+### O que documentar
+
+| | |
+|---|---|
+| Requisitos do cliente e do sistema | Testes realizados e resultados |
+| Regras de negócio | Manuais de uso e instalação |
+| Casos de uso e fluxos de interação | Planos e cronogramas |
+| Protótipos, wireframes e interface | Riscos e mudanças |
+| Arquitetura e design do sistema | Versões e histórico do projeto |
+| Decisões técnicas e justificativas | |
+
+### Como fazer
+
+1. **Escolher o que será documentado:** defina o que é importante para o projeto.
+2. **Usar uma linguagem clara:** textos simples, objetivos e sem jargões desnecessários.
+3. **Manter organizado:** estruture por pastas, tópicos e padrões.
+4. **Atualizar sempre:** documentação desatualizada é tão ruim quanto não ter.
+5. **Disponibilizar para a equipe:** todos devem ter acesso fácil às informações.
+
+### Por que é importante, e o que acontece sem ela
+
+| Por que é importante | Sem documentação |
+|---|---|
+| Evita retrabalho e erros de entendimento | Cada um entende de um jeito (como na tirinha) |
+| Garante continuidade mesmo com mudanças de equipe | Decisões se perdem |
+| Apoia testes, manutenção e evolução do sistema | Erros se repetem |
+| Ajuda no alinhamento com o cliente | Manutenção vira um pesadelo |
+| É evidência de qualidade e profissionalismo | Cliente não recebe o que precisava |
+
+<Callout tipo="dica" titulo="Resumo do slide">
+  Documentar é dar "memória" ao projeto. Sem documentação, cada pessoa entende de um jeito. Com documentação, todos falam a mesma língua.
+</Callout>
+
+Aula 08, slide 7.
+
+</Secao>
+
+<Secao id="foco-usuario" titulo="Não adianta construir certo aquilo que foi entendido errado">
+
+O slide 8 liga o problema da tirinha a três ideias de IHC.
+
+| Ideia | O que falhou |
+|---|---|
+| Foco no usuário | Ninguém realmente entendeu o usuário. Ninguém validou com o usuário. |
+| <Termo t="Comunicabilidade">Comunicabilidade</Termo> | A interface (e o sistema como um todo) não comunica corretamente o que faz. Não representa a intenção do usuário. |
+| <Termo t="Engenharia cognitiva">Engenharia cognitiva</Termo> | Cada profissional interpretou de forma diferente. Cada um usou seu próprio <Termo t="Modelo mental">modelo mental</Termo>. |
+
+<Callout tipo="atencao" titulo="Frase do slide">
+  "Não adianta construir certo aquilo que foi entendido errado."
+</Callout>
+
+O problema não é só construir: é entender, validar e ajustar ao longo do caminho. Os modelos de processo de desenvolvimento diferem exatamente em **quando** e **como** isso acontece (slide 9).
+
+Aula 08, slides 8 e 9.
+
+</Secao>
+
+<Secao id="cascata" titulo="Cascata: cada fase só começa quando a anterior termina">
+
+O <Termo t="Modelo cascata">modelo cascata</Termo> é um processo linear. As fases, em ordem: requisitos, projeto, implementação, testes e manutenção. Há pouco espaço para mudanças e a entrega final é única.
+
+- **Quando usar:** projetos com requisitos muito bem definidos e mudanças pouco prováveis.
+- **Pontos fortes:** organização clara; documentação detalhada; fácil de gerenciar (no papel).
+- **Problemas:** se o requisito inicial estiver errado, tudo sai errado; pouca participação do usuário ao longo do processo; mudanças são difíceis e caras.
+
+<Callout tipo="atencao" titulo="Risco do slide">
+  Alto risco de entregar um sistema que ninguém queria.
+</Callout>
+
+O diagrama do slide 11 tem seis caixas em degraus: Requisitos do Sistema, Requisitos do Software, Design do Software, Codificação, Teste e Lançamento. Uma seta de retorno sai de Teste e volta a Requisitos do Sistema.
+
+Aula 08, slides 10 e 11.
+
+</Secao>
+
+<Secao id="espiral" titulo="Espiral: ciclos curtos com análise de riscos e validação contínua">
+
+O <Termo t="Modelo espiral">modelo espiral</Termo> trabalha em ciclos. Cada ciclo tem quatro etapas:
+
+| Etapa | O que faz |
+|---|---|
+| 1. Planejamento | Definir objetivos, alternativas e restrições |
+| 2. Análise de riscos | Avaliar riscos e definir estratégias para mitigá-los |
+| 3. Desenvolvimento | Construir e testar uma solução para o ciclo |
+| 4. Avaliação com o usuário | Obter feedback e planejar a próxima iteração |
+
+- **Quando usar:** projetos grandes, complexos ou com muitos riscos e requisitos em evolução.
+- **Pontos fortes:** identifica problemas cedo; permite ajustes progressivos; envolve o usuário ao longo do processo.
+- **Limitações:** mais complexo de gerenciar; pode ser mais caro; exige experiência da equipe.
+
+Em IHC, o modelo ajuda a evitar erros graves, pois há **validação contínua**.
+
+Aula 08, slides 12 e 13. O diagrama do slide 13 cruza a espiral com quatro quadrantes: análise de requisitos, testes, código e projeto.
+
+</Secao>
+
+<Secao id="agil" titulo="Ágil: entregas frequentes com o usuário sempre por perto">
+
+O <Termo t="Modelo ágil">modelo ágil</Termo> é um desenvolvimento **iterativo, incremental e colaborativo**, com foco no usuário. O projeto se divide em ciclos curtos (sprints) de 1 a 4 semanas, com entregas frequentes e feedback constante do usuário.
+
+Sequência do slide: backlog do produto, planejamento da sprint, sprint, entrega incremental e feedback do usuário.
+
+- **Quando usar:** projetos com mudanças frequentes, inovação e necessidade de rápida adaptação.
+- **Em resumo:** iterações curtas e entregas frequentes; mudanças são bem-vindas; colaboração constante com o usuário.
+- **Pontos fortes:** alta adaptação a mudanças; forte participação do usuário; foco em valor e usabilidade.
+- **Desafios:** menos documentação formal; requer boa comunicação da equipe; pode perder organização sem disciplina.
+
+Aula 08, slide 14.
+
+</Secao>
+
+<Secao id="comparacao" titulo="O ágil é o modelo mais alinhado à IHC porque prioriza o feedback do usuário">
+
+| | Cascata | Espiral | Ágil |
+|---|---|---|---|
+| **Natureza** | Linear e sequencial | Iterativo, com foco em riscos | Iterativo, incremental e colaborativo |
+| **Como funciona** | Cinco etapas: requisitos, projeto, implementação, testes, manutenção | Ciclos de planejamento, análise de riscos, desenvolvimento e avaliação com o usuário | Sprints curtas, entregas frequentes e feedback constante |
+| **Pontos fortes** | Organização clara; documentação detalhada; fácil de gerenciar (no papel) | Identifica problemas cedo; permite ajustes progressivos; envolve o usuário | Alta adaptação a mudanças; forte participação do usuário; foco em valor e usabilidade; entregas rápidas e incrementais |
+| **Problemas** | Requisitos mal entendidos comprometem todo o projeto; pouca participação do usuário; mudanças difíceis e caras | Mais complexo de gerenciar; pode ser mais caro; exige experiência da equipe | Menos documentação formal; requer boa comunicação; pode perder organização sem disciplina |
+| **Em IHC** | Alto risco de entregar um sistema que ninguém queria | Ajuda a evitar erros graves, pois há validação contínua com o usuário | É o modelo mais alinhado, pois prioriza feedback, testes com usuários e melhoria contínua |
+
+<Callout tipo="dica" titulo="Frase do slide">
+  "Quanto mais cedo o usuário participa, menor a chance de construir o produto errado."
+</Callout>
+
+Aula 08, slide 15.
+
+</Secao>
+
+<Secao id="mex" titulo="Para projetar para a experiência, conheça os seis elementos do MEX">
+
+A frase "Não projetamos a experiência, mas para a experiência" volta nos slides 16 a 18, seguida da pergunta: mas como vou projetar para experiências? A resposta do slide: **conhecendo os elementos dessas experiências**.
+
+O <Termo t="MEX">MEX</Termo> (Modelo Genérico de Experiência do Usuário) foi proposto para auxiliar o estudo das experiências de uso de produtos e serviços interativos. Suas variáveis, também chamadas de elementos, são seis:
+
+| Elemento | Em uma frase |
+|---|---|
+| <Termo t="Indivíduo">Indivíduo</Termo> | Fatores internos ao ser humano que interferem em sua maneira de interagir com o mundo |
+| <Termo t="Atividade">Atividade</Termo> | Ações ligadas às metas do usuário que justificam a experiência e delimitam seu escopo |
+| <Termo t="Contexto">Contexto</Termo> | Situações e ambientes nos quais as experiências acontecem |
+| <Termo t="Artefatos">Artefatos</Termo> | Elementos que preenchem o ambiente e são relevantes para a experiência |
+| <Termo t="Interação">Interação</Termo> | Constante troca de estímulos que define como os artefatos se relacionam |
+| <Termo t="Momentos">Momentos</Termo> | Como a experiência é afetada em função do transcorrer do tempo |
+
+Fonte do modelo, citada no slide: Carvalho, C. R. M. "MEX – Um Modelo Genérico para o Estudo das Experiências dos Usuários com Produtos Interativos".
+
+Aula 08, slides 16 a 19.
+
+</Secao>
+
+<Secao id="mex-elementos" titulo="Cada elemento do MEX vem com perguntas para analisar">
+
+### Indivíduo
+
+- Que informações do indivíduo são relevantes para que se possa entendê-lo?
+- Que aspectos do indivíduo influenciam a experiência? Como influenciam?
+
+Aula 08, slide 20.
+
+### Atividades
+
+- Quais as principais atividades que os usuários vão executar, baseado em suas necessidades e desejos?
+- Que aspectos dessas atividades podem influenciar a experiência?
+
+Aula 08, slide 21.
+
+### Contexto
+
+Somente dentro de um contexto é possível a um determinado artefato adquirir significado e importância. Assim ele pode fazer parte do "desenrolar" da experiência e influenciar o seu curso.
+
+- Quais os principais tipos de situação na qual a experiência poderia ocorrer?
+- Quais as principais características dos ambientes onde essas situações ocorrem?
+
+Aula 08, slide 22.
+
+### Artefatos
+
+Artefato pode ser o objeto principal (com o qual o usuário interage diretamente) ou os que estão à sua volta e interferem na interação. A usabilidade exerce papel central.
+
+- Que artefatos são importantes para a experiência?
+- Que atributos desses artefatos devem ser levantados? Ex.: aparência, apelo aos sentidos, usabilidade, etc.
+
+Aula 08, slide 23.
+
+</Secao>
+
+<Secao id="mex-dinamicos" titulo="Interação troca estímulos e momentos seguem início, meio e fim">
+
+### Interação
+
+A interação é o elemento mais dinâmico da experiência do usuário. **Estímulo** é o conceito-chave: um sinal enviado ou recebido que pode fazer a experiência fluir ou pará-la.
+
+Para seres humanos, as interações dependem dos estímulos ao sistema nervoso do indivíduo. Podem ser visuais, auditivas, táteis, olfativas, degustativas e mentais.
+
+- Quais os tipos de interação entre o indivíduo e os artefatos? Que sentidos são afetados?
+- Que trocas de estímulos entre artefatos são relevantes para a experiência?
+
+Aula 08, slide 24.
+
+### Momentos
+
+Segundo Dewey (1980), uma experiência precisa ter início, meio e fim para ser completa e significativa. Shedroff (2001) afirma que as experiências significativas têm três estágios:
+
+| Estágio | O que é |
+|---|---|
+| Atração | Um sinal para qualquer um dos sentidos |
+| Engajamento | O ápice da experiência, onde geralmente ocorre o fenômeno de <Termo t="Flow">flow</Termo> |
+| Conclusão | Deve sempre prover algum tipo de resolução, seja pelo seu significado ou por uma atividade prazerosa |
+
+- Que aspectos dos momentos influenciam a experiência?
+- Existe a possibilidade de se alcançar o flow?
+- Quais os momentos chave?
+
+Aula 08, slide 25.
+
+</Secao>
+
+<Secao id="processo-interfaces" titulo="O desenvolvimento de interfaces gira em ciclos até chegar à experiência do usuário">
+
+O slide 26 pergunta: "E agora? Qual processo adotar?". A resposta está nos slides 27 e 28.
+
+O <Termo t="Processo de desenvolvimento de interfaces">processo de desenvolvimento de interfaces</Termo> tem três passos em ciclo:
+
+1. **Analisar e projetar**
+2. **Fazer**
+3. **Avaliar**, e voltar ao passo 1
+
+O ciclo se repete até a obtenção do produto final (<Termo t="Experiência do usuário (UX)">experiência do usuário</Termo>).
+
+Aula 08, slide 27.
+
+<Callout tipo="dica" titulo="Ideia do slide 28">
+  O processo pode adequar-se a diversos modelos de trabalho. O slide mostra o cascata, o espiral e um ciclo de requisitos e análise, projeto de sistema, implementação, testes e desenvolvimento, com lançamento ao final.
+</Callout>
+
+Aula 08, slide 28.
+
+</Secao>

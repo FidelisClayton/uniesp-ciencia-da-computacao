@@ -1,0 +1,112 @@
+---
+materia: interacao-humano-computador
+numero: 1
+titulo: Conceitos iniciais
+resumo: O que é IHC, por que estudar, objetivos e áreas.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-01.md
+video: null
+secoes:
+  - { id: o-que-e, titulo: O que é IHC, resumo: Definição e por que estudar }
+  - { id: outros-nomes, titulo: Outros nomes da área, resumo: Expressões usadas em livros e artigos }
+  - { id: troca, titulo: A troca usuário e sistema, resumo: Ação, interface e interpretação }
+  - { id: objetivos, titulo: Objetivos de IHC, resumo: Usabilidade, utilidade e satisfação }
+  - { id: areas, titulo: Áreas de IHC, resumo: Conhecimentos que compõem a área }
+visuais_pendentes:
+  - trecho: "Ciclo ação, interface, aplicação e interpretação"
+    slide: 6
+    motivo: "O aluno entende melhor o ciclo ao ver as setas de ação e de interpretação se moverem entre usuário, interface e aplicação."
+  - trecho: "Sobreposição entre User Experience Design, Interaction Design e Human-Computer Interaction"
+    slide: 9
+    motivo: "O slide mostra círculos que se sobrepõem. Um diagrama navegável mostraria quais áreas ficam dentro de qual."
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="o-que-e" titulo="IHC estuda como as pessoas interagem com computadores">
+
+Duas perguntas abrem a aula: **O que é IHC?** e **Por que estudar IHC?** Responda de cabeça e abra a resposta do slide.
+
+<Reveal client:visible label="Ver as respostas do slide" hideLabel="Esconder">
+
+**O que é IHC?** É a área do conhecimento que estuda **como** as pessoas interagem com computadores.
+
+**Por que estudar IHC?** Para ofertar softwares que resolvam os problemas dos usuários "**da melhor forma**": com eficiência, evitando frustrações, erros e desperdício de tempo, por exemplo.
+
+</Reveal>
+
+Aula 01, slides 3 e 4.
+
+</Secao>
+
+<Secao id="outros-nomes" titulo="A mesma área tem outros nomes">
+
+<Termo t="IHC">IHC</Termo> também é chamada por outras denominações em livros, artigos e disciplinas. O slide lista quatro.
+
+| Expressão | O que enfatiza |
+|---|---|
+| Interface homem-máquina (IHM) | Termo tradicional. Enfatiza o ponto de contato entre humano e dispositivo. |
+| Interação homem-computador (HCI / IHC) | Uma das expressões mais usadas internacionalmente, especialmente em pesquisas e áreas acadêmicas. |
+| Interação usuário-computador | Enfatiza o papel do usuário como agente central no processo de uso. |
+| Fatores humanos em computação | Foca aspectos ergonômicos, cognitivos e psicológicos que influenciam a maneira como humanos utilizam sistemas. |
+
+Aula 01, slide 5.
+
+</Secao>
+
+<Secao id="troca" titulo="IHC estuda a troca entre usuário e sistema">
+
+O slide diz que IHC estuda **como** as pessoas realizam tarefas com o uso de tecnologia computacional e **como um influencia o outro**.
+
+O diagrama do slide tem três peças e duas setas:
+
+| Peça ou seta | Papel |
+|---|---|
+| Usuário | Faz uma **ação** na interface. |
+| Interface | Recebe a ação e mostra o resultado ao usuário. |
+| Aplicação | Fica dentro do sistema, junto com a interface. As duas trocam informações nos dois sentidos. |
+| Seta "ação" | Vai do usuário para a interface. |
+| Seta "interpretação" | Volta da interface para o usuário. |
+
+<Callout tipo="dica" titulo="Onde fica cada peça">
+  A <Termo t="Interface">interface</Termo> e a aplicação ficam dentro do **sistema**. O usuário fica fora dele.
+</Callout>
+
+Aula 01, slides 5 e 6.
+
+</Secao>
+
+<Secao id="objetivos" titulo="Três objetivos: usabilidade, utilidade e satisfação do usuário">
+
+Os objetivos de IHC se dividem em três categorias principais.
+
+| Objetivo | O que o slide diz |
+|---|---|
+| <Termo t="Usabilidade">Usabilidade</Termo> | Objetivo central de IHC. É a facilidade com que um sistema pode ser usado por um usuário para atingir seus objetivos de forma eficaz e eficiente. |
+| <Termo t="Utilidade">Utilidade</Termo> | A capacidade de um sistema de realizar as tarefas que o usuário precisa fazer. |
+| <Termo t="Satisfação do usuário">Satisfação do usuário</Termo> | Vai além da funcionalidade e da eficiência. Foca na experiência emocional do usuário. |
+
+Aula 01, slide 7.
+
+</Secao>
+
+<Secao id="areas" titulo="IHC reúne conhecimentos de muitas áreas">
+
+Especialistas em IHC usam conhecimentos e habilidades de:
+
+- Linguística
+- Engenharia
+- Design
+- Filosofia, Sociologia e Antropologia
+- Psicologia Cognitiva
+- Ergonomia e Fatores Humanos
+- Psicologia Social e Organizacional
+- Ciência da Computação
+- Inteligência Artificial
+
+Esses conhecimentos alimentam as **teorias, métodos, técnicas e ferramentas de design de IHC**.
+
+O slide 9 mostra o mesmo tema em outro desenho, em inglês. O círculo grande é **User Experience Design**. Dentro ou encostados nele ficam Information Architecture, Architecture, Content (Text, Video, Sound), Visual Design, Industrial Design, Sound Design, Human Factors e, no centro, **Interaction Design**. O círculo **Human-Computer Interaction** fica na base, sobreposto à parte de baixo de Interaction Design e saindo do círculo grande.
+
+Aula 01, slides 8 e 9. Leitura citada no slide 14: [Human-Computer Interaction: Overview on State of the Art](https://www.researchgate.net/publication/281006272_Human-Computer_Interaction_Overview_on_State_of_the_Art).
+
+</Secao>

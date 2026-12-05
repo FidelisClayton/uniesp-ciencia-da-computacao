@@ -1,0 +1,267 @@
+---
+materia: interacao-humano-computador
+numero: 9
+titulo: Elicitação e modelagem de usuários, tarefas e comunicação
+resumo: Entender o problema, quem é o usuário, o que ele faz e o que o designer comunica.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-09.md
+video: null
+secoes:
+  - { id: ciclo, titulo: Ciclo de desenvolvimento, resumo: Analisar e projetar, fazer, avaliar }
+  - { id: elicitacao, titulo: Elicitação, resumo: Descobrir o que o usuário precisa }
+  - { id: tecnicas, titulo: Técnicas de elicitação, resumo: Entrevistas, observação, questionários e mais }
+  - { id: usuarios, titulo: Modelagem de usuários, resumo: Persona, perfis e modelo mental }
+  - { id: perfis, titulo: Características dos usuários, resumo: Papel, familiaridade e seis perfis de conhecimento }
+  - { id: analise-usuarios, titulo: Análise de usuários, resumo: Etapas da análise e o que ela entrega }
+  - { id: tarefas, titulo: Modelagem de tarefas, resumo: Fluxo, decomposição, cenários e técnicas formais }
+  - { id: comunicacao, titulo: Modelagem de comunicação, resumo: O que o designer diz e como }
+  - { id: resumo, titulo: Resumo das três perguntas, resumo: Elicitação, usuários e tarefas }
+  - { id: uml, titulo: UML, resumo: Linguagem visual para representar o sistema }
+  - { id: dados, titulo: Uso de informações de usuários, resumo: Ferramentas de analytics }
+visuais_pendentes:
+  - trecho: "Ciclo Analisar e Projetar, Fazer e Avaliar"
+    slide: 3
+    motivo: "O slide mostra três círculos ligados por setas e destaca uma etapa por vez. Um diagrama que destaque cada etapa mostraria o ciclo se repetindo."
+  - trecho: "Os dez quadros da tirinha do balanço de pneu"
+    slide: 5
+    motivo: "A graça da tirinha está nos desenhos, que mudam de quadro a quadro. A tabela da página só traz as legendas."
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="ciclo" titulo="O desenvolvimento de interfaces roda em ciclos">
+
+O <Termo t="Processo de desenvolvimento de interfaces">processo de desenvolvimento de interfaces</Termo> tem três etapas: **Analisar e Projetar**, **Fazer** e **Avaliar**. Depois de Avaliar, volta-se a Analisar e Projetar.
+
+O ciclo se repete até chegar ao produto final: a <Termo t="Experiência do usuário (UX)">experiência do usuário</Termo>.
+
+Esta aula trata da etapa Analisar e Projetar: entender o problema, o usuário, as tarefas e a comunicação.
+
+Aula 09, slides 3 e 42.
+
+</Secao>
+
+<Secao id="elicitacao" titulo="Elicitar é investigar o que o usuário realmente precisa">
+
+<Termo t="Elicitação">Elicitação</Termo> é o processo de **descobrir, levantar e compreender as necessidades, expectativas e problemas dos usuários e stakeholders** de um sistema.
+
+Elicitar não é só perguntar. É investigar para entender o que o usuário precisa, mesmo o que ele não consegue explicar com clareza.
+
+A etapa responde a três perguntas:
+
+- O que o usuário precisa?
+- Qual problema deve ser resolvido?
+- Como ele realiza suas tarefas hoje?
+
+Sem elicitação, os requisitos ficam errados, o sistema não atende ao usuário e surgem problemas como os da "tirinha do balanço". Na IHC, a elicitação coloca o usuário no centro, evita suposições e melhora a usabilidade e a experiência.
+
+<Callout tipo="dica" titulo="Frase do slide">
+  "Se você não entende o problema do usuário, qualquer solução pode estar errada."
+</Callout>
+
+### A tirinha do balanço de pneu
+
+A tirinha tem dez quadros. Cada quadro mostra uma árvore e a legenda de quem a descreve.
+
+| Legenda | O que o desenho mostra |
+|---|---|
+| Como o cliente explicou… | Balanço de duas tábuas penduradas num galho |
+| Como o líder de projeto entendeu… | Tábua apoiada no tronco, cordas presas ao galho |
+| Como o analista projetou… | Balanço pendurado num tronco cortado em ângulo |
+| Como o programador construiu… | Corda enrolada ao tronco, sem assento |
+| Como o Consultor de Negócios descreveu… | Poltrona azul pendurada |
+| Como o projeto foi documentado… | Quadro sem árvore, só céu e grama |
+| Que funcionalidades foram instaladas… | Árvore com uma corda solta |
+| Como o cliente foi cobrado… | Montanha-russa com bandeiras |
+| Como foi mantido… | Apenas um toco de árvore |
+| O que o cliente realmente queria… | Balanço feito de um pneu pendurado na árvore |
+
+Aula 09, slides 4 a 6 e 14.
+
+</Secao>
+
+<Secao id="tecnicas" titulo="Cinco técnicas para levantar as necessidades">
+
+As <Termo t="Técnicas de elicitação">técnicas de elicitação</Termo> do slide:
+
+| Técnica | O que é | O que traz |
+|---|---|---|
+| Entrevistas | Conversa direta com o usuário | Entende necessidades e dificuldades |
+| Observação | Acompanhar o usuário no ambiente real | Revela comportamentos que ele não verbaliza |
+| Questionários | Coleta de dados de vários usuários | Útil para padrões e opiniões |
+| Grupos focais | Discussão em grupo | Gera diferentes perspectivas |
+| Protótipos | Mostrar algo inicial e obter feedback | Ajuda a validar ideias |
+
+Os protótipos formam um ciclo: **Projeto**, **Protótipo**, **Avaliação**.
+
+O slide 12 lista outras técnicas: workshops, análise de tarefas, análise de usuários, análise de estatística de uso, grupos focados, entrevistas, observação, testes de usabilidade, prototipação, análise competitiva e cenários. Análise de tarefas e análise de usuários aparecem em negrito.
+
+O slide 13 organiza a coleta de dados por tipo de dado e por situação:
+
+- **Tipo de dado:** quantitativas ou qualitativas.
+- **Base da informação:** o que os usuários fazem, ou o que dizem que fazem ou fariam.
+- **Situação de uso:** usando o produto naturalmente, usando o produto condicionadamente ou sem usar o produto.
+
+Fecho do slide 14: "ELICITAÇÃO = ENTENDER PARA RESOLVER O PROBLEMA CERTO!"
+
+Aula 09, slides 7 a 14.
+
+</Secao>
+
+<Secao id="usuarios" titulo="Modelar usuários é projetar pensando neles">
+
+<Termo t="Modelagem de usuários">Modelagem de usuários</Termo> é representar quem são os usuários para **projetar pensando neles**. Evita criar um sistema "para o desenvolvedor" e foca no usuário real. O slide mostra a palavra "PEOPLEWARE" no balão de pensamento da ilustração.
+
+Três técnicas principais:
+
+| Técnica | O que é | Exemplo ou critérios do slide |
+|---|---|---|
+| <Termo t="Persona">Persona</Termo> | Perfil fictício baseado em usuários reais | "Maria, 45 anos, pouca familiaridade com tecnologia". Ajuda a equipe a perguntar: "isso faz sentido para Maria?" |
+| <Termo t="Perfil de usuário">Perfis de usuário</Termo> | Agrupamento por características | Idade, experiência, objetivos e limitações |
+| <Termo t="Modelo mental">Modelo mental</Termo> | Como o usuário acredita que o sistema funciona | Não é o funcionamento real: é a **interpretação do usuário** |
+
+O problema clássico do modelo mental: o sistema funciona de um jeito e o usuário pensa de outro.
+
+Aula 09, slides 16 a 19.
+
+</Secao>
+
+<Secao id="perfis" titulo="Papel, familiaridade e nível de conhecimento descrevem o usuário">
+
+O slide 20 pergunta qual é o **papel do usuário** e o descreve por três itens: papel nas organizações, estrutura da empresa e tarefas realizadas.
+
+O slide 21 pergunta qual é a **familiaridade com o computador**. É o grau de conhecimento, e a familiaridade vem da experiência e da frequência de uso. Os níveis vão de iniciante a avançado.
+
+Uma boa interface deve **ajudar iniciantes** e **não atrapalhar especialistas** (slide 22, "Novato x Especialista"). O infográfico do slide 22 usa seis perfis de usuários do Twitter. O slide 23 os descreve assim:
+
+| Perfil | Características | Precisa de, ou o que revela |
+|---|---|---|
+| Newbie (Novato) | Não conhece o sistema, está aprendendo, tem medo de errar | Orientação clara, passo a passo, interface simples. Exemplo: alguém usando um app pela primeira vez |
+| Brand (Iniciante curioso) | Começou a usar, ainda explora, aprende observando | Exemplos, dicas, feedback constante |
+| Smore (Usuário intermediário) | Já usa com frequência, entende o básico, tolera pequenas dificuldades | Mais autonomia, menos ajuda explícita |
+| B1tch (Usuário crítico/frustrado) | Não tem paciência, se irrita facilmente, critica o sistema | Revela problema de IHC: interface confusa, experiência ruim |
+| Maven (Especialista) | Conhece bem o sistema, domina funcionalidades, usa com eficiência | Rapidez, atalhos, flexibilidade |
+| Mensch (Especialista engajado) | Além de especialista, ajuda outros usuários, compartilha conhecimento | Exemplos: tutoriais, suporte em comunidades |
+
+Mais dois fatores do slide 24: a **frequência de uso** (ocasional ou frequente) e o **contexto sociocultural**. A imagem usa camisetas de marcas e grupos diferentes para ilustrar o segundo.
+
+Aula 09, slides 20 a 24.
+
+</Secao>
+
+<Secao id="analise-usuarios" titulo="A análise de usuários segue cinco etapas">
+
+As etapas dos slides 25 e 26:
+
+1. Identificar fatores de análise críticos centrais para a aplicação. Exemplos do slide: mono-usuário, sócio-comum.
+2. Explorar outros fatores críticos para a aplicação: plataforma, estilo de interação preferido, requisitos não funcionais (eficiência, custo etc.). Verificar as implicações sobre o design.
+3. Estimar a distribuição de usuários para cada fator, tratando do ciclo de aprendizado inteiro.
+4. Identificar os grupos majoritários de usuários e o perfil do usuário majoritário.
+5. Analisar a implicação coletiva da distribuição de usuários. A distribuição não deve ser um valor absoluto, porque as características do usuário podem mudar.
+
+<Callout tipo="dica" titulo="Resultado da análise (slide 27)">
+  A análise e a modelagem de usuários revelam os requisitos mais importantes da interface a projetar. Isso permite decisões mais acertadas sobre as características da interface.
+</Callout>
+
+Aula 09, slides 25 a 27.
+
+</Secao>
+
+<Secao id="tarefas" titulo="Modelar tarefas é descrever o que o usuário faz para atingir um objetivo">
+
+<Termo t="Modelagem de tarefas">Modelagem de tarefas</Termo> responde: "Quais passos o usuário precisa seguir?"
+
+Segundo o slide, a análise de tarefas fornece ao projetista as visões que os usuários têm das tarefas que precisam realizar, para que sejam formalizadas e projetadas. Na IHC ela identifica dificuldades, ajuda a simplificar processos e melhora a usabilidade.
+
+### Três técnicas principais
+
+| Técnica | O que é | Exemplo do slide |
+|---|---|---|
+| <Termo t="Fluxo de tarefas">Fluxo de tarefas</Termo> | Sequência de ações | Login → escolher produto → pagar |
+| <Termo t="Decomposição de tarefas">Decomposição de tarefas</Termo> | Quebrar uma tarefa grande em partes menores | "Comprar online" → 1. buscar produto, 2. selecionar, 3. adicionar ao carrinho, 4. pagar |
+| <Termo t="Cenário de uso">Cenários de uso</Termo> | Histórias de uso real | "João precisa comprar rápido pelo celular enquanto está no ônibus" |
+
+### Outras técnicas de análise e representação
+
+- **<Termo t="TAG">TAG</Termo> (Task-Action Grammar):** voltado a tarefas. Tem os níveis léxico, sintático e semântico.
+- **<Termo t="UAN">UAN</Termo> (User-Action Notation):** voltado ao usuário.
+- **<Termo t="GOMS">GOMS</Termo> (Goals, Operators, Methods and Selection rules):** metas, operadores, métodos e regras de seleção. Usa três subsistemas de interação: perceptual, motor e cognitivo.
+- **<Termo t="Keystroke-Level">Keystroke-Level</Termo>:** nível mais baixo do GOMS, baseado no subsistema motor (por exemplo, o tempo de execução).
+
+Há, portanto, diferentes formas de analisar e representar tarefas em IHC.
+
+### Procedimento para conduzir a análise de tarefas
+
+1. Faça uma <Termo t="Análise top-down">análise top-down</Termo>.
+2. Use termos gerais para descrever as metas.
+3. Examine as metas antes de subdividi-las.
+4. Considere todos os cenários de tarefas.
+5. Use sentenças simples para especificar as metas.
+6. Retire os passos de um método que sejam operadores.
+7. Pare a decomposição no limite do design da interface: quando já está muito detalhado.
+
+### Por que modelar tarefas é importante
+
+O slide 36 traz uma tirinha de três quadros. Um funcionário conta que, antes do novo sistema de CRM, mantinha contatos, malas diretas e vendas em planilhas. Agora ele digita toda semana os registros das planilhas no sistema novo "só para fingir que o usa". A legenda é "USER ADOPTION IS KEY": sem adoção pelo usuário, o sistema não cumpre seu papel.
+
+Aula 09, slides 28 a 36.
+
+</Secao>
+
+<Secao id="comunicacao" titulo="Na modelagem de comunicação, o designer define o que dizer e como">
+
+Na <Termo t="Modelagem de comunicação">modelagem de comunicação</Termo>, o designer define **o que vai dizer** e **como**. Trata-se de organizar e transmitir aos usuários as respostas às duas perguntas fundamentais da <Termo t="Engenharia semiótica">Engenharia Semiótica</Termo>:
+
+- Qual a interpretação do designer sobre o problema do usuário?
+- Como o usuário pode interagir com a aplicação para resolver esses problemas?
+
+As mensagens são organizadas com <Termo t="Signo">signos</Termo>. O signo tem dois aspectos: **expressão** e **conteúdo**.
+
+Aula 09, slides 37 e 38.
+
+</Secao>
+
+<Secao id="resumo" titulo="Antes de construir, responda três perguntas">
+
+Antes de construir, é preciso entender quem é o usuário, o que ele precisa e como ele realiza suas tarefas.
+
+| Pergunta | Conceito |
+|---|---|
+| O que o usuário precisa? | Elicitação |
+| Quem é o usuário? | Modelagem de usuários |
+| O que ele faz? | Modelagem de tarefas |
+
+A análise e modelagem de comunicação completa o conjunto. O slide sugere a bibliografia "Projeto de Interfaces de Usuário: Perspectivas Cognitivas e Semióticas", de Jair Leite.
+
+Aula 09, slides 39 e 40.
+
+</Secao>
+
+<Secao id="uml" titulo="A UML desenha e organiza ideias sobre como o sistema funciona">
+
+A <Termo t="UML">UML</Termo> (Unified Modeling Language) é uma **linguagem de modelagem visual** usada para representar sistemas de software. Ela ajuda a representar usuários, tarefas e interações, e é muito útil na fase de análise e projeto em IHC. É uma forma de desenhar e organizar ideias sobre como o sistema funciona.
+
+<Callout tipo="dica" titulo="Frase do slide">
+  "Antes de construir a interface, você precisa entender e representar o sistema (a UML ajuda nisso)"
+</Callout>
+
+O slide tem o título "Diagramas mais usados em IHC", mas não lista nenhum diagrama.
+
+Aula 09, slide 41.
+
+</Secao>
+
+<Secao id="dados" titulo="Ferramentas de analytics mostram quem são os usuários e como navegam">
+
+As <Termo t="Ferramentas de analytics">ferramentas de analytics</Termo> são softwares para coletar, processar e analisar dados de sites e aplicativos. Elas permitem entender o comportamento do usuário, otimizar estratégias de marketing e tomar decisões baseadas em dados concretos, transformando informações brutas em insights significativos.
+
+Perguntas do slide:
+
+- Como as empresas descobrem quem são, o que fazem e como navegam os usuários?
+- Como melhorar a experiência digital?
+- Como responder às perguntas essenciais para que as empresas conheçam seu público? É a <Termo t="Cultura data-driven">cultura data-driven</Termo>.
+
+O slide indica o vídeo "A história do Facebook | O monopólio da internet": https://www.youtube.com/watch?v=i5klEW1wllU
+
+Aula 09, slide 43.
+
+</Secao>

@@ -1,0 +1,358 @@
+---
+materia: interacao-humano-computador
+numero: 6
+titulo: "Engenharia Cognitiva e Semiótica"
+resumo: Como as pessoas pensam ao usar um sistema (cognição) e como o designer se comunica com elas pela interface (semiótica).
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-06.md
+video: null
+secoes:
+  - { id: base, titulo: "Interface, interação e contato", resumo: "O que as duas palavras significam e como a interface toca o usuário" }
+  - { id: estilos-paradigmas, titulo: "Estilos e paradigmas", resumo: "Seis estilos de interação e quatro paradigmas" }
+  - { id: cognicao, titulo: "O que é cognição", resumo: "Processos mentais e habilidades cognitivas" }
+  - { id: jogos, titulo: "Cognição e jogos", resumo: "Aprender jogando e a tentativa e erro" }
+  - { id: atividades, titulo: "Três atividades de leitura", resumo: "Cores, letras trocadas e números no lugar de letras" }
+  - { id: erros, titulo: "Erros e recompensas", resumo: "Informar, ensinar e parabenizar" }
+  - { id: eng-cognitiva, titulo: "Engenharia cognitiva", resumo: "Definição e quem a propôs" }
+  - { id: mapeamento, titulo: "Torneira e cor: problemas de mapeamento", resumo: "Controle e avaliação em dois exemplos" }
+  - { id: conceitos, titulo: "Quatro conceitos de engenharia cognitiva", resumo: "Carga cognitiva, memória, atenção e modelos mentais" }
+  - { id: acao, titulo: "Teoria da ação e os dois golfos", resumo: "Ciclo de ação, execução e avaliação" }
+  - { id: ux-ui, titulo: "UX e UI", resumo: "O que cada sigla reúne" }
+  - { id: semiotica, titulo: "Semiótica e signos", resumo: "Signo, comunicação e triângulo semiótico" }
+  - { id: eng-semiotica, titulo: "Engenharia semiótica", resumo: "Metacomunicação entre designer e usuário" }
+  - { id: espaco, titulo: "Espaço de design de IHC", resumo: "Seis perguntas sobre a comunicação" }
+  - { id: resumo, titulo: "O designer e o resumo das duas engenharias", resumo: "Objetivo do designer e mapa final" }
+visuais_pendentes:
+  - { trecho: "Ciclo de ação e os dois golfos", slide: 32, motivo: "O aluno vê as seis etapas num diagrama que vai e volta entre pessoa e sistema; numa tabela elas aparecem em fila e a ideia de distância (golfo) se perde." }
+  - { trecho: "Triângulo semiótico: signo, objeto e interpretante", slide: 39, motivo: "O exemplo do relógio e da maçã mostra as três pontas ligadas por setas; uma tabela não mostra a relação entre elas." }
+  - { trecho: "Metacomunicação: o designer fala com o usuário pelo sistema", slide: 42, motivo: "A comunicação usuário-sistema fica dentro da mensagem do designer; o encaixe de uma na outra só aparece no desenho." }
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="base" titulo="Interface liga dois sistemas; interação é a conversa entre usuário e sistema">
+
+Os dois termos descrevem coisas diferentes, e a <Termo t="Interface">interface</Termo> toca o usuário de duas formas.
+
+| | Interface | Interação |
+|---|---|---|
+| **Ideia** | Aquilo que interliga dois sistemas | Processo de comunicação usuário-sistema |
+| **O que inclui** | Software e hardware para comunicação entre usuário e sistema | As ações do usuário no sistema e as interpretações dos resultados |
+| **Capacidade** | | Do sistema, dar respostas ao usuário; do usuário, se comunicar com o sistema |
+
+Aula 06, slide 2.
+
+| Contato físico | Contato conceitual |
+|---|---|
+| Interação material: o que o usuário pode tocar | Interação cognitiva: o que o usuário pode entender |
+| Teclado, mouse, tela touch, joystick / controle, dispositivos vestíveis | Menus e ícones, layouts e navegação, metáforas (simbolismo) |
+
+Aula 06, slide 3.
+
+</Secao>
+
+<Secao id="estilos-paradigmas" titulo="Seis estilos de interação e quatro paradigmas">
+
+<Termo t="Estilo de interação">Estilo de interação</Termo> é um termo genérico que inclui todas as formas como os usuários se comunicam ou interagem com os sistemas computacionais (Preece et al., 1994; Shneiderman, 1998).
+
+| Estilo | Característica | Exemplos |
+|---|---|---|
+| Linha de comando | Comandos textuais | Terminal, shell |
+| Menus | Escolha em listas | Caixas eletrônicos, softwares |
+| Manipulação direta | Arrastar, soltar | Desktop, smartphones |
+| Preenchimento de formulários | Entrada estruturada de dados | Cadastros, sistemas administrativos |
+| Pergunta e resposta | Sistema faz perguntas | Assistentes de instalação |
+| Linguagem natural | Fala ou texto natural | Chatbots, assistentes virtuais |
+
+Aula 06, slide 4.
+
+| Paradigma | Ideia do slide |
+|---|---|
+| Interface gráfica (GUI) | Janelas, menus e ícones gráficos |
+| Computação ubíqua | Tecnologia em todo lugar e a todo momento |
+| Computação vestível | Dispositivos integrados ao corpo |
+| Computação tangível | Objetos físicos como interfaces interativas |
+
+Aula 06, slide 5.
+
+</Secao>
+
+<Secao id="cognicao" titulo="Cognição são os processos mentais enquanto fazemos uma atividade">
+
+<Termo t="Cognição">Cognição</Termo>: processos que ocorrem na nossa cabeça enquanto estamos fazendo alguma atividade. Pensar, aprender, imaginar, tomar decisão, relembrar, perceber, entender, etc.
+
+O slide 9 mostra um infográfico de habilidades cognitivas, entre elas:
+
+- antecipação, atenção, linguagem, compreensão, metacognição, percepção, memória;
+- emoção, motivação, aprendizagem, raciocínio, organização, criatividade, planejamento;
+- pensamento lateral, inteligência emocional, capacidade de abstração, previsão afetiva, autorregulação.
+
+Aula 06, slides 7 a 9.
+
+</Secao>
+
+<Secao id="jogos" titulo="Jogos exercitam a cognição: o aprendizado acontece durante a interação">
+
+O slide parte de perguntas: brincadeira x jogo, "...e esporte?" (slide 10). Depois separa duas ideias:
+
+- **Aprender "jogando":** o aprendizado acontece durante a interação, não só na teoria.
+- **Jogos cognitivos:** o uso de jogos para desenvolver habilidades cognitivas.
+
+No jogo 2048, o objetivo é combinar peças com números iguais, usando as setas do teclado, para criar uma peça 2048. A cada movimento surge uma peça nova (2 ou 4), e o jogo termina quando não há mais movimentos possíveis.
+
+<Callout tipo="nota" titulo="Exemplo do slide 15">
+Você faz uma jogada e não dá certo. Tenta outra estratégia e melhora. É a <Termo t="Tentativa e erro">tentativa e erro</Termo>.
+</Callout>
+
+Aula 06, slides 10, 11 e 15.
+
+</Secao>
+
+<Secao id="atividades" titulo="Três atividades de leitura que exercitam o cérebro">
+
+Faça cada atividade antes de abrir a explicação do slide.
+
+### Slide 12: diga as cores, não as palavras
+
+Seis linhas de três palavras de cor, cada uma escrita numa cor diferente da que nomeia (por exemplo, a palavra AMARELO escrita em verde). O slide pede: "Olhe abaixo e diga as CORES, não as palavras".
+
+<Reveal label="Ver o que o slide diz" hideLabel="Esconder">
+O slide chama o efeito de "Conflito no Cérebro!": o lado direito do seu cérebro tenta dizer a cor, mas o lado esquerdo insiste em ler a palavra.
+</Reveal>
+
+### Slide 13: leia o texto
+
+> De aorcdo com uma peqsiusa de uma uinrvesriddae ignlsea, não ipomtra em qaul odrem as Lteras de uma plravaa etãso, a úncia csioa iprotmatne é que a piremria e útmlia Lteras etejasm no lgaur crteo. O rseto pdoe ser uma bçguana ttaol, que vcoê anida pdoe ler sem pobrlmea. Itso é poqrue nós não lmeos cdaa Ltera isladoa, mas a plravaa cmoo um tdoo.
+
+<Reveal label="Ver o que o slide diz" hideLabel="Esconder">
+O próprio texto explica: o que importa é que a primeira e a última letra estejam no lugar certo, e lemos a palavra como um todo, não cada letra isolada.
+</Reveal>
+
+### Slide 14: deixe a mente ler o que está escrito
+
+> 35T3 P3QU3N0 T3XTO 53RV3 4P3N45 P4R4 M05TR4R COMO NO554 C4B3Ç4 CONS3GU3 F4Z3R CO1545 1MPR3551ON4ANT35! R3P4R3 N155O! NO COM3ÇO 35T4V4 M310 COMPL1C4DO, M45 N3ST4 L1NH4 SU4 M3NT3 V41 D3C1FR4NDO O CÓD1GO QU453 4UTOM4T1C4M3NT3, S3M PR3C1S4R P3N54R MU1TO, C3RTO? POD3 F1C4R B3M ORGULHO5O D155O! SU4 C4P4C1D4D3 M3R3C3 P4R4BÉN5!
+
+<Reveal label="Ver o que o slide diz" hideLabel="Esconder">
+Lendo com números no lugar das letras: "Este pequeno texto serve apenas para mostrar como nossa cabeça consegue fazer coisas impressionantes". O próprio slide afirma que a mente vai decifrando o código quase automaticamente, sem precisar pensar muito.
+</Reveal>
+
+</Secao>
+
+<Secao id="erros" titulo="Errar faz parte do aprendizado: informe o erro, ensine a corrigir e parabenize">
+
+O slide 16 resume três regras sobre erros e recompensas:
+
+- **Tentativa e erro:** natural do humano.
+- **Nunca culpar:** informar o erro e como corrigi-lo.
+- **Parabenizar** pelos acertos.
+
+Ideias do slide: o sistema (ou jogo) lida com o comportamento do usuário durante o uso, e o erro não é algo "ruim", é parte do aprendizado.
+
+| Regra | O que o slide mostra |
+|---|---|
+| Tentativa e erro | Humanos aprendem testando. Errar faz parte do processo cognitivo (slide 17). |
+| Informar, não culpar | Campo de senha com a mensagem "Not valid" (**Don't**) contra três mensagens que dizem o que falta: mínimo de 8 caracteres, um dígito e caracteres especiais, letras minúsculas e maiúsculas (**Do**). O erro deve comunicar a falha com clareza e descrever como corrigi-la (slide 18). |
+| Parabenizar | Telas de jogo com "LEVEL COMPLETED!" e "CONGRATULATIONS", com recompensas (slide 19). |
+
+Esse conceito está ligado a <Termo t="Usabilidade">usabilidade</Termo>, <Termo t="Feedback">feedback</Termo> e <Termo t="Experiência do usuário (UX)">experiência do usuário (UX)</Termo>. Interfaces boas ajudam o usuário, ensinam durante o uso e não geram frustração (slide 20).
+
+Aula 06, slides 16 a 20.
+
+</Secao>
+
+<Secao id="eng-cognitiva" titulo="Engenharia cognitiva adapta a interface à mente humana">
+
+A <Termo t="Engenharia cognitiva">Engenharia Cognitiva</Termo> estuda como **as pessoas** pensam, percebem, lembram e tomam decisões ao usar sistemas. Ela adapta a interface ao funcionamento da **mente humana**.
+
+O slide 21 liga dois mundos:
+
+| Mundo psicológico | Mundo físico |
+|---|---|
+| Variáveis psicológicas (objetivos, intenções) | Variáveis físicas (estados do sistema) e controles físicos (mecanismos de interação) |
+
+Definição do slide 22 (Don Norman, 1986): a Engenharia Cognitiva é uma ciência cognitiva aplicada, que busca aplicar o que se sabe desta ciência no design e na construção de artefatos computacionais, com objetivos de entender questões envolvidas no uso de computadores e de ter métodos para tomar decisões mais corretas quanto ao design.
+
+Don Norman é cientista cognitivo, pesquisador em design e usabilidade, professor e autor (*The Design of Everyday Things*). Ajudou a fundar a área moderna de UX.
+
+Aula 06, slides 21 e 22.
+
+</Secao>
+
+<Secao id="mapeamento" titulo="Torneira e seletor de cor: o controle não mostra o que faz">
+
+O slide 23 usa a torneira de comando único (monocomando) como exemplo clássico de engenharia cognitiva aplicada ao dia a dia, muito usado por Don Norman. A alavanca controla o fluxo (cima/baixo) e a temperatura (direita/esquerda). Os três problemas aparecem em torneiras de dois registros:
+
+| Problema | Torneira | Slide |
+|---|---|---|
+| <Termo t="Mapeamento">Mapeamento</Termo> | Qual é o controle de água quente? E de água fria? De que maneira cada controle deve ser girado para aumentar ou reduzir o fluxo? | 24 |
+| Dificuldade de controle | Para aumentar a temperatura mantendo o fluxo constante, é preciso manipular as duas torneiras ao mesmo tempo. | 25 |
+| Dificuldade de avaliação | Com dois bicos de torneira, fica difícil avaliar se o resultado desejado foi alcançado. | 26 |
+
+O slide 27 repete a análise na definição de cor por componentes (Red, Green e Blue ou Hue, Saturation, Luminance):
+
+- **Mapeamento:** RGB ou HSL?
+- **Controle:** difícil controlar as componentes.
+- **Avaliação:** numa janela sem prévia, não se vê a cor definida.
+
+No slide 28, a janela de cores do Windows (matiz e saturação numa área, luminosidade numa barra) reduz os problemas de mapeamento e de controle das componentes RGB e HSL.
+
+Aula 06, slides 23 a 28.
+
+</Secao>
+
+<Secao id="conceitos" titulo="Carga cognitiva, memória, atenção e modelos mentais">
+
+| Conceito | Ideia | Exemplo ruim | Exemplo bom |
+|---|---|---|---|
+| <Termo t="Carga cognitiva">Carga cognitiva</Termo> | Quanto esforço mental o usuário precisa fazer. Interfaces ruins cansam o usuário. | Sistema que exige memorizar comandos | Sistema com menus visíveis |
+| <Termo t="Memória de curto prazo">Memória (curto prazo)</Termo> | Humanos lembram poucos itens (≈ 7 ± 2) | Formulário com muitas informações de uma vez | Dividir em etapas (passo a passo) |
+| <Termo t="Atenção">Atenção</Termo> | Interfaces competem pela atenção do usuário | Tela poluída, cheia de informações | Design limpo e organizado |
+| <Termo t="Modelo mental">Modelos mentais</Termo> | Como o usuário **imagina que o sistema funciona** | | Ícone de lixeira = apagar; ícone de disquete = salvar |
+
+Aula 06, slide 29.
+
+</Secao>
+
+<Secao id="acao" titulo="A teoria da ação mede dois golfos: executar e avaliar">
+
+A <Termo t="Teoria da ação">Teoria da Ação</Termo>, proposta por Donald Norman, é um dos modelos fundamentais para entender como as pessoas interagem com sistemas. Ela descreve o <Termo t="Ciclo de ação">ciclo de ação</Termo>, o caminho mental e físico que a pessoa percorre para realizar uma tarefa:
+
+1. formar um objetivo;
+2. planejar uma ação;
+3. executar a ação;
+4. perceber o estado do sistema;
+5. interpretar o resultado;
+6. avaliar se o objetivo foi atingido.
+
+O modelo ajuda designers a identificar problemas de usabilidade, em especial os dois golfos. São lacunas que existem entre o usuário e a interface (Norman, 1986).
+
+| | <Termo t="Golfo de execução">Golfo de execução</Termo> | <Termo t="Golfo de avaliação">Golfo de avaliação</Termo> |
+|---|---|---|
+| **Definição** | Distância entre intenção e ação possível | Dificuldade de entender o resultado |
+| **Pergunta** | Como eu executo a tarefa? | Consegui atingir meu objetivo? |
+| **Perguntas do slide 32** | Como isto funciona? O que posso fazer? | O que aconteceu? É o que eu esperava? |
+| **Etapas** | Formação da intenção, especificação da sequência de ações, execução da ação | Percepção, interpretação e avaliação do estado |
+
+Exemplo do slide 31, buscar a referência de um livro:
+
+| Etapa | No exemplo do slide |
+|---|---|
+| Formação da intenção | Quero procurar a referência completa do livro "Human-Computer Interaction", editado por J. Preece. |
+| Especificação da sequência de ações | Devo selecionar o comando de "busca" e entrar com os dados que eu tenho. |
+| Execução | Ativo "busca" no menu, digito o nome do livro e o nome do autor nos campos e seleciono "ok". |
+| Percepção | Apareceu uma nova tela com dados de livro. |
+| Interpretação | Os dados apresentados correspondem à busca que eu fiz. |
+| Avaliação | Encontrei as informações que eu queria. Completei a tarefa com sucesso. |
+
+Aula 06, slides 30 a 32.
+
+</Secao>
+
+<Secao id="ux-ui" titulo="UX e UI reúnem tarefas diferentes">
+
+O slide 33 compara as duas siglas (<Termo t="Experiência do usuário (UX)">UX</Termo> e <Termo t="Interface do usuário (UI)">UI</Termo>) pelo que cada uma reúne.
+
+| UX | UI |
+|---|---|
+| Interaction Design | Visual Design |
+| Wireframes | Colours |
+| Information Architect | Graphic Design |
+| User Research | Layouts |
+| Scenarios | Typography |
+
+Aula 06, slide 33.
+
+</Secao>
+
+<Secao id="semiotica" titulo="Semiótica estuda como um signo constrói significado">
+
+<Termo t="Semiótica">Semiótica</Termo>, do grego (signo + ciência): a técnica dos sinais.
+
+- É o estudo da **construção de significado(s)**.
+- Trabalha com o significado de **comunicação**.
+- É a arte dos sinais ou **signos**.
+- <Termo t="Signo">Signo</Termo> é qualquer coisa com capacidade de **representar algo** (frase, objeto, ícone, logo, som, cores, etc.).
+
+Exemplos do slide: placas de trânsito (slide 34) e ícones de aplicativos (slide 36). O slide 35 mostra os elementos da comunicação:
+
+| Elemento | No slide |
+|---|---|
+| Emissor | Produtor, escritor, falante |
+| Mensagem | Texto |
+| Receptor | Destinatário, leitor, ouvinte |
+| Canal | Meio de comunicação |
+| Código | Língua |
+| Referente / contexto | Assunto, situação |
+| Ruído | Interferência na comunicação |
+
+A leitura de signos utiliza o senso comum (slide 37). O slide 38 cita "Uma imagem vale por mil palavras".
+
+O slide 39 mostra o <Termo t="Triângulo semiótico">triângulo semiótico</Termo> com o exemplo de um relógio marcando 3 horas:
+
+| Ponta | Definição do slide | No exemplo do relógio |
+|---|---|---|
+| <Termo t="Signo">Signo</Termo> | Aquilo que visualizamos do objeto | O relógio |
+| Objeto | Conceito que o signo representa | A hora específica: 3 horas |
+| <Termo t="Interpretante">Interpretante</Termo> | O significado que o signo gera na mente do receptor | O entendimento de que são 3 horas da tarde |
+
+No segundo exemplo do slide, a maçã, o <Termo t="Significante">significante</Termo> é a existência física (som, imagem, palavra) e o <Termo t="Significado">significado</Termo> é o conceito mental (fruta, maçã, frescura, tentação, presente para o professor, computador).
+
+<Callout tipo="atencao" titulo="Nomes diferentes para a mesma ponta">
+O slide 39 lista outros nomes por ponta: signo (significante, símbolo, veículo signico), objeto (referente, significado, denotação/extensão) e interpretante (significado, sentido, conceito/imagem mental). Use o nome da tabela acima.
+</Callout>
+
+Aula 06, slides 34 a 39.
+
+</Secao>
+
+<Secao id="eng-semiotica" titulo="Engenharia semiótica trata o design como comunicação do designer com o usuário">
+
+- A semiótica objetiva estudar os signos e os sistemas de signos (Rocha, 2003).
+- A <Termo t="Engenharia semiótica">Engenharia Semiótica</Termo> é uma abordagem para IHC na qual o design e a interação fazem parte de um processo comunicativo (Leite, 2010).
+- Charles Sanders Peirce estudou a relação entre objetos e pensamentos.
+
+Ela investiga a comunicação em dois níveis:
+
+- a comunicação **direta** usuário-sistema;
+- a **metacognição** do designer para o usuário, mediada pelo sistema por meio da sua interface. O diagrama do slide chama essa mensagem de <Termo t="Metacomunicação">metacomunicação</Termo>.
+
+Ela caracteriza a IHC como um **caso particular de comunicação humana** mediada por sistemas computacionais, com foco na comunicação entre **designers, usuários e sistemas**.
+
+Aula 06, slides 40 a 43.
+
+</Secao>
+
+<Secao id="espaco" titulo="O espaço de design de IHC faz seis perguntas sobre a comunicação">
+
+O <Termo t="Espaço de design de IHC">espaço de design de IHC</Termo> (slide 44) tem emissor, receptor, canal, mensagem, código e contexto. O slide 45 transforma cada um em uma pergunta para o designer.
+
+| Elemento | Pergunta do slide |
+|---|---|
+| Emissor (designer) | Que aspectos das limitações, motivações, crenças e preferências do designer devem ser comunicados ao usuário para o benefício da metacomunicação? |
+| Mensagem | O que o designer quer contar aos usuários, e com que efeito, ou seja, qual é a intenção comunicativa do designer? |
+| Receptor (usuário) | Que aspectos das limitações, motivações, crenças e preferências do usuário, tal como interpretado pelo designer, devem ser comunicados aos usuários? |
+| Contexto | Que elementos do contexto de interação (psicológico, sociocultural, tecnológico) devem ser processados pelo sistema, e como? |
+| Código | Que códigos computáveis podem ou devem ser utilizados para apoiar a metacomunicação eficiente, ou seja, qual deve ser a linguagem de interface? |
+| Canal | Quais canais de comunicação estão disponíveis para a metacomunicação designer-usuário, e como eles podem ou devem ser utilizados? |
+
+Aula 06, slides 44 e 45.
+
+</Secao>
+
+<Secao id="resumo" titulo="O designer introduz o sistema ao usuário; as duas engenharias se completam">
+
+O slide 46 pergunta: "O que o designer tem a ver com isso???". O slide 47 responde: o objetivo do designer é produzir e **introduzir** o sistema interativo para os usuários por meio da interface.
+
+O slide 48 resume as duas abordagens:
+
+| | Engenharia cognitiva | Semiótica |
+|---|---|---|
+| **Foco** | Como o usuário pensa | Como o sistema comunica |
+| **Itens** | Processos cognitivos: atenção, memória, decisão | Tipos de signos: ícone (lixeira, notificação), índice (lupa, sino de notificação), símbolo (coração, disquete) |
+| **Problemas** | Sobrecarga, interfaces confusas | Ícones ambíguos, má interpretação |
+| **Princípios / comunicação** | Reduzir esforço, interface clara | Mensagem clara, feedback visual, ícone + texto |
+
+As duas levam a uma interface fácil e clara, com baixo esforço mental, que resulta em <Termo t="Usabilidade">usabilidade</Termo> e <Termo t="Experiência do usuário (UX)">experiência do usuário (UX)</Termo>.
+
+Aula 06, slides 46 a 48.
+
+</Secao>

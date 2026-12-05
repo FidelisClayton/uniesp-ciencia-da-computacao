@@ -1,0 +1,172 @@
+---
+materia: interacao-humano-computador
+numero: 5
+titulo: "Revisão: interface, paradigmas e as duas engenharias"
+resumo: Dez questões de múltipla escolha sobre interface, paradigmas de interação e as duas engenharias de IHC.
+tipo: revisao
+fonte: content/interacao-humano-computador/fontes/aula-05.md
+video: null
+secoes:
+  - { id: interface, titulo: "Interface e evolução da IHC", resumo: "Fatores humanos, elementos de interação e ponto de contato (questões 1 a 3)" }
+  - { id: paradigmas, titulo: "Paradigmas de interação", resumo: "Ubíqua, vestível, tangível, GUI e a integração deles (questões 4 a 7 e 10)" }
+  - { id: engenharias, titulo: "Engenharia cognitiva e semiótica", resumo: "O que cada uma estuda (questões 8 e 9)" }
+visuais_pendentes: []
+---
+import { Secao, Quiz, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="interface" titulo="Interface e evolução: três questões">
+
+Responda primeiro, sem olhar a explicação. As questões 1 a 3 revisam o que é <Termo t="Interface">interface</Termo>, quais são seus elementos e como a IHC passou a olhar para o usuário.
+
+<Quiz client:visible label="Questão" items={[
+  {
+    src: "Aula 05, slides 2 e 3",
+    q: "A evolução da Interação Humano-Computador (IHC) está diretamente relacionada às mudanças tecnológicas e às necessidades dos usuários. Nesse contexto, assinale a alternativa correta:",
+    o: [
+      "A IHC surgiu com foco exclusivo em hardware e desempenho computacional.",
+      "A evolução da IHC ignorou aspectos cognitivos dos usuários.",
+      "A IHC passou a incorporar fatores humanos, como usabilidade e experiência do usuário.",
+      "Interfaces gráficas foram as primeiras formas de interação utilizadas.",
+      "A IHC não se relaciona com outras áreas do conhecimento."
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. A IHC estuda fatores ergonômicos, cognitivos e psicológicos (Aula 01, slide 5) e tem como objetivos usabilidade, utilidade e satisfação do usuário (Aula 01, slide 7). As primeiras interações eram feitas com hardware físico; a interface gráfica só se popularizou depois (Aula 02, slide 33)."
+  },
+  {
+    src: "Aula 05, slides 4 e 5",
+    q: "Em IHC, os elementos de interação são fundamentais para a comunicação entre usuário e sistema. Assinale a alternativa que apresenta corretamente exemplos desses elementos:",
+    o: [
+      "Processador, memória RAM e disco rígido",
+      "Teclado, mouse e tela touch",
+      "Sistema operacional, compilador e linguagem de programação",
+      "Banco de dados e servidores",
+      "Protocolos de rede"
+    ],
+    a: 1,
+    why: "Gabarito do slide: B. Teclado, mouse e tela sensível ao toque são o que o usuário toca para enviar ações e receber respostas (Aula 02, slide 13, contato físico). As outras alternativas são partes internas do sistema."
+  },
+  {
+    src: "Aula 05, slides 6 e 7",
+    q: "A interface pode ser entendida como:",
+    o: [
+      "Um componente físico do computador apenas",
+      "O conjunto de algoritmos de processamento",
+      "O ponto de contato entre usuário e sistema",
+      "Um tipo de linguagem de programação",
+      "Apenas elementos visuais de um sistema"
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. A interface é o ponto de contato entre o usuário e o sistema computacional, visto de duas formas: contato físico e contato conceitual (Aula 02, slide 13). Por isso não é só componente físico nem só elemento visual."
+  }
+]} />
+
+</Secao>
+
+<Secao id="paradigmas" titulo="Paradigmas de interação: cinco questões">
+
+As questões 4 a 7 e 10 revisam quatro <Termo t="Paradigma de interação">paradigmas de interação</Termo> e o que muda quando um sistema reúne vários deles.
+
+<Quiz client:visible label="Questão" items={[
+  {
+    src: "Aula 05, slides 8 e 9",
+    q: "A computação ubíqua se caracteriza por:",
+    o: [
+      "Interação exclusiva via teclado e mouse",
+      "Uso de dispositivos vestíveis apenas",
+      "Integração da tecnologia ao ambiente de forma quase invisível",
+      "Uso exclusivo de interfaces gráficas",
+      "Interação baseada apenas em comandos de voz"
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. Na computação ubíqua os componentes ficam distribuídos pelo ambiente e “invisíveis” ao usuário, que não percebe que usa tecnologia (Aula 04, slide 16)."
+  },
+  {
+    src: "Aula 05, slides 10 e 11",
+    q: "Um exemplo típico de computação vestível é:",
+    o: [
+      "Desktop tradicional",
+      "Servidor em nuvem",
+      "Smartwatch que monitora batimentos cardíacos",
+      "Impressora",
+      "Roteador"
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. A computação vestível embute sistemas em objetos do dia a dia, como smartwatches e óculos inteligentes (Aula 04, slides 23 e 26)."
+  },
+  {
+    src: "Aula 05, slides 12 e 13",
+    q: "A computação tangível tem como principal característica:",
+    o: [
+      "Interação por linhas de comando",
+      "Uso de objetos físicos como forma de interação com sistemas digitais",
+      "Exclusividade de dispositivos móveis",
+      "Interfaces invisíveis",
+      "Comunicação via rede apenas"
+    ],
+    a: 1,
+    why: "Gabarito do slide: B. A interface tangível (TUI) permite a interação direta entre usuários e objetos físicos (Aula 04, slide 27). “Interfaces invisíveis” descreve a computação ubíqua."
+  },
+  {
+    src: "Aula 05, slides 14 e 15",
+    q: "A GUI (Interface Gráfica do Usuário) se baseia principalmente em:",
+    o: [
+      "Comandos de voz",
+      "Manipulação direta de elementos como janelas, ícones e menus",
+      "Programação em baixo nível",
+      "Comunicação em rede",
+      "Inteligência artificial"
+    ],
+    a: 1,
+    why: "Gabarito do slide: B. O estilo GUI, ou WIMP (janelas, ícones, mouse e ponteiros), é a manipulação direta de objetos visíveis (Aula 03, slide 15)."
+  },
+  {
+    src: "Aula 05, slides 20 e 21",
+    q: "Um sistema que utiliza smartwatch para monitoramento de saúde, aplicativo mobile e integração com ambiente inteligente exemplifica:",
+    o: [
+      "Apenas computação tangível",
+      "Apenas GUI",
+      "Integração de múltiplos paradigmas de interação",
+      "Apenas computação ubíqua",
+      "Apenas engenharia cognitiva"
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. O smartwatch é vestível, o aplicativo usa GUI e o ambiente inteligente é ubíquo. A tendência atual é combinar paradigmas para além do desktop (Aula 04, slide 33)."
+  }
+]} />
+
+</Secao>
+
+<Secao id="engenharias" titulo="Engenharia cognitiva e semiótica: duas questões">
+
+As questões 8 e 9 separam as duas abordagens: a <Termo t="Engenharia cognitiva">engenharia cognitiva</Termo> olha para a mente do usuário, e a <Termo t="Engenharia semiótica">engenharia semiótica</Termo> olha para a comunicação.
+
+<Quiz client:visible label="Questão" items={[
+  {
+    src: "Aula 05, slides 16 e 17",
+    q: "A Engenharia Cognitiva em IHC busca:",
+    o: [
+      "Melhorar o desempenho do hardware",
+      "Estudar como os sistemas operacionais funcionam",
+      "Compreender como os usuários pensam e processam informações",
+      "Criar linguagens de programação",
+      "Desenvolver redes de computadores"
+    ],
+    a: 2,
+    why: "Gabarito do slide: C. A engenharia cognitiva estuda como as pessoas pensam, percebem, lembram e tomam decisões ao usar sistemas, e adapta a interface à mente humana (Aula 06, slide 21)."
+  },
+  {
+    src: "Aula 05, slides 18 e 19",
+    q: "A Engenharia Semiótica entende a interface como:",
+    o: [
+      "Um conjunto de códigos binários",
+      "Um canal de comunicação entre designer e usuário",
+      "Um sistema fechado sem interação",
+      "Um componente físico apenas",
+      "Um tipo de hardware"
+    ],
+    a: 1,
+    why: "Gabarito do slide: B. Na engenharia semiótica, o design e a interação fazem parte de um processo comunicativo: o designer fala com o usuário por meio da interface (Aula 06, slides 40 e 42)."
+  }
+]} />
+
+</Secao>

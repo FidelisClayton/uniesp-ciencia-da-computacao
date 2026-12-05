@@ -1,0 +1,288 @@
+---
+materia: interacao-humano-computador
+numero: 2
+titulo: Interface x Interação
+resumo: Interface, interação e a evolução das interfaces em oito fases.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-02.md
+video: null
+secoes:
+  - { id: impacto, titulo: Impacto da tecnologia, resumo: Onde os aparatos tecnológicos aparecem }
+  - { id: interface, titulo: O que é interface, resumo: Definições e contato físico e conceitual }
+  - { id: uso-geral, titulo: O que a interface apoia, resumo: Entradas, saídas e diálogo }
+  - { id: interface-x-interacao, titulo: Interface x interação, resumo: Sistema de contato e processo de comunicação }
+  - { id: panorama, titulo: Panorama da evolução, resumo: Início, atualidade e tendências }
+  - { id: fases-1-3, titulo: Fases 1 a 3, resumo: Do ENIAC ao time-sharing }
+  - { id: fases-4-6, titulo: Fases 4 a 6, resumo: GUI, web e dispositivos móveis }
+  - { id: fases-7-8, titulo: Fases 7 e 8, resumo: Computação ubíqua, IA, XR e BCI }
+  - { id: resumo-fases, titulo: As oito fases em uma tabela, resumo: Período, tecnologias e interação }
+  - { id: geracoes, titulo: Gerações de computadores e interfaces, resumo: Tabela de Nielsen (1993) }
+visuais_pendentes:
+  - trecho: "Níveis do computador, do usuário e social"
+    slide: 18
+    motivo: "Os níveis são elipses concêntricas. Ver um nível dentro do outro mostra o que cada um cobre melhor do que uma lista."
+  - trecho: "Linha do tempo das oito fases"
+    slide: 33
+    motivo: "A evolução é uma sequência no tempo. Uma linha do tempo navegável deixa ver a ordem e a mudança de usuário especialista para usuário comum."
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="impacto" titulo="Os aparatos tecnológicos estão em muitas áreas da vida">
+
+O slide 2 pergunta: **qual o impacto dos aparatos tecnológicos?** Os slides seguintes mostram imagens de onde eles aparecem.
+
+| Área | Slide |
+|---|---|
+| Agricultura (smartphone, drones, trator, mapa de calor da lavoura) | 3 |
+| Meteorologia (satélites, radar, estações, balões e boias) | 4 |
+| Saúde (sensores, braço mecânico, cirurgia com braços robóticos) | 5 |
+| Indústria (linha de montagem com braços robóticos) | 6 |
+| Educação (sala de aula com tablets) | 7 |
+| Casa inteligente (aplicativo Smart Home) | 8 |
+| Redes sociais e mensagens (WhatsApp) | 9 |
+
+O slide 10 mostra o infográfico **"Não existia em 2006"**: iPhone, iPad, Kindle, 4G, Lyft, Android, WhatsApp, Airbnb, Oculus, Spotify, Nest, Bitcoin, Blockchain, Square, Instagram e SnapChat.
+
+Aula 02, slides 2 a 10.
+
+</Secao>
+
+<Secao id="interface" titulo="A interface é o ponto de contato entre usuário e sistema">
+
+O slide 11 lista cinco ideias sobre <Termo t="IHC">IHC</Termo> e interface:
+
+- Sistema de comunicação usuário-sistema.
+- Parte do sistema com a qual o usuário entra em contato físico, perceptivo e cognitivo [Moran 83].
+- Mensagem do designer para o usuário [de Souza 93].
+- Imagem do sistema [Norman 86].
+- Alan Kay: "For users, the user interface is the program".
+
+O slide 12 retoma o diagrama da Aula 01 (slide 6). A troca entre usuário e sistema ocorre pela **ação do usuário**, pela **resposta do sistema** e pela **reação ou interpretação do usuário**. Ela envolve:
+
+- entradas e saídas de dados do sistema;
+- conversação entre o usuário e o sistema;
+- atividades mentais e físicas que o usuário desempenha através da interface.
+
+> "A interface é o PONTO DE CONTATO entre o usuário e o sistema computacional."
+
+Em IHC, a interface é vista de duas formas.
+
+| | Contato físico | Contato conceitual |
+|---|---|---|
+| **Ideia** | É tudo aquilo que o usuário toca, vê ou manipula fisicamente para interagir com a tecnologia. | É o conjunto de representações, símbolos, menus, ícones e estruturas mentais que o usuário interpreta. É como o sistema se apresenta em termos de percepção e entendimento. |
+| **Exemplos** | Teclado, mouse, tela sensível ao toque, joystick, botões físicos, sensores e dispositivos vestíveis (smartwatch, óculos VR). | Menus e ícones, layouts e organização da tela, navegação do app ou site, mensagens, avisos e feedbacks, metáforas visuais (lixeira → excluir). |
+| **Papel** | É o meio físico que permite que o usuário envie ações e receba respostas. | É o meio cognitivo, onde o usuário entende o que deve fazer e como o sistema funciona. |
+
+Os termos do slide são <Termo t="Contato físico">contato físico</Termo> e <Termo t="Contato conceitual">contato conceitual</Termo>. A lixeira do exemplo é uma <Termo t="Metáfora visual">metáfora visual</Termo>.
+
+Aula 02, slides 11 a 14.
+
+</Secao>
+
+<Secao id="uso-geral" titulo="A interface de uso geral apoia entradas, saídas e diálogo">
+
+O slide 15 divide o uso geral da interface em três apoios.
+
+| Apoio | O que inclui |
+|---|---|
+| Apoiar as entradas | Copiar e colar. Fornecer valores *default* ou prévios. Desfazer ou refazer. |
+| Apresentar as saídas | Formas de visualização (zoom, preview, ...). Organização das unidades de apresentação (telas, janelas, caixas de diálogo). Navegação em uma unidade de apresentação (rolagem, paginação). |
+| Apoiar o diálogo | Ajuda. Personalização. |
+
+Aula 02, slide 15.
+
+</Secao>
+
+<Secao id="interface-x-interacao" titulo="Interface é o que liga os sistemas. Interação é o processo de comunicação">
+
+| | Interface | Interação |
+|---|---|---|
+| **O que é** | Aquilo que interliga dois sistemas. | Processo de comunicação usuário-sistema. |
+| **Inclui** | Software e hardware para comunicação entre usuário e sistema. | As ações dos usuários no sistema e as interpretações dos resultados. |
+| **Do lado do sistema** | | A capacidade do sistema de dar respostas ao usuário. |
+| **Do lado do usuário** | | A capacidade do usuário de se comunicar com o sistema. |
+
+No slide 18, a interação usuário-computador aparece em três níveis, do menor para o maior: **nível do computador**, **nível do usuário** e **nível social**. O quadro ao lado coloca o Designer, o Sistema Computacional e o Usuário dentro do "Ambiente de utilização ou domínio de aplicação" e lista cinco frentes de trabalho:
+
+- instrumentação teórica e prática para o processo de design e desenvolvimento da aplicação;
+- modelos do processo de interação sistema-usuário;
+- análise do domínio e de aspectos sociais e organizacionais que influenciam e motivam a utilização do sistema;
+- design e desenvolvimento do hardware e software que implementam a funcionalidade e o modelo de interação;
+- estudo das capacidades e limitações físicas e cognitivas dos usuários.
+
+O slide 19 faz uma pergunta para você pensar:
+
+> Os equipamentos (hardware) e programas (softwares) utilizados por você diariamente são de fácil utilização? Quais são suas considerações?
+
+Aula 02, slides 16 a 19.
+
+</Secao>
+
+<Secao id="panorama" titulo="As interfaces evoluíram do difícil para o homogêneo e gráfico">
+
+O slide 20 mostra a **evolução de interfaces** em figuras. O slide 21 resume em três momentos.
+
+| Momento | O que o slide diz |
+|---|---|
+| Início | Computadores com pouca memória e grande tamanho físico. Capacidade de armazenamento (discos) limitada. Interfaces de difícil utilização. |
+| Atualidade | Micro-computadores com capacidade de memória elevada. Mini/micros com características e capacidades similares às dos mainframes. Muitas máquinas ainda com filosofia mono-usuário. Grande número de sistemas interativos. Interfaces pouco homogêneas. |
+| Tendências | Aperfeiçoamento das interfaces Homem Máquina (H-M). Uso de muitos periféricos para apoio às interfaces H-M. Interfaces mais homogêneas. Máquinas mais poderosas e compactas (processadores, memória, etc). Uso intensivo de interfaces gráficas. Ênfase nas interfaces para hiperdocumentos e redes de computadores. |
+
+Fonte do slide 21: [INF141, capítulo 1 (UFRGS)](http://www.inf.ufrgs.br/~cabral/INF141,Cap.01.html).
+
+Aula 02, slides 20 e 21.
+
+</Secao>
+
+<Secao id="fases-1-3" titulo="Fases 1 a 3: de chaves e cabos até terminais com feedback imediato">
+
+### Início: interfaces rudimentares, só para especialistas
+
+Nas décadas de 1940 e 1950 não existia interface gráfica, teclado comum ou mouse. **A comunicação com a máquina ocorria de forma direta, física e extremamente técnica.**
+
+### Fase 1: chaves, mostradores e o ENIAC
+
+O ENIAC, um dos primeiros computadores eletrônicos, é um dos melhores exemplos. Sua "interface" tinha:
+
+- painéis enormes com chaves ligadas/desligadas (switches);
+- cabos conectados manualmente para mudar o fluxo da execução;
+- mostradores analógicos (lâmpadas, luzes e contadores) que indicavam estados internos;
+- botões físicos para iniciar, parar ou resetar cálculos.
+
+Para "programar" o ENIAC não se escrevia código no sentido moderno. Era preciso reconectar cabos, ajustar chaves para definir parâmetros, configurar mostradores para indicar condições de parada e acionar botões para rodar o programa. Cada novo programa exigia horas ou dias de reconfiguração física. Por isso, só engenheiros e matemáticos especializados conseguiam operá-lo.
+
+### Fase 2: cartões perfurados e processamento em batch
+
+A partir das décadas de 1950 e 1960, perfuradoras e leitores de <Termo t="Cartões perfurados">cartões perfurados</Termo> revolucionaram o processo. As perfurações representavam instruções e dados, e o computador as lia automaticamente.
+
+Por que isso foi importante:
+
+- Tirou a necessidade de interação física direta com os circuitos e chaves.
+- Permitiu que programas fossem preparados antes da execução.
+- Tornou possível criar linguagens iniciais (Assembly, COBOL, Fortran).
+- O usuário preparava o cartão, mas não interagia mais diretamente com a máquina.
+
+O modelo de cartões levou ao <Termo t="Processamento em batch">processamento em batch</Termo> (lotes):
+
+1. O usuário preparava **um conjunto de cartões perfurados** com o programa.
+2. Entregava esse lote a um **operador de computador**, uma pessoa especializada.
+3. O operador alimentava o computador com os cartões.
+4. Após o processamento, a saída era impressa, geralmente em papel.
+5. O usuário recebia **o resultado horas depois**, às vezes no dia seguinte.
+
+A interação deixou de ser direta entre usuário e máquina. Surgiu uma intermediação humana: o operador. O computador se tornou um recurso tão valioso que só profissionais autorizados podiam tocá-lo. O usuário comum nunca via o computador funcionando e só entregava e recebia papel.
+
+### Fase 3: terminais de vídeo e time-sharing (anos 1960 a 1970)
+
+Surgem os <Termo t="Terminal de vídeo">terminais de vídeo (VDUs)</Termo> e as telas alfanuméricas.
+
+- O <Termo t="Time-sharing">time-sharing</Termo> permitia que vários usuários usassem o mesmo computador ao mesmo tempo.
+- São as primeiras experiências reais com **interatividade**, não só processamento em lote.
+- A interação já não dependia de operadoras intermediárias.
+
+Impacto para o usuário: começa a surgir o conceito de <Termo t="Feedback">feedback</Termo> imediato. Os sistemas ainda exigiam linguagem técnica (comandos). O paradigma dominante eram as interfaces de <Termo t="Linha de comando">linha de comando (CLI)</Termo>.
+
+Aula 02, slides 22 a 27.
+
+</Secao>
+
+<Secao id="fases-4-6" titulo="Fases 4 a 6: interface gráfica, web e telas de toque">
+
+### Fase 4: era da interface gráfica (anos 1970 a 1980)
+
+**Marco histórico:** criação da <Termo t="Interface gráfica (GUI)">interface gráfica</Termo> no Xerox PARC (1973). Ela se popularizou com a Apple (Macintosh, 1984) e depois com o Microsoft Windows (1985 em diante).
+
+Inovações: ícones, janelas, menus e mouse.
+
+**Objetivo:** tornar a interação visual, intuitiva e acessível para o usuário comum.
+
+### Fase 5: interfaces multimodais e web (anos 1990)
+
+Com a explosão da internet (WWW), a interface passa do desktop para o navegador. Surge a necessidade de padronização, acessibilidade e estabilidade visual.
+
+Recursos multimodais: áudio, vídeo, animações e elementos hipertextuais.
+
+Mudança de perfil: o computador deixa de ser ferramenta individual e se torna meio de acesso a redes sociais e sistemas distribuídos.
+
+### Fase 6: dispositivos móveis e interfaces naturais (anos 2000)
+
+Avanços importantes: smartphones (iPhone em 2007), tablets e telas sensíveis ao toque (touchscreen capacitivo).
+
+As <Termo t="Interface natural (NUI)">interfaces naturais (NUI)</Termo> usam gestos, voz e movimento do corpo.
+
+Transformação: os dispositivos começam a se adaptar ao usuário, e não o contrário.
+
+Aula 02, slides 28 a 30.
+
+</Secao>
+
+<Secao id="fases-7-8" titulo="Fases 7 e 8: o sistema reconhece o contexto e aprende com o usuário">
+
+### Fase 7: computação ubíqua e IoT (anos 2010 a 2020)
+
+A <Termo t="Computação ubíqua">computação em todo lugar</Termo> traz casas inteligentes, assistentes de voz (Alexa, Google Assistant), wearables (smartwatches, sensores de saúde) e automação residencial.
+
+Com a **context-awareness**, o sistema passa a reconhecer localização, horário, preferências do usuário e padrões de comportamento.
+
+> <Termo t="Sensibilidade ao contexto">Sensibilidade ao contexto</Termo> se refere à capacidade de um sistema perceber, interpretar e reagir automaticamente ao contexto em que o usuário está inserido.
+
+O sistema ajusta o comportamento sem que o usuário precise pedir explicitamente. Segundo o slide: "Isso torna a interação mais inteligente, fluida e personalizada".
+
+### Fase 8: IA, realidade estendida e interfaces cognitivas (anos 2020 em diante)
+
+- **Inteligência Artificial integrada:** interfaces preditivas, sistemas que aprendem com o usuário e personalização extrema.
+- **<Termo t="Realidade estendida (XR)">Realidade estendida (XR)</Termo>:** VR (virtual), AR (aumentada) e MR (mista).
+- **Interfaces <Termo t="BCI">BCI</Termo> (Brain-Computer Interface):** comunicação direta entre cérebro e máquina.
+
+Aula 02, slides 31 e 32.
+
+</Secao>
+
+<Secao id="resumo-fases" titulo="Das fases só para especialistas às experiências intuitivas e onipresentes">
+
+| Fase | Período | Resumo | Itens | Tecnologias representativas | Interação do usuário |
+|---|---|---|---|---|---|
+| 1 | Anos 1940 a 1950 | Sistemas baseados em hardware físico e processos mecânicos. | Chaves, mostradores e cabos. Programação em linguagem de máquina. | ENIAC, Mark I, Colossus | Apenas especialistas |
+| 2 | Anos 1950 a 1960 | Entrada por cartões e comandos em lote. | Cartões perfurados. Processamento em lote (batch). | IBM 1401, 7094, UNIVAC | Apenas especialistas |
+| 3 | Anos 1960 a 1970 | Surgimento dos terminais de vídeo e da interação homem-máquina. | Terminais de vídeo. Comandos de texto (linhas de comando). | DEC VT100, IBM System/360 | Interação indireta |
+| 4 | Anos 1970 a 1990 | Popularização da interface gráfica (GUI). | Ícones, janelas, menus, ponteiro. Mouse e entrada gráfica. | Xerox Alto, Apple Lisa, Macintosh, Windows | Interação direta (GUI) |
+| 5 | Anos 1990 | Expansão da Web e das interfaces multimodais. | Web e navegadores. Multimídia. Hipertexto. | World Wide Web, Netscape, HTML | Internet e multimídia |
+| 6 | Anos 2000 | Dispositivos móveis e interfaces mais naturais. | Smartphones e tablets. Touchscreen. Interfaces móveis. | iPhone, Android, iPad, Touch UI | Adaptação ao usuário |
+| 7 | Anos 2010 a 2020 | Computação ubíqua e Internet das Coisas (IoT). | IoT e dispositivos conectados. Assistentes de voz. | Alexa, Google Assistant, IoT Devices | Computação contextual |
+| 8 | Anos 2020 em diante | Novas fronteiras: IA, XR, BCI e interação avançada. | IA e interfaces inteligentes. XR (VR/AR/MR). BCI e novas formas de interação. | IA Generativa, XR, BCI, Metaverso | Interação avançada |
+
+<Callout tipo="atencao" titulo="Diferença entre slides">
+  O slide 33 data a fase 4 em "anos 1970 a 1990". O slide 28 diz "anos 1970 a 1980". A tabela acima mantém o período de cada slide.
+</Callout>
+
+A frase final do slide 33: **a interação humano-computador evoluiu de sistemas restritos a especialistas para experiências intuitivas, personalizadas e onipresentes.**
+
+Aula 02, slide 33.
+
+</Secao>
+
+<Secao id="geracoes" titulo="Cada geração de computador trouxe um paradigma de interface">
+
+A tabela 1.1 do slide 34 (adaptada de Nielsen, 1993, p. 50) cruza gerações de computadores e de interfaces de usuário. Aqui ela está em duas partes: máquina e uso, depois terminal, usuário e paradigma.
+
+| Geração | Tecnologia de hardware | Modo de operação | Linguagens de programação |
+|---|---|---|---|
+| Até 1945, pré-histórica | Mecânica e eletromecânica | Usado somente para cálculos | Movimento de cabos e chaves |
+| 1945 a 1955, pioneira | Válvulas, máquinas enormes e com alta ocorrência de falha | Um usuário a cada tempo usa a máquina (por um tempo bastante limitado) | Linguagem de máquina `001100111101` |
+| 1955 a 1965, histórica | Transistores, mais confiáveis. Computadores começam a ser usados fora de laboratórios. | Batch (computador central não acessado diretamente) | Assembler `ADD A,B` |
+| 1965 a 1980, tradicional | Circuito integrado. A relação custo-benefício justifica a compra de computadores para muitas necessidades. | Time-sharing | Linguagens de alto nível (Fortran, Pascal, C) |
+| 1980 a 1995, moderna | VLSI. Pessoas podem comprar seu computador. | Computador pessoal para um único usuário | Linguagens orientadas a problemas/objetos (planilhas de cálculo) |
+| 1995 em diante, futura | Integração de alta escala. Pessoas podem comprar diversos computadores. | Usuários conectados em rede e sistemas embutidos | Não imperativas, provavelmente gráficas |
+
+| Geração | Tecnologia terminal | Tipo de usuários | Imagem comercial | Paradigma de interface de usuário |
+|---|---|---|---|---|
+| Até 1945, pré-histórica | Leitura de luzes que piscam e cartões perfurados | Os próprios inventores | Nenhuma (computadores não saíam dos laboratórios) | Nenhum |
+| 1945 a 1955, pioneira | TTY. Usados apenas nos centros de computação | Especialistas e pioneiros | Computador como uma máquina para cálculos | Programação, batch |
+| 1955 a 1965, histórica | Terminais de linha glass TTY | Tecnocratas, profissionais de computação | Computador como um processador de informação | Linguagens de comando |
+| 1965 a 1980, tradicional | Terminais full screen, caracteres alfanuméricos. Acesso remoto bastante comum. | Grupos especializados sem conhecimento computacional (caixas automáticos, p. ex.) | Mecanização das atividades repetitivas e não criativas | Menus hierárquicos e preenchimento de formulários |
+| 1980 a 1995, moderna | Displays gráficos, estações de trabalho, portáveis | Profissionais de todo tipo e curiosos | Computador como uma ferramenta | <Termo t="WIMP">WIMP</Termo> (Window, Icons, Menus e Point devices) |
+| 1995 em diante, futura | Dynabook, E/S multimídia, portabilidade simples, modem celular | Todas as pessoas | Computador como um aparelho eletrônico | Interfaces não baseadas em comando |
+
+Aula 02, slide 34.
+
+</Secao>

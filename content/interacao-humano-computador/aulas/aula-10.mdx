@@ -1,0 +1,150 @@
+---
+materia: interacao-humano-computador
+numero: 10
+titulo: Uso de informações de usuários, UML, MEX e heurísticas de Nielsen
+resumo: Dados de usuários, UML, os elementos do MEX e as dez heurísticas de usabilidade.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-10.md
+video: null
+secoes:
+  - { id: dados, titulo: Uso de informações de usuários, resumo: Analytics e cultura data-driven }
+  - { id: etica, titulo: Perguntas sobre influência e ética, resumo: Interfaces que moldam comportamento }
+  - { id: ciclo, titulo: Onde isso entra no ciclo, resumo: A etapa Fazer }
+  - { id: uml, titulo: UML, resumo: Linguagem visual para representar o sistema }
+  - { id: mex, titulo: Elementos do MEX, resumo: Seis variáveis da experiência }
+  - { id: artefatos, titulo: Artefatos, resumo: O que são e suas quatro dimensões }
+  - { id: heuristicas, titulo: Heurísticas de Nielsen, resumo: Dez princípios de usabilidade }
+visuais_pendentes:
+  - trecho: "Diagrama do MEX: indivíduo, artefatos, interações, atividades, contexto e momentos"
+    slide: 8
+    motivo: "O diagrama mostra camadas concêntricas e setas. Um diagrama interativo mostraria como os elementos se relacionam e quais se controlam."
+  - trecho: "Quatro dimensões de um artefato"
+    slide: 10
+    motivo: "A matriz 2 por 2 posiciona cada dimensão entre dois rótulos de apelo. Ver a matriz ajuda a entender os eixos."
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="dados" titulo="Ferramentas de analytics transformam cliques em decisões">
+
+As <Termo t="Ferramentas de analytics">ferramentas de analytics</Termo> são softwares para coletar, processar e analisar dados de sites e aplicativos. Elas permitem entender o comportamento do usuário, otimizar estratégias de marketing e tomar decisões baseadas em dados concretos, transformando informações brutas em insights significativos.
+
+Exemplos do slide: Google Analytics, Hotjar, Mixpanel e Firebase Analytics. Esse uso de dados é a <Termo t="Cultura data-driven">cultura data-driven</Termo>.
+
+O slide pergunta: **o que essas ferramentas analisam exatamente?** Pense na resposta e abra a do slide.
+
+<Reveal client:visible label="Ver a resposta do slide" hideLabel="Esconder">
+
+- cliques
+- navegação
+- tempo de uso
+- taxa de abandono
+- dispositivos usados
+- páginas mais acessadas
+
+</Reveal>
+
+O slide indica o vídeo "A história do Facebook | O monopólio da internet": https://www.youtube.com/watch?v=i5klEW1wllU
+
+Aula 10, slides 2 e 3.
+
+</Secao>
+
+<Secao id="etica" titulo="Duas perguntas abrem a análise crítica da interação com plataformas">
+
+O slide 2 propõe uma análise crítica da interação entre pessoas e plataformas digitais. Os temas listados são: <Termo t="Experiência do usuário (UX)">experiência do usuário (UX)</Termo>, engenharia cognitiva, persuasão digital, design de interação (UI), computação ubíqua, algoritmos, interfaces viciantes, engenharia semiótica, coleta de dados, ética em IHC e cultura data-driven.
+
+Duas perguntas do slide para discussão. O slide não traz resposta:
+
+- Interfaces digitais moldam comportamento humano?
+- Quando uma interface é boa demais em prender atenção, ela ainda é ética?
+
+Aula 10, slides 2, 4 e 5.
+
+</Secao>
+
+<Secao id="ciclo" titulo="O ciclo de desenvolvimento chega à etapa Fazer">
+
+O <Termo t="Processo de desenvolvimento de interfaces">processo de desenvolvimento de interfaces</Termo> ocorre em ciclos até chegar ao produto final: a experiência do usuário. As etapas são **Analisar e Projetar**, **Fazer** e **Avaliar**. Neste slide, a seta destaca a etapa **Fazer**.
+
+Aula 10, slide 6.
+
+</Secao>
+
+<Secao id="uml" titulo="A UML desenha e organiza ideias sobre como o sistema funciona">
+
+A <Termo t="UML">UML</Termo> (Unified Modeling Language) é uma **linguagem de modelagem visual** usada para representar sistemas de software. Ela ajuda a representar usuários, tarefas e interações, e é muito útil na fase de análise e projeto em IHC.
+
+<Callout tipo="dica" titulo="Frase do slide">
+  "Antes de construir a interface, você precisa entender e representar o sistema (a UML ajuda nisso)"
+</Callout>
+
+O slide tem o título "Diagramas mais usados em IHC", mas não lista nenhum diagrama.
+
+Aula 10, slide 7.
+
+</Secao>
+
+<Secao id="mex" titulo="O MEX descreve a experiência por seis elementos">
+
+O <Termo t="MEX">MEX</Termo> chama suas variáveis de **elementos**. São seis:
+
+| Elemento | Posição no diagrama do slide |
+|---|---|
+| <Termo t="Indivíduo">Indivíduo</Termo> | Figura humana à esquerda |
+| <Termo t="Atividade">Atividade</Termo> | Camada "ATIVIDADES" da esfera |
+| <Termo t="Contexto">Contexto</Termo> | Camada externa da esfera |
+| <Termo t="Artefatos">Artefatos</Termo> | Celular, janela de computador e controle de videogame, à direita |
+| <Termo t="Interação">Interação</Termo> | Seta de duas pontas entre o indivíduo e os artefatos ("INTERAÇÕES") |
+| <Termo t="Momentos">Momentos</Termo> | Camada "MOMENTOS" da esfera |
+
+Artefatos e interação são os elementos **mais prováveis de se controlar**, pois tratam-se das coisas que nós desenvolvemos.
+
+Aula 10, slide 8.
+
+</Secao>
+
+<Secao id="artefatos" titulo="Um artefato tem quatro dimensões">
+
+Os **artefatos** do MEX incluem três grupos:
+
+- **Produtos:** softwares, roupas, equipamentos eletrônicos etc.
+- **Conceitos e ideias:** marcas (Nokia, Apple, Fiat etc.), ideologias etc.
+- **Demais objetos presentes na experiência:** não são o principal artefato, mas interferem no que está acontecendo. Exemplo do slide: o teclado de um computador com teclas defeituosas durante a redação de uma monografia.
+
+As quatro dimensões de um artefato:
+
+| Dimensão | Eixo no slide |
+|---|---|
+| 1. Funcionalidades | Utilidade |
+| 2. Estética | Apelo aos sentidos |
+| 3. Usabilidade | Facilidade de uso |
+| 4. Significado | Status social, valor sentimental, metáforas etc. |
+
+Aula 10, slides 9 e 10.
+
+</Secao>
+
+<Secao id="heuristicas" titulo="As dez heurísticas de Nielsen avaliam a facilidade de uso">
+
+As <Termo t="Heurísticas de Nielsen">heurísticas de Nielsen</Termo> são **10 princípios de usabilidade** criados por Jakob Nielsen (em 1994, a partir de um trabalho com Rolf Molich em 1990). Servem para avaliar e melhorar a facilidade de uso de interfaces digitais.
+
+O slide 16 mostra o pôster do Nielsen Norman Group, em inglês, com o nome de cada heurística, uma frase de definição e um exemplo do mundo físico. A tabela traz os nomes originais e o sentido de cada frase em português.
+
+| Heurística | O que diz | Exemplo do pôster |
+|---|---|---|
+| 1. Visibility of System Status | O design deve manter o usuário informado sobre o que acontece, com feedback adequado e no tempo certo. | Mapas interativos mostram onde a pessoa está, para ela entender para onde ir. |
+| 2. Match between System and the Real World | O design deve falar a língua do usuário, com palavras e conceitos que ele conhece, e não com jargão interno. | Dá para entender rápido qual controle do fogão acende cada boca. |
+| 3. User Control and Freedom | Usuários fazem ações por engano e precisam de uma "saída de emergência" bem marcada. | Espaços digitais também precisam de saídas de emergência rápidas, como os físicos. |
+| 4. Consistency and Standards | O usuário não deve se perguntar se palavras, situações ou ações diferentes significam a mesma coisa. Siga as convenções da plataforma. | O balcão de check-in fica na frente do hotel, como se espera. |
+| 5. Error Prevention | Boas mensagens de erro são importantes, mas o melhor design evita que o problema aconteça. | Guard-rails em estradas de montanha impedem quedas. |
+| 6. Recognition Rather Than Recall | Reduza a carga de memória: deixe elementos, ações e opções visíveis. | É fácil acertar "Lisboa é a capital de Portugal?" |
+| 7. Flexibility and Efficiency of Use | Atalhos, escondidos de novatos, aceleram a interação do especialista. | Rotas comuns estão no mapa, mas moradores usam atalhos. |
+| 8. Aesthetic and Minimalist Design | A interface não deve ter informação irrelevante: cada unidade extra compete com as relevantes. | Um banco de três pés, minimalista, ainda é um lugar para sentar. |
+| 9. Recognize, Diagnose, and Recover from Errors | Mensagens de erro em linguagem simples (sem códigos), que indiquem o problema com precisão e sugiram uma solução. | Placas de contramão avisam o motorista de que ele vai no sentido errado. |
+| 10. Help and Documentation | O melhor é o design não precisar de explicação, mas pode ser necessário dar documentação para o usuário concluir suas tarefas. | Quiosques de informação em aeroportos são fáceis de reconhecer e resolvem o problema na hora. |
+
+O pôster está em https://www.nngroup.com/articles/ten-usability-heuristics/. O slide 17 indica o vídeo https://www.youtube.com/watch?v=oo1JrQ6jCEM.
+
+Aula 10, slides 16 e 17.
+
+</Secao>

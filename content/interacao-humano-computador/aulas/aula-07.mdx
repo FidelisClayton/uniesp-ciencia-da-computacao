@@ -1,0 +1,196 @@
+---
+materia: interacao-humano-computador
+numero: 7
+titulo: UX
+resumo: Interface, estilos e paradigmas de interação, avaliação de interfaces e a origem do conceito de experiência do usuário.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-07.md
+video: null
+secoes:
+  - { id: interface-interacao, titulo: Interface e interação, resumo: Dois conceitos e os dois tipos de contato }
+  - { id: estilos, titulo: Estilos de interação, resumo: Seis formas de o usuário se comunicar com o sistema }
+  - { id: paradigmas, titulo: Paradigmas de interação, resumo: GUI, ubíqua, vestível e tangível }
+  - { id: cognitiva-semiotica, titulo: Engenharia cognitiva e semiótica, resumo: Como o usuário pensa e como o sistema comunica }
+  - { id: avaliacao, titulo: Avaliação de interfaces, resumo: Usabilidade, comunicabilidade e acessibilidade }
+  - { id: ux-origem, titulo: De onde vem a UX, resumo: Uma disciplina anterior à web }
+  - { id: ux-design, titulo: UX e design, resumo: Projetar para a experiência }
+  - { id: pensando-ux, titulo: Pensando UX, resumo: As cinco perguntas do livro }
+visuais_pendentes:
+  - trecho: Campos que compõem o design de experiência do usuário
+    slide: 8
+    motivo: O diagrama mostra como as disciplinas se sobrepõem e onde a interação humano-computador fica em relação ao design de interação; só a figura mostra essas relações.
+  - trecho: Mapa de relações entre engenharia cognitiva, semiótica, usabilidade e UX
+    slide: 6
+    motivo: O mapa conceitual liga dois ramos e mostra a cadeia até usabilidade e UX; uma tabela mostra os ramos, mas não as setas entre eles.
+---
+import { Secao, Callout, Reveal, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="interface-interacao" titulo="Interface liga os sistemas; interação é a conversa entre usuário e sistema">
+
+A <Termo t="Interface">interface</Termo> e a <Termo t="Interação">interação</Termo> são conceitos diferentes.
+
+| | Interface | Interação |
+|---|---|---|
+| **O que é** | Aquilo que interliga dois sistemas | Processo de comunicação usuário-sistema |
+| **Do que trata** | Software e hardware para a comunicação entre usuário e sistema | As ações dos usuários no sistema e as interpretações dos resultados |
+| **Lado do sistema** | | A capacidade do sistema de dar respostas ao usuário |
+| **Lado do usuário** | | A capacidade do usuário de se comunicar com o sistema |
+
+Aula 07, slide 2.
+
+### A interface é o ponto de contato entre humano e sistema
+
+O contato é de dois tipos.
+
+| Tipo | O que é | Itens do slide |
+|---|---|---|
+| <Termo t="Contato físico">Contato físico</Termo> | Interação material: o que o usuário pode tocar | Teclado, mouse, tela touch, joystick / controle, dispositivos vestíveis |
+| <Termo t="Contato conceitual">Contato conceitual</Termo> | Interação cognitiva: o que o usuário pode entender | Menus e ícones, layouts e navegação, metáforas (simbolismo) |
+
+Aula 07, slide 3.
+
+</Secao>
+
+<Secao id="estilos" titulo="Um estilo de interação é uma forma de o usuário se comunicar com o sistema">
+
+O slide define: estilo de interação é um termo genérico que inclui todas as formas como os usuários se comunicam ou interagem com os sistemas computacionais (Preece et al., 1994; Shneiderman, 1998).
+
+| Estilo | Característica | Onde aparece |
+|---|---|---|
+| <Termo t="Linha de comando">Linha de comando</Termo> | Comandos textuais | Terminal, shell |
+| <Termo t="Menus">Menus</Termo> | Escolha em listas | Caixas eletrônicos, softwares |
+| <Termo t="Manipulação direta">Manipulação direta</Termo> | Arrastar e soltar | Desktop, smartphones |
+| <Termo t="Formulários">Preenchimento de formulários</Termo> | Entrada estruturada de dados | Cadastros, sistemas administrativos |
+| <Termo t="Pergunta e resposta">Pergunta e resposta</Termo> | O sistema faz perguntas | Assistentes de instalação |
+| <Termo t="Linguagem natural">Linguagem natural</Termo> | Fala ou texto natural | Chatbots, assistentes virtuais |
+
+Aula 07, slide 4.
+
+</Secao>
+
+<Secao id="paradigmas" titulo="Quatro paradigmas mudam onde e como a interação acontece">
+
+Cada <Termo t="Paradigma de interação">paradigma de interação</Termo> do slide tem uma ideia central.
+
+| Paradigma | Ideia do slide |
+|---|---|
+| <Termo t="Interface gráfica (GUI)">Interface gráfica (GUI)</Termo> | Janelas, menus e ícones gráficos |
+| <Termo t="Computação ubíqua">Computação ubíqua</Termo> | Tecnologia em todo lugar e a todo momento |
+| <Termo t="Computação vestível">Computação vestível</Termo> | Dispositivos integrados ao corpo |
+| <Termo t="Computação tangível">Computação tangível</Termo> | Objetos físicos como interfaces interativas |
+
+Aula 07, slide 5.
+
+</Secao>
+
+<Secao id="cognitiva-semiotica" titulo="A IHC se apoia em dois ramos: como o usuário pensa e como o sistema comunica">
+
+O mapa do slide parte da IHC e abre dois ramos: <Termo t="Engenharia cognitiva">engenharia cognitiva</Termo> e <Termo t="Semiótica">semiótica</Termo>.
+
+| | Engenharia cognitiva | Semiótica |
+|---|---|---|
+| **Processos / tipos** | Processos cognitivos: atenção, memória, decisão | Tipos de signos: ícone (lixeira), índice (lupa), símbolo (coração) |
+| **Problemas** | Sobrecarga; interfaces confusas | Ícones ambíguos; má interpretação |
+| **Princípios / comunicação** | Reduzir esforço; interface clara | Mensagem clara; feedback visual; ícone + texto |
+
+A relação entre os dois ramos liga **como o usuário pensa** a **como o sistema comunica**. O resultado é uma interface fácil e clara, com baixo esforço mental. Dela saem duas consequências: <Termo t="Usabilidade">usabilidade</Termo> e <Termo t="Experiência do usuário (UX)">experiência do usuário (UX)</Termo>.
+
+Aula 07, slide 6.
+
+</Secao>
+
+<Secao id="avaliacao" titulo="Avaliar uma interface mostra se o sistema é fácil de usar, claro e inclusivo">
+
+A <Termo t="Avaliação de interfaces">avaliação de interfaces</Termo> verifica se o sistema é fácil de usar, atende às necessidades do usuário, evita erros e proporciona boa experiência.
+
+<Callout tipo="dica" titulo="Ideia central do slide">
+  "Se o usuário não consegue usar bem, o sistema não é de qualidade."
+</Callout>
+
+**Objetivos da avaliação:** identificar problemas de uso; melhorar a experiência do usuário; reduzir erros e frustrações; validar se o sistema cumpre seu propósito.
+
+### Três focos de avaliação
+
+| | <Termo t="Usabilidade">Usabilidade</Termo> | <Termo t="Comunicabilidade">Comunicabilidade</Termo> | <Termo t="Acessibilidade">Acessibilidade</Termo> |
+|---|---|---|---|
+| **Foco** | Facilidade de uso | Clareza da interface | Inclusão de todos os usuários |
+| **Capacidade de...** | O sistema ser fácil, eficiente e agradável de usar | A interface comunicar claramente ao usuário como usar o sistema | O sistema ser usado por todas as pessoas, incluindo as com deficiência |
+| **Envolve** | Facilidade de aprendizado; eficiência; prevenção de erros; satisfação do usuário | Relaciona-se com a engenharia semiótica. Pergunta-chave: "O usuário entende o que o sistema quer dizer?" | Deficiência visual, auditiva, motora e cognitiva |
+| **Bom exemplo** | App simples e intuitivo: alta usabilidade | Ícone de lixeira: o usuário entende que é excluir. Mensagem clara: "Senha incorreta" | Texto com bom contraste; leitor de tela compatível; legendas em vídeos |
+| **Mau exemplo** | Sistema confuso e cheio de etapas: baixa usabilidade | Ícone confuso: o usuário não sabe o que faz. Mensagem ruim: "Erro 404xF" | Texto pequeno e ilegível; navegação só com mouse |
+
+### Como avaliar, em cinco etapas
+
+1. Definir objetivos da avaliação.
+2. Escolher métodos (testes com usuários, heurísticas, etc.).
+3. Coletar dados (observações, métricas, questionários, etc.).
+4. Analisar resultados e identificar problemas.
+5. Gerar melhorias e validar novamente.
+
+Aula 07, slide 7.
+
+</Secao>
+
+<Secao id="ux-origem" titulo="A UX é mais antiga que a web e maior que páginas e aplicativos">
+
+O slide cita o livro "Experiência do usuário em interfaces digitais" (André Grilo, SEDIS UFRN) e mostra um diagrama em que o design de experiência do usuário engloba o design de interação, o design visual, o design industrial, a arquitetura da informação, os fatores humanos e a interação humano-computador (slide 8).
+
+### UX não se limita à web
+
+> A experiência do usuário, popularmente conhecida pelo acrônimo UX (originado do inglês User Experience), à primeira vista parece se tratar de uma disciplina recente, sendo frequentemente encontrada em discussões sobre **interfaces para web**. [...] No entanto, a disciplina Experiência do Usuário surgiu há mais tempo, bem antes das tecnologias da atualidade, se originando, inclusive, de pesquisas e investigações sobre **a relação do homem com artefatos analógicos e físicos**.
+
+Aula 07, slide 10.
+
+### Para Norman, web e aplicativos são só parte da UX
+
+- **Origem do termo:** o cientista cognitivo Donald Norman é frequentemente mencionado como responsável por popularizá-lo, quando atuava na Apple e deu nome ao User Experience Architect Group.
+- **Mudança de sentido:** com o tempo, o termo adquiriu inúmeros significados diferentes do original, segundo Norman.
+- **Conceito:** a experiência do usuário resultou de uma tentativa de resumir o conjunto de fatores que envolvem o usuário quando em contato com um produto, serviço ou ambiente.
+- **Limite:** para Norman, é precipitado afirmar que desenvolver páginas da web ou aplicações móveis seja atuar na experiência do usuário. Esses produtos estão incluídos na UX, mas são apenas parte dela.
+
+Aula 07, slide 11.
+
+</Secao>
+
+<Secao id="ux-design" titulo="O design não cria a experiência: ele projeta para ela">
+
+Há diversos tipos de interfaces no dia a dia, e o design pode aprimorar a experiência de usá-las (slide 12).
+
+A foto do slide mostra uma parede com três ganchos e adesivos que formam as palavras "SIM!", "TALVEZ…" e "NÃO?", um sobre cada gancho. O slide conclui: simples intervenções gráficas permitem que indivíduos interajam de novas maneiras com a estrutura do ambiente.
+
+### Onde a experiência começa
+
+- A experiência do usuário se inicia com uma **necessidade** ou **problema** que motiva o uso de um produto. Por isso, antecede as interações das pessoas com os artefatos.
+- Ela é um fenômeno cujas ocorrências podem ser observadas, avaliadas e aprimoradas pelo **designer**.
+
+Aula 07, slide 13.
+
+<Callout tipo="dica" titulo="Frase do slide">
+  "Não projetamos a experiência, mas para a experiência."
+</Callout>
+
+Aula 07, slide 14.
+
+</Secao>
+
+<Secao id="pensando-ux" titulo="Cinco perguntas do livro para pensar UX">
+
+O slide reproduz a caixa "Pensando UX" (livro, pág. 16). Responda cada pergunta antes de abrir a nota.
+
+1. Qual a diferença entre interface do usuário (UI) e experiência do usuário (UX)?
+2. Explique o conceito indivíduo-usuário presente na dinâmica da UX.
+3. Quais elementos básicos envolvem a estratégia UX em produtos digitais?
+4. Qual a relação da UX com a sustentabilidade organizacional?
+5. Cite exemplos de inovações econômicas e sociais mediadas por interfaces digitais.
+
+<Reveal client:visible label="O que o slide traz sobre as respostas">
+
+O slide só traz as perguntas, sem gabarito. Para a pergunta 1, o slide 11 diz que páginas da web e aplicações móveis estão incluídas na UX, mas são apenas parte dela. As demais respostas estão no livro citado.
+
+</Reveal>
+
+Aula 07, slide 15.
+
+O livro está no repositório da UFRN: [UX - compreendendo o design nas tecnologias da informação](https://repositorio.ufrn.br/items/75fa509e-c939-4829-9342-491e0342a802) (slide 16).
+
+</Secao>

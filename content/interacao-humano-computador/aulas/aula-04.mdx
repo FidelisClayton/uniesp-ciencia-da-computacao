@@ -1,0 +1,203 @@
+---
+materia: interacao-humano-computador
+numero: 4
+titulo: Paradigmas de interação
+resumo: Níveis de interação e os paradigmas ubíquo, pervasivo, vestível e tangível.
+tipo: aula
+fonte: content/interacao-humano-computador/fontes/aula-04.md
+video: null
+secoes:
+  - { id: niveis, titulo: Níveis de interação, resumo: Do painel ambiente à interação pessoal }
+  - { id: paradigmas, titulo: O que é um paradigma, resumo: Filosofias de design e o modelo conceitual }
+  - { id: processador, titulo: Processador humano de informações, resumo: O modelo de Card et al. }
+  - { id: gui, titulo: GUIs e novas tendências, resumo: O paradigma conhecido e os da atualidade }
+  - { id: ubiqua, titulo: Computação ubíqua, resumo: Tecnologia invisível, sem pedir autorização }
+  - { id: ubiqua-pervasiva-movel, titulo: Móvel, ubíqua e pervasiva, resumo: Parecidas, mas não iguais }
+  - { id: pervasiva, titulo: Computação pervasiva, resumo: Ubíqua avançada, com interesse declarado }
+  - { id: vestivel, titulo: Computação vestível, resumo: Computação embutida no que usamos }
+  - { id: tangivel, titulo: Computação tangível, resumo: Objetos físicos como entrada e saída }
+  - { id: resumo, titulo: Resumo dos paradigmas, resumo: Quatro paradigmas lado a lado }
+visuais_pendentes:
+  - { trecho: "Diagrama dos quatro níveis de interação, com a pessoa mais perto do painel a cada nível", slide: 5, motivo: "A ideia de distância e de passagem de um nível a outro é espacial; a ilustração mostra o que a lista não mostra." }
+  - { trecho: "Diagrama de Venn de computação móvel, ubíqua e pervasiva", slide: 18, motivo: "As três ideias se sobrepõem e o usuário fica na interseção; a tabela não mostra a sobreposição." }
+  - { trecho: "Fluxo de uma interface tangível entre meio físico e meio digital", slide: 29, motivo: "Ver o objeto físico, o processamento digital e a representação voltando ao meio físico explica por que o objeto é entrada e saída." }
+---
+import { Secao, Callout, Termo } from '@/materias/interacao-humano-computador/mdx';
+
+<Secao id="niveis" titulo="Os níveis de interação vão de passar pelo painel a interagir com ele">
+
+Vogel e Balakrishnan (2004) apresentam alguns <Termo t="Níveis de interação">níveis de interação</Termo>, ilustrados por quatro pessoas em fila diante de um painel na parede. Cada pessoa está em uma faixa do chão e a mais próxima toca o painel.
+
+| Nível | Nome em inglês na ilustração |
+|---|---|
+| 1. Painel ambiente | Ambient Display |
+| 2. Interação implícita | Implicit Interaction |
+| 3. Interação sutil | Subtle Interaction |
+| 4. Interação pessoal | Personal Interaction |
+
+Nos slides seguintes, o diagrama ganha anotações:
+
+- **Slide 6:** "Neutra e lenta", "Categorizada", "Passante" (perto do painel ambiente).
+- **Slide 7:** "Notificação sutil", "Interesse".
+- **Slide 8:** "Chega ao nível pessoal", "Dica ao sistema".
+- **Slide 9:** "Interação com a tela".
+
+O slide não liga cada anotação a um nível com setas; as anotações aparecem soltas perto da ilustração.
+
+Aula 04, slides 5 a 9.
+
+</Secao>
+
+<Secao id="paradigmas" titulo="Paradigma é uma filosofia de design que orienta as perguntas do projeto">
+
+Além dos estilos de interação, é preciso conhecer os diferentes <Termo t="Paradigma de interação">paradigmas</Termo>: **filosofias do design** que ajudam a criar o **modelo mental e conceitual** do sistema que será desenvolvido.
+
+> "São **filosofias de design** que ajudam a pensar sobre o produto que está sendo desenvolvido. Elas ajudam na criação de um **modelo conceitual**. É uma **forma particular de pensar o projeto de interação**, pois orienta os projetistas sobre os tipos de perguntas que devem ser realizadas nos diferentes contextos de utilização do produto."
+
+Aula 04, slides 10 a 12.
+
+</Secao>
+
+<Secao id="processador" titulo="O processador humano de informações recebe, processa e age">
+
+O slide mostra o Modelo do Processador Humano de Informações (adaptado de Card et al., 1983). A figura separa o **mundo externo** (entrada e saída) do **processador humano de informação**.
+
+| Parte do modelo | Papel na figura |
+|---|---|
+| Receptores (olhos, ouvidos, ...) | Recebem a **entrada** do mundo externo |
+| Processador perceptivo | Recebe dos receptores e leva à memória de trabalho |
+| Memória de trabalho (visual e auditiva) | Fica dentro da memória de longo prazo; liga-se ao processador cognitivo e ao motor |
+| Processador cognitivo | Troca informação com a memória de trabalho |
+| Processador motor | Recebe da memória de trabalho e envia aos atuadores |
+| Atuadores | Produzem a **saída** para o mundo externo |
+
+Aula 04, slides 10 e 13.
+
+</Secao>
+
+<Secao id="gui" titulo="A GUI é o paradigma conhecido; novas tendências vão além do desktop">
+
+O paradigma mais conhecido e usado são as GUIs. Elas apresentam diferentes estilos aos usuários e fornecem diferentes modos de interação. Acomodam usuários experientes e iniciantes, com eficiência, flexibilidade e <Termo t="Acessibilidade">acessibilidade</Termo>.
+
+Novas tendências oferecem novos modelos de interagir com o sistema, além dos desktops tradicionais. Os principais paradigmas da atualidade que o slide lista:
+
+- <Termo t="Computação ubíqua">Computação ubíqua</Termo>
+- <Termo t="Computação vestível">Computação vestível</Termo>
+- <Termo t="Computação tangível">Computação tangível</Termo>
+
+Aula 04, slides 14 e 15.
+
+</Secao>
+
+<Secao id="ubiqua" titulo="Na computação ubíqua a tecnologia fica invisível e segue o usuário">
+
+O termo surgiu por volta de 1987, nos laboratórios de pesquisa da Xerox, com **Mark Weiser** como principal idealizador. A ideia era distribuir pelos ambientes componentes com capacidade computacional, de forma que ficassem **"invisíveis" aos usuários** (Weiser, 1991).
+
+- Os usuários "não percebem" que usam tecnologia, que se torna **comum e invisível**.
+- O sistema não precisa pedir autorização do usuário e a aplicação segue o usuário em movimento.
+- Os dispositivos trocam informações com o ambiente, e vice-versa, para atender melhor o usuário.
+
+**Exemplo do slide:** lâmpadas automáticas, que acendem ao sentir a presença de pessoas por meio de sensores físicos. Antes de haver a demanda por luz, o usuário já é atendido, sem pedir. Ele continua sua ação, muitas vezes sem perceber o sistema.
+
+Aula 04, slides 16 e 17.
+
+</Secao>
+
+<Secao id="ubiqua-pervasiva-movel" titulo="Móvel, ubíqua e pervasiva se parecem, mas não são a mesma coisa">
+
+As três envolvem mobilidade, sistemas distribuídos e redes sem fio.
+
+| Paradigma | Ideia do slide | Em uma frase | Exemplos do slide |
+|---|---|---|---|
+| <Termo t="Computação móvel">Móvel</Termo> | O usuário extrapola os limites físicos do ambiente e se desloca enquanto acessa uma aplicação | Eu levo o dispositivo | Celular no ônibus; WhatsApp caminhando; notebook em um café; Google Maps andando na rua |
+| <Termo t="Computação ubíqua">Ubíqua</Termo> | Acesso a todo momento, em qualquer lugar, integrado ao ambiente | A tecnologia está em todo lugar | Conta do Google em qualquer dispositivo; continuar um vídeo da Netflix no celular após ver na TV; arquivo na nuvem aberto em outro dispositivo; Smart TV, celular e notebook no mesmo serviço |
+| <Termo t="Computação pervasiva">Pervasiva</Termo> | Dispositivos que interagem entre si em torno do ambiente, para favorecer o usuário sem interferência (imperceptível) | A tecnologia age por mim | Luz que acende ao entrar no quarto; ar-condicionado que ajusta a temperatura; relógio que monitora a saúde sem pedir; casa inteligente (Alexa / Google Home); supermercado com sensores que registram compras |
+
+Araújo (2003) vê a computação ubíqua como beneficiada pelos avanços da móvel e da pervasiva:
+
+> "A computação ubíqua surge então da necessidade de se integrar mobilidade com a funcionalidade da computação pervasiva, ou seja, qualquer dispositivo computacional, enquanto em movimento conosco, pode construir, dinamicamente, modelos computacionais dos ambientes nos quais nos movemos e configurar seus serviços dependendo da necessidade"
+
+<Callout tipo="atencao" titulo="Exemplo em dois lugares">
+  O slide 17 dá a lâmpada que acende com sensor como exemplo de computação ubíqua. O slide 19 põe a luz que acende ao entrar no quarto na lista da pervasiva. Os slides não explicam a diferença.
+</Callout>
+
+Aula 04, slides 18 a 20.
+
+</Secao>
+
+<Secao id="pervasiva" titulo="A computação pervasiva continua a ubíqua, com mais envolvimento do usuário">
+
+"Pervasivo" é o que se infiltra, penetra. A computação pervasiva continua as ideias da computação ubíqua e é chamada no slide de "computação ubíqua avançada".
+
+A diferença: o usuário se envolve mais e existe um nível de interesse declarado para obter algum tipo de informação. Além disso, há um número maior de tecnologias envolvidas.
+
+**Exemplos do slide**
+
+- **Jogos:** Catch Bob, Ingress, Pokémon GO.
+- **"Quase vestível":** camisa Wifi (ThinkGeek), camiseta que detecta o sinal WiFi.
+
+O <Termo t="Jogo pervasivo">jogo pervasivo</Termo> pode passar 24 horas do dia com você, aonde quer que você vá (Girardin, 2005). Diferente de um jogo normal, a aventura depende da direção geográfica que você toma no mundo real, e os personagens podem ser simulações a partir do contexto real do usuário. Combina dispositivos móveis, comunicação sem fio e dispositivos sensitivos que capturam o contexto do usuário.
+
+Aula 04, slides 21 e 22.
+
+</Secao>
+
+<Secao id="vestivel" titulo="Computação vestível embute sistemas computacionais em objetos do dia a dia">
+
+A computação vestível (*Wearable Computing*), termo cunhado pelo pesquisador **Steve Mann**, busca embutir sistemas computacionais em objetos corriqueiros: roupas, sapatos, relógios, óculos etc.
+
+Essas tecnologias usam pequenos sensores que coletam informações contextuais, processam-nas local ou remotamente e trocam dados entre dispositivos e aplicações por redes sem fio ou internet. Com isso gerenciam, por exemplo, informações sobre saúde, qualidade de vida e atividades físicas (Sá, 2016).
+
+Os computadores vestíveis têm as funcionalidades completas de um sistema computacional. Mann (1997) definiu **três modos básicos** para uma boa interação entre usuário e dispositivos vestíveis:
+
+| Modo | O que o slide diz |
+|---|---|
+| <Termo t="Constância">Constância</Termo> | O sistema está sempre disponível para a interação, sem precisar ser ligado a todo momento |
+| <Termo t="Acréscimo">Acréscimo</Termo> | Usar o sistema não é a tarefa principal; ele deve, de algum modo, aumentar os sentidos do usuário |
+| <Termo t="Medição">Medição</Termo> | O sistema se adapta à ergonomia ou às características do usuário, acoplando-se ao corpo |
+
+**Exemplos:** smartwatches, óculos inteligentes como o Google Glass, microchips embutidos na pele, luvas inteligentes, capacetes e coletes com capacidades computacionais.
+
+- São dispositivos completamente funcionais, autocarregáveis e independentes de outros dispositivos, usados junto ao corpo.
+- A praticidade para alcançar os recursos é parte importante do paradigma.
+- É uma área ainda encontrada muito em laboratórios de pesquisa, com poucas aplicações práticas.
+
+Aula 04, slides 23 a 26.
+
+</Secao>
+
+<Secao id="tangivel" titulo="Computação tangível deixa o usuário manipular objetos físicos como interface">
+
+As interfaces de usuário tangíveis, <Termo t="TUI">TUI</Termo> (*tangible user interface*), surgiram como alternativa às GUIs. A GUI é uma interface "estática", manipulada só pelos dispositivos de entrada (em geral mouse e teclado). A TUI busca permitir que o usuário manipule o sistema e faça parte do ambiente em que está.
+
+- O sistema permite a interação direta entre usuários e objetos físicos, considerando todos os sentidos: percepção, tato, visão, audição etc.
+- A TUI usa os dois conceitos, gráficos e tangíveis, na interação. O slide chama isso de *bits tangíveis*.
+
+### Como a TUI processa
+
+1. **O usuário, no meio físico,** interage com os objetos do contexto de interação que o sistema percebe.
+2. **O sistema, no meio digital,** computa as informações e faz o processamento necessário.
+3. **O sistema apresenta, no meio físico,** por representações gráficas, as informações relevantes ao usuário.
+
+Assim, "tais objetos passam a funcionar como dispositivos de entrada e saída de informação". O diagrama (adaptado de Ishii, 2008) tem as camadas controle, representação tangível e representação intangível, com uma linha de água entre o físico e o digital.
+
+**Exemplos do slide:** simulador de realidade virtual para demonstrar conceitos de física e geografia, e realidade aumentada. O slide 31 cita o *Workaday World* (explorar questões cotidianas e sociais, o estudo do cenário da computação tangível) e o SixthSense, desenvolvido pelo MediaLab do MIT.
+
+Aula 04, slides 27 a 31.
+
+</Secao>
+
+<Secao id="resumo" titulo="Quatro paradigmas, cada um com uma ideia central">
+
+| Paradigma | Ideia no slide |
+|---|---|
+| Interface gráfica (GUI) | Janelas, menus e ícones gráficos |
+| Computação ubíqua | Tecnologia em todo lugar e a todo momento |
+| Computação vestível | Dispositivos integrados ao corpo |
+| Computação tangível | Objetos físicos como interfaces interativas |
+
+A tendência atual é promover paradigmas para além do desktop, com formatos cada vez mais "**simbióticos**" de interação, como a computação ubíqua, pervasiva e vestível. São paradigmas baseados na computação tangível que oferecem serviços ao alcance no momento em que precisamos, dentro de diferentes níveis de interação.
+
+Aula 04, slides 32 e 33.
+
+</Secao>

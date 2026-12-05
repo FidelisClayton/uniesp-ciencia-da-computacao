@@ -1,7 +1,7 @@
 ---
 materia: interacao-humano-computador
 aula: 5
-titulo: Revisão das aulas 01 a 04
+titulo: "Revisão: interface, paradigmas e as duas engenharias"
 autoria: Profa Priscilla Almeida
 slides: 21
 arquivo: IHC-REVISAO-UNID1.pdf
