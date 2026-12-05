@@ -1,0 +1,236 @@
+---
+materia: logica-matematica
+numero: 5
+titulo: Implicações e Equivalências Lógicas
+resumo: Mesma tabela-verdade, leis lógicas e as formas equivalentes de P → Q.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-05.md
+video: null
+secoes:
+  - { id: equiv, titulo: Equivalência lógica, resumo: "Mesma tabela, leis lógicas e De Morgan" }
+  - { id: implic, titulo: Implicação, resumo: "Três formas equivalentes de P → Q, a armadilha e os desafios 1 a 4" }
+visuais_pendentes: []
+---
+import { Secao, Callout, TruthTable, ComparisonTable, EquivalenceChecker, LawCard, ContrapositiveBuilder, Questoes, Reveal, Termo } from '@/materias/logica-matematica/mdx';
+
+<Secao id="equiv" titulo="Duas expressões são equivalentes quando as tabelas dão o mesmo resultado">
+
+### A ideia
+
+Duas proposições são <Termo t="Equivalência lógica">equivalentes</Termo> quando são formadas pelas **mesmas proposições simples** e as tabelas-verdade têm **resultados idênticos**. Escrevemos `A ≡ B`.
+
+Equivalentes não quer dizer iguais. Quer dizer que, **em toda linha da tabela-verdade, as duas dão o mesmo valor**.
+
+<Callout tipo="nota" titulo="Como as frações">
+  Dois terços e quatro sextos não são iguais, mas produzem o mesmo resultado: são frações equivalentes.
+</Callout>
+
+Exemplo do slide: `p ∧ q ≡ q ∧ p`. A conjunção é comutativa: a ordem das proposições não importa.
+
+<ComparisonTable expressoes={['p ∧ q', 'q ∧ p']} comparar />
+
+Aula 05, slides 4 e 5.
+
+### Verificador de equivalência
+
+Escreva duas expressões. A página compara as duas colunas de resultado, linha por linha.
+
+<EquivalenceChecker client:visible />
+
+### As leis lógicas
+
+As leis lógicas são regras que dão expressões equivalentes. Servem para tirar conclusões válidas e para simplificar expressões complexas. Os nomes são os da aula. Toque em **Conferir** e a página compara os dois lados.
+
+Aula 05, slides 6 a 11.
+
+<LawCard client:visible nome="Lei da Identidade" descricao="Uma proposição é equivalente a ela mesma." formas={[{ a: 'p ∧ p', b: 'p', rotulo: 'na conjunção' }, { a: 'p ∨ p', b: 'p', rotulo: 'na disjunção' }]} />
+
+<LawCard client:visible nome="Lei da Dupla Negação" descricao="Uma proposição é equivalente à negação da sua negação." formas={[{ a: '¬¬p', b: 'p' }]} />
+
+<LawCard client:visible nome="Lei da Comutatividade" descricao="A ordem das proposições não muda o resultado." formas={[{ a: 'p ∧ q', b: 'q ∧ p', rotulo: 'na conjunção' }, { a: 'p ∨ q', b: 'q ∨ p', rotulo: 'na disjunção' }]} />
+
+<LawCard client:visible nome="Lei da Associatividade" descricao="O modo de agrupar não muda o resultado." formas={[{ a: '(p ∧ q) ∧ r', b: 'p ∧ (q ∧ r)', rotulo: 'na conjunção' }, { a: '(p ∨ q) ∨ r', b: 'p ∨ (q ∨ r)', rotulo: 'na disjunção' }]} />
+
+<LawCard client:visible nome="Lei da Distribuição" descricao="Uma operação se distribui sobre a outra." formas={[{ a: 'p ∧ (q ∨ r)', b: '(p ∧ q) ∨ (p ∧ r)', rotulo: 'conjunção sobre disjunção' }, { a: 'p ∨ (q ∧ r)', b: '(p ∨ q) ∧ (p ∨ r)', rotulo: 'disjunção sobre conjunção' }]} />
+
+<LawCard client:visible nome="Lei do Absorvente" descricao="Juntar p a outra proposição desse jeito não acrescenta nada: sobra p." formas={[{ a: 'p ∧ (p ∨ q)', b: 'p', rotulo: 'na conjunção' }, { a: 'p ∨ (p ∧ q)', b: 'p', rotulo: 'na disjunção' }]} />
+
+Tabela do slide 10 para a Lei do Absorvente: a coluna de `p ∧ (p ∨ q)` é igual à de `p`.
+
+<TruthTable expressao="p ∧ (p ∨ q)" legenda="Lei do Absorvente (Aula 05, slide 10)" />
+
+<LawCard client:visible nome="Lei de De Morgan" descricao="Diz como negar uma conjunção e uma disjunção." formas={[{ a: '¬(p ∧ q)', b: '¬p ∨ ¬q', rotulo: 'negação de uma conjunção' }, { a: '¬(p ∨ q)', b: '¬p ∧ ¬q', rotulo: 'negação de uma disjunção' }]} />
+
+<Callout tipo="nota" titulo="Nomes nos livros">
+  Nos livros, `p ∧ p ≡ p` costuma se chamar **idempotência** e `p ∧ (p ∨ q) ≡ p` costuma se chamar **absorção**. Nos exercícios desta aula, use os nomes da aula.
+</Callout>
+
+As leis também aparecem na otimização de circuitos digitais e na análise de argumentos (slide 14).
+
+### De Morgan em palavras
+
+A <Termo t="Leis de De Morgan">lei de De Morgan</Termo> ensina a negar uma conjunção e uma disjunção. **Negue cada parte e troque "e" por "ou" (ou "ou" por "e").**
+
+<LawCard client:visible nome="Negação da conjunção" descricao={'p: "Está chovendo". q: "As ruas estão molhadas". As duas expressões dizem: "Não está chovendo OU as ruas não estão molhadas".'} formas={[{ a: '¬(p ∧ q)', b: '¬p ∨ ¬q' }]} />
+
+Aula 05, slide 12.
+
+<LawCard client:visible nome="Negação da disjunção" descricao={'p: "Eu vou ao cinema". q: "Eu vou ao restaurante". As duas expressões dizem: "Eu não vou ao cinema E eu não vou ao restaurante".'} formas={[{ a: '¬(p ∨ q)', b: '¬p ∧ ¬q' }]} />
+
+Aula 05, slide 13.
+
+### Atividade: julgue o item
+
+<Questoes client:visible label="Item" itens={[
+  {
+    src: 'Aula 05, slides 15 e 16',
+    q: 'A proposição “Os cartões pré-pagos são uma evolução dos cartões tradicionais, <b>pois</b> podem ser usados, por exemplo, pelo público jovem” é equivalente a “<b>Se</b> podem ser usados, por exemplo, pelo público jovem, <b>então</b> os cartões pré-pagos são uma evolução dos cartões tradicionais”. Esse item está:',
+    o: ['Certo', 'Errado'],
+    a: 0,
+    why: 'Gabarito do slide: CORRETO. O “pois” vale “se”: “A, pois B” é “se B, então A”.',
+  },
+]} />
+
+</Secao>
+
+<Secao id="implic" titulo="Se P, então Q: três jeitos de escrever a mesma coisa">
+
+A <Termo t="Condicional">condicional</Termo> `P → Q` tem três formas equivalentes. Troque uma pela outra sem medo. Não confunda com a recíproca `Q → P` nem com a inversa `¬P → ¬Q`: essas duas **não** são equivalentes.
+
+### As formas equivalentes
+
+Todas têm a mesma coluna de resultado que `P → Q`. A tabela foi calculada linha a linha, e a coluna `=` confirma que as quatro colunas são iguais.
+
+<ComparisonTable expressoes={['P → Q', '¬P ∨ Q', '¬Q → ¬P', '¬(P ∧ ¬Q)']} comparar legenda="Tabela-verdade de P → Q e das três formas equivalentes" />
+
+| Forma lógica | Nome | Lê-se |
+|---|---|---|
+| `P → Q` | Implicação original | Se P, então Q. |
+| `¬P ∨ Q` | Equivalência pela disjunção | Não P ou Q. |
+| `¬Q → ¬P` | Equivalência pela contrapositiva | Se não Q, então não P. |
+| `¬(P ∧ ¬Q)` | Negação da falha da implicação | Não é verdade que P e não Q. |
+
+- **Pela disjunção:** `P → Q ≡ ¬P ∨ Q`. Macete do slide: "nego a primeira ou mantenho a segunda" (*ne y mar*).
+- **Pela <Termo t="Contrapositiva (contrarrecíproca)">contrapositiva</Termo>:** `P → Q ≡ ¬Q → ¬P`. Macete do slide: "inversão e negação" (*eu cruzo mas eu nego*).
+- **Sem condicional:** `P → Q ≡ ¬(P ∧ ¬Q)`. Dizer "se P, então Q" é o mesmo que dizer que não podemos ter `P` e `¬Q` ao mesmo tempo.
+
+Aula 05, slides 17 a 23.
+
+### Exemplo: chove e molha
+
+`P`: está chovendo. `Q`: o chão está molhado.
+
+- **`P → Q`:** Se está chovendo, então o chão está molhado.
+- **Contrapositiva `¬Q → ¬P`:** Se o chão não está molhado, então não está chovendo.
+
+Aula 05, slide 21.
+
+### Exemplo: João estuda
+
+`P`: João estuda para a prova. `Q`: João passará na prova.
+
+- **`P → Q`:** Se João estuda para a prova, então ele passará na prova.
+- **Com "ou", `¬P ∨ Q`:** João não estuda, ou ele passará na prova.
+
+A frase com "ou" é verdadeira em duas situações e falsa em uma:
+
+1. João não estuda: a frase é `V`, seja qual for `Q`.
+2. João estuda e passa: a frase é `V`.
+3. João estuda e não passa: a frase é `F`, como na tabela da condicional.
+
+Aula 05, slides 23 a 25.
+
+### A armadilha: não inverta só as partes
+
+`Q → P` e `¬P → ¬Q` parecem primos da condicional, mas **não são equivalentes** a `P → Q`. Olhe as linhas marcadas: nelas as colunas diferem.
+
+<ComparisonTable expressoes={['P → Q', 'Q → P', '¬P → ¬Q']} comparar legenda="Tabela-verdade de P → Q, Q → P e ¬P → ¬Q" />
+
+- **Errado, `Q → P`:** "Se o chão está molhado, então está chovendo." Pode ter sido a mangueira.
+- **Errado, `¬P → ¬Q`:** "Se não chove, então o chão não está molhado."
+- **Certo, `¬Q → ¬P`:** inverte **e** nega. As duas coisas juntas.
+
+Aula 06, slides 20 e 21, item I.
+
+### Como a condicional é dita em português
+
+Tome `p`: chove e `q`: molha. Todas as frases abaixo dizem `p → q`. Atenção a **quem é suficiente** (`p`) e **quem é necessário** (`q`).
+
+- "se `p`, então `q`"
+- "se `p`, `q`"
+- "`p` é suficiente para `q`"
+- "`q` se `p`"
+- "`q` quando ocorrer `p`"
+- "uma condição necessária para `p` é `q`"
+- "`q` a menos que `¬p`"
+- "`p` implica `q`"
+- "`p` apenas se `q`"
+- "uma condição suficiente para `q` é `p`"
+- "`q` sempre que `p`"
+- "`q` é necessário para `p`"
+- "`q` segue de `p`"
+
+Aula 05, slide 27.
+
+### Monte a equivalente
+
+Escolha a frase "Se P, então Q". Depois toque nas peças, na ordem, para montar a forma pedida.
+
+<ContrapositiveBuilder client:visible />
+
+### Desafios 1 a 4
+
+Os slides 28 a 31 não trazem gabarito. As respostas abaixo são a resolução da página, conferida pela tabela-verdade.
+
+<Questoes client:visible itens={[
+  {
+    src: 'Aula 05, slide 28',
+    q: 'Assinale a alternativa logicamente equivalente a: “Se os catadores coletaram todas as latinhas, então a sacola arrebenta ou fica pesada”.',
+    o: ['A sacola arrebenta ou fica pesada e os catadores coletaram todas as latinhas.', 'Se a sacola não arrebenta e não fica pesada, então os catadores não coletaram todas as latinhas.', 'Se a sacola arrebenta e não fica pesada, então os catadores coletaram todas as latinhas.', 'Se a sacola não arrebenta e fica pesada, então os catadores não coletaram todas as latinhas.', 'Os catadores coletaram todas as latinhas e a sacola arrebenta e fica pesada.'],
+    a: 1,
+    why: 'Resolução da página (conferida pela tabela-verdade). Resposta: B. Com <code>P</code>: coletaram, <code>Q</code>: arrebenta, <code>R</code>: fica pesada, a frase é <code>P → (Q ∨ R)</code>. A contrapositiva é <code>¬(Q ∨ R) → ¬P</code>, e <code>¬(Q ∨ R)</code> é <code>¬Q ∧ ¬R</code> (De Morgan).',
+  },
+  {
+    src: 'Aula 05, slide 29',
+    q: 'Assinale a alternativa equivalente a: “Ameaça chuva e saio com capa ou, ameaça chuva e saio com guarda-chuva”.',
+    o: ['Ameaça chuva ou não saio com capa e saio com guarda-chuva.', 'Ameaça chuva e, saio com capa ou saio com guarda-chuva.', 'Se não ameaça chuva, saio com capa e não saio com guarda-chuva.', 'Ameaça chuva ou saio com capa ou saio com guarda-chuva.', 'Não ameaça chuva e não saio com capa ou saio com guarda-chuva.'],
+    a: 1,
+    why: 'Resolução da página (conferida pela tabela-verdade). Resposta: B. É a distribuição: <code>(A ∧ C) ∨ (A ∧ G) ≡ A ∧ (C ∨ G)</code>. O <code>A</code> (ameaça chuva) aparece nos dois lados, então sai em evidência.',
+  },
+  {
+    src: 'Aula 05, slide 30',
+    q: 'Considere: “Se subir a montanha é difícil, então a paisagem compensa.” Qual alternativa é uma equivalente lógica?',
+    o: ['Subir a montanha é difícil e a paisagem compensa.', 'Subir a montanha não é difícil e a paisagem não compensa.', 'Se a paisagem não compensa, então subir a montanha não é difícil.', 'Se subir a montanha é difícil, então a paisagem não compensa.', 'Subir a montanha não é difícil ou a paisagem não compensa.'],
+    a: 2,
+    why: 'Resolução da página (conferida pela tabela-verdade). Resposta: C. É a contrapositiva <code>¬Q → ¬P</code>: inverte e nega. A alternativa E parece a forma com “ou”, mas o certo seria “não é difícil <b>ou</b> a paisagem <b>compensa</b>” (<code>¬P ∨ Q</code>).',
+  },
+  {
+    src: 'Aula 05, slide 31',
+    q: 'Considere: “Hélio é casado ou Luana é solteira.” Uma equivalência lógica é:',
+    o: ['Se Hélio não é casado, então Luana é solteira.', 'Hélio e Luana são solteiros.', 'Se Hélio é solteiro, então Luana é casada.', 'Hélio e Luana são casados.', 'Se Hélio é casado, então Luana não é solteira.'],
+    a: 0,
+    why: 'Resolução da página (conferida pela tabela-verdade). Resposta: A. Com <code>H</code>: Hélio é casado e <code>L</code>: Luana é solteira, a frase é <code>H ∨ L</code>. Pela forma com “ou”, <code>¬H → L ≡ ¬¬H ∨ L ≡ H ∨ L</code>: a dupla negação some.',
+  },
+]} />
+
+<Reveal client:visible label="Ver a conferência pela tabela-verdade">
+
+**Desafio 1:** `P → (Q ∨ R)` e a alternativa B.
+
+<ComparisonTable expressoes={['P → (Q ∨ R)', '¬Q ∧ ¬R → ¬P']} comparar />
+
+**Desafio 2:** `(A ∧ C) ∨ (A ∧ G)` e a alternativa B.
+
+<ComparisonTable expressoes={['(A ∧ C) ∨ (A ∧ G)', 'A ∧ (C ∨ G)']} comparar />
+
+**Desafio 3:** `P → Q` e a alternativa C.
+
+<ComparisonTable expressoes={['P → Q', '¬Q → ¬P']} comparar />
+
+**Desafio 4:** `H ∨ L` e a alternativa A.
+
+<ComparisonTable expressoes={['H ∨ L', '¬H → L']} comparar />
+
+</Reveal>
+
+</Secao>

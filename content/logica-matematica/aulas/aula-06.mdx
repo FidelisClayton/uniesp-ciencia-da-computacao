@@ -1,0 +1,220 @@
+---
+materia: logica-matematica
+numero: 6
+titulo: Revisão das aulas 01 a 05
+resumo: Dez questões para treinar e um resumo de tudo o que as aulas 01 a 05 ensinam.
+tipo: revisao
+fonte: content/logica-matematica/fontes/aula-06.md
+video: null
+secoes:
+  - { id: revisao, titulo: "Mini simulado: 10 questões", resumo: "Proposição, De Morgan, tabela-verdade, valor lógico, equivalências e classificação" }
+  - { id: valor, titulo: "Valor lógico: questões 6 e 7", resumo: "Calcule uma linha só e raciocine ao contrário numa condicional falsa" }
+  - { id: equiv, titulo: "Equivalências: questões 2, 3, 8 e 9", resumo: "De Morgan e contrapositiva conferidas pela tabela" }
+  - { id: resumo, titulo: "Resumo das aulas 01 a 05", resumo: "Símbolos, tabuada, tabela em 3 passos, classificação e formas de P → Q" }
+visuais_pendentes: []
+---
+import { Secao, TruthTable, ComparisonTable, ValueCalculator, Questoes } from '@/materias/logica-matematica/mdx';
+
+<Secao id="revisao" titulo="Mini simulado: as 10 questões da revisão">
+
+Uma questão por vez. Faça no papel e só depois responda. Depois de responder, leia a explicação do slide.
+
+<Questoes client:visible itens={[
+  {
+    src: 'Aula 06, slides 2 e 3',
+    q: 'Das cinco frases abaixo, quatro delas não são proposições: <b>I.</b> Que belo dia! <b>II.</b> Um excelente livro de raciocínio lógico. <b>III.</b> O jogo terminou empatado? <b>IV.</b> João é professor de matemática. <b>V.</b> Escreva uma poesia. Esse item está:',
+    o: ['Certo', 'Errado'],
+    a: 0,
+    why: 'Gabarito do slide: CORRETO. I é exclamativa, II não tem verbo (não afirma nada), III é interrogativa e V é imperativa. Só a IV é proposição.',
+  },
+  {
+    src: 'Aula 06, slides 4 e 5',
+    q: 'A negação da proposição “Antônio passa na prova <b>ou</b> vai ao cinema em Novo Horizonte” é:',
+    o: ['Antônio não passa na prova.', 'Antônio não vai ao cinema em Novo Horizonte.', 'Antônio não passa na prova ou não vai ao cinema em Novo Horizonte.', 'Antônio não passa na prova e não vai ao cinema em Novo Horizonte.', 'Se Antônio passa na prova, então vai ao cinema em Novo Horizonte.'],
+    a: 3,
+    why: 'Gabarito do slide: D. Pelas leis de De Morgan, para negar uma disjunção negamos as proposições e trocamos o “ou” por “e”: <code>¬(A ∨ B) ≡ ¬A ∧ ¬B</code>.',
+  },
+  {
+    src: 'Aula 06, slides 8 e 9',
+    q: 'Considere a proposição composta “O suspeito A estava sozinho, <b>ou</b> o suspeito A estava com o suspeito B”. Qual expressão é equivalente à negação lógica dela?',
+    o: ['O suspeito A não estava sozinho, e o suspeito A não estava com o suspeito B', 'O suspeito A não estava sozinho, ou suspeito A não estava com o suspeito B', 'O suspeito A estava sozinho, e o suspeito A não estava com o suspeito B', 'Se o suspeito A não estava sozinho, então o suspeito A estava com o suspeito B'],
+    a: 0,
+    why: 'Gabarito do slide: a. É De Morgan de novo: <code>¬(A ∨ B) ≡ ¬A ∧ ¬B</code>. Nega as duas partes e troca “ou” por “e”.',
+  },
+  {
+    src: 'Aula 06, slides 10 e 11',
+    q: 'Se P, Q, R e S são proposições simples, o número de linhas da tabela-verdade de <code>(P ∨ Q) ↔ (¬R ∨ S)</code> é:',
+    o: ['4', '8', '16', '32', '64'],
+    a: 2,
+    why: 'Gabarito do slide: C. São 4 proposições simples distintas, então são <code>2⁴ = 16</code> linhas.',
+  },
+  {
+    src: 'Aula 06, slides 12 e 13',
+    q: 'Na tabela-verdade de <code>¬p → ¬q</code> (linhas na ordem <code>VV</code>, <code>VF</code>, <code>FV</code>, <code>FF</code>), cinco células estão em branco: <code>¬p</code> nas linhas <code>VV</code> e <code>FV</code>, <code>¬q</code> na linha <code>VF</code> e <code>¬p → ¬q</code> nas linhas <code>VF</code> e <code>FV</code>. Para preenchê-las, serão usados:',
+    o: ['1 valor lógico V e 4 valores lógicos F.', '2 valores lógicos V e 3 valores lógicos F.', '3 valores lógicos V e 2 valores lógicos F.', '4 valores lógicos V e 1 valor lógico F.', 'Apenas 5 valores lógicos V.'],
+    a: 2,
+    why: 'Gabarito do slide: C. A negação troca o valor lógico, e na condicional o único caso <code>F</code> é <code>V → F</code>. Tabela completa abaixo; os cinco espaços recebem <code>F</code>, <code>V</code>, <code>V</code>, <code>V</code>, <code>F</code>: três <code>V</code> e dois <code>F</code>.',
+    tabela: '¬p → ¬q',
+  },
+  {
+    src: 'Aula 06, slides 14 e 15',
+    q: 'Se P, Q e S são proposições verdadeiras, o valor lógico de <code>(P ∨ Q) → ¬S</code> é:',
+    o: ['Falso.', 'Verdadeiro.', 'Duvidoso.', 'Incerto.', 'Impossível de saber.'],
+    a: 0,
+    why: 'Gabarito do slide: A. Se <code>P</code> e <code>Q</code> são <code>V</code>, então <code>P ∨ Q</code> é <code>V</code>. Como <code>S</code> é <code>V</code>, <code>¬S</code> é <code>F</code>. Fica <code>V → F</code>, que dá <code>F</code>. As alternativas C, D e E não fazem sentido: proposição é sempre <code>V</code> ou <code>F</code>.',
+  },
+  {
+    src: 'Aula 06, slides 16 e 17',
+    q: 'A proposição composta <code>(p ∧ q) → r</code> é falsa. Os valores lógicos de <code>p</code>, <code>q</code> e <code>r</code> são, respectivamente:',
+    o: ['V – V – F', 'V – F – V', 'F – V – V', 'F – F – V', 'F – F – F'],
+    a: 0,
+    why: 'Gabarito do slide: A. Condicional falsa: o que vem antes é <code>V</code> e o que vem depois é <code>F</code>. Logo <code>r</code> é <code>F</code>. Como <code>p ∧ q</code> precisa ser <code>V</code>, obrigatoriamente <code>p</code> e <code>q</code> são <code>V</code>.',
+    tabela: '(p ∧ q) → r',
+  },
+  {
+    src: 'Aula 06, slides 18 e 19',
+    q: 'Uma proposição equivalente de <code>P → Q</code> é:',
+    o: ['¬Q → ¬P', 'Q → P', 'Q ∨ P', 'Q ∧ P', 'Q ↔ P'],
+    a: 0,
+    why: 'Gabarito do slide: A. É a contrapositiva: inverte e nega. <code>Q → P</code> é outra coisa; a tabela da seção “Equivalências” mostra a diferença.',
+  },
+  {
+    src: 'Aula 06, slides 20 e 21',
+    q: 'Analise os itens. <b>I.</b> A proposição “Se Maria contribuiu durante 35 anos, então ela terá direito ao seguro” é equivalente a “Se Maria não contribuiu durante 35 anos, então ela não terá direito ao seguro”. <b>II.</b> Se a afirmativa “todos os beija-flores voam rapidamente” for considerada falsa, então “algum beija-flor não voa rapidamente” tem de ser considerada verdadeira. <b>III.</b> “Ele é um ótimo ator” é uma proposição lógica simples. Está correto o que se afirma:',
+    o: ['Apenas em I.', 'Apenas em II.', 'Apenas em III.', 'Apenas em I e II.', 'Apenas em I e III.'],
+    a: 1,
+    why: 'Gabarito do slide: B. O item I está errado: a equivalência seria “Se Maria não tiver direito ao seguro, então ela não contribuiu durante 35 anos” (<code>¬Q → ¬P</code>, não <code>¬P → ¬Q</code>). O item II está certo: negamos o “todo” com o “existe” e negamos a situação. O item III está errado: é uma sentença aberta, não uma proposição.',
+  },
+]} />
+
+### Questão 10: tautologia, contradição ou contingência
+
+Determine quais das proposições são tautologias, contradições ou contingências. Faça a tabela de cada uma no papel.
+
+<Questoes client:visible label="Item" itens={[
+  { src: 'Aula 06, slides 22 e 23, item (a)', classificar: 'p → (¬p → q)', q: 'Item (a): <code>p → (¬p → q)</code> é:', gabarito: 'tautologia', why: 'Gabarito do slide: tautológica.' },
+  { src: 'Aula 06, slides 22 e 23, item (b)', classificar: '¬p ∨ q → (p → q)', q: 'Item (b): <code>¬p ∨ q → (p → q)</code> é:', gabarito: 'tautologia', why: 'Gabarito do slide: tautológica.' },
+  { src: 'Aula 06, slides 22 e 23, item (c)', classificar: 'p → (q → (q → p))', q: 'Item (c): <code>p → (q → (q → p))</code> é:', gabarito: 'tautologia', why: 'Gabarito do slide: tautológica.' },
+  { src: 'Aula 06, slides 22 e 23, item (d)', classificar: '((p → q) ↔ q) → p', q: 'Item (d): <code>((p → q) ↔ q) → p</code> é:', gabarito: 'contingência', why: 'Gabarito do slide: contingente.' },
+  { src: 'Aula 06, slides 22 e 23, item (e)', classificar: 'p ∨ ¬q → (p → ¬q)', q: 'Item (e): <code>p ∨ ¬q → (p → ¬q)</code> é:', gabarito: 'contingência', why: 'Gabarito do slide: contingente.' },
+  { src: 'Aula 06, slides 22 e 23, item (f)', classificar: '¬p ∨ ¬q → (p → q)', q: 'Item (f): <code>¬p ∨ ¬q → (p → q)</code> é:', gabarito: 'contingência', why: 'Gabarito do slide: contingente.' },
+  { src: 'Aula 06, slides 22 e 23, item (g)', classificar: 'p → (p ∨ q) ∨ r', q: 'Item (g): <code>p → (p ∨ q) ∨ r</code> é:', gabarito: 'tautologia', why: 'Gabarito do slide: tautológica.' },
+  { src: 'Aula 06, slides 22 e 23, item (h)', classificar: 'p ∧ q → (p ↔ q ∨ r)', q: 'Item (h): <code>p ∧ q → (p ↔ q ∨ r)</code> é:', gabarito: 'tautologia', why: 'Gabarito do slide: tautológica.' },
+]} />
+
+</Secao>
+
+<Secao id="valor" titulo="Valor lógico: com V e F dados, ache o valor da composta">
+
+Aqui não se monta tabela. A questão diz quanto vale cada proposição simples, e você calcula **uma linha só**: troque as letras pelos valores e resolva de dentro para fora. O método completo está na [aula 02](../aula-02/#valor).
+
+### Calculadora das questões 6 e 7
+
+Escolha `V` ou `F` para cada letra e veja cada passo. Os dois botões trazem as expressões das questões.
+
+<ValueCalculator client:visible exemplos={[{ fonte: 'Aula 06, slides 14 a 17 (questões 6 e 7).', itens: [{ rotulo: '06', expressao: '(P ∨ Q) → ¬S', valores: { P: true, Q: true, S: true } }, { rotulo: '07', expressao: '(p ∧ q) → r', valores: { P: true, Q: true, R: false } }] }]} />
+
+### Raciocínio ao contrário: condicional falsa
+
+Às vezes a questão dá o valor da **composta** e pergunta o das simples. Pense na tabuada de trás para frente, como na questão 7:
+
+1. `(p ∧ q) → r` vale `F`.
+2. A condicional só é falsa em `V → F`: o que vem antes é `V` e o que vem depois é `F`.
+3. Depois: `r` é `F`.
+4. Antes: `p ∧ q` é `V`. A conjunção só dá `V` se os dois forem `V`, então `p` e `q` são `V`.
+
+A única linha falsa da tabela é a que está destacada:
+
+<TruthTable expressao="(p ∧ q) → r" destacarLinha={1} legenda="A única linha falsa de (p ∧ q) → r (Aula 06, slides 16 e 17)" />
+
+</Secao>
+
+<Secao id="equiv" titulo="Equivalências nas questões 2, 3, 8 e 9">
+
+### De Morgan (questões 2 e 3)
+
+Negar um "ou" dá um "e" com as duas partes negadas. A tabela confere:
+
+<ComparisonTable expressoes={['¬(A ∨ B)', '¬A ∧ ¬B']} comparar />
+
+Aula 06, slides 4, 5, 8 e 9. As leis estão na [aula 05](../aula-05/#equiv).
+
+### Contrapositiva (questões 8 e 9)
+
+Compare a coluna de `P → Q` com as colunas das alternativas da questão 8. As linhas marcadas mostram onde cada uma difere.
+
+<ComparisonTable expressoes={['P → Q', '¬Q → ¬P', 'Q → P']} comparar />
+
+<ComparisonTable expressoes={['P → Q', 'Q ∨ P', 'Q ∧ P', 'Q ↔ P']} comparar />
+
+Aula 06, slides 18 e 19. Na questão 9, o item I troca `¬Q → ¬P` por `¬P → ¬Q`, que não equivale a `P → Q` (veja [a armadilha](../aula-05/#implic)). O item II usa a negação de "todos" por "algum … não". O item III é uma sentença aberta: veja a [aula 01](../aula-01/#proposicao).
+
+Aula 06, slides 20 e 21.
+
+</Secao>
+
+<Secao id="resumo" titulo="Resumo das aulas 01 a 05">
+
+Tudo em uma tela. Os símbolos e as colunas de resultado vêm do mesmo motor das tabelas da página.
+
+### Símbolos e tabuada
+
+Colunas na ordem das linhas `VV`, `VF`, `FV`, `FF`. A negação `¬` tem uma letra só, então a coluna dela tem duas linhas: `V` e `F`.
+
+| Símbolo | Lê-se | Macete |
+|---|---|---|
+| `¬` | não | inverte |
+| `∧` | e | tudo `V` dá `V` |
+| `∨` | ou | tudo `F` dá `F` |
+| `⊻` | ou … ou | iguais dá `F`, diferentes dá `V` |
+| `→` | se … então | `V` com `F` dá `F` |
+| `↔` | se e somente se | iguais dá `V`, diferentes dá `F` |
+
+<ComparisonTable expressoes={['¬p']} legenda="Negação" />
+
+<ComparisonTable expressoes={['p ∧ q', 'p ∨ q', 'p ⊻ q', 'p → q', 'p ↔ q']} legenda="As cinco operações com duas proposições" />
+
+Veja a [aula 01](../aula-01/#conectivos). Aula 06, slides 6 e 7.
+
+### Tabela-verdade em 3 passos
+
+1. **Linhas:** `2ⁿ`, com `n` proposições simples. Com 4 letras, 16 linhas.
+2. **Ideia do dobro:** a última coluna alterna `V F`, a anterior `VV FF`, e assim por diante. A primeira linha é toda `V`.
+3. **Tabuada:** resolva de dentro para fora. Ordem: parênteses, `¬`, `∧`, `∨` e `⊻`, `→`, `↔`.
+
+Veja a [aula 02](../aula-02/#tabela).
+
+### Tautologia, contradição, contingência
+
+- **Tautologia:** coluna final toda `V`. Afirmação **ou** negação: `p ∨ ¬p`.
+- **Contradição:** coluna final toda `F`. Afirmação **e** negação: `p ∧ ¬p`.
+- **Contingência:** tem `V` e `F`. Depende dos valores.
+
+Veja a [aula 04](../aula-04/#definicoes).
+
+### De Morgan
+
+- `¬(p ∧ q) ≡ ¬p ∨ ¬q`
+- `¬(p ∨ q) ≡ ¬p ∧ ¬q`
+
+Para negar, negue as partes e troque **e** por **ou** (e o contrário). Negar "todo" dá "algum … não". Veja a [aula 02](../aula-02/#morgan) e a [aula 05](../aula-05/#equiv).
+
+### As 3 formas de `P → Q` e a armadilha
+
+- **`¬P ∨ Q`:** nego a primeira ou mantenho a segunda (*ne y mar*).
+- **`¬Q → ¬P`:** eu cruzo mas eu nego.
+- **`¬(P ∧ ¬Q)`:** não pode `P` sem `Q`.
+
+<ComparisonTable expressoes={['P → Q', '¬P ∨ Q', '¬Q → ¬P', '¬(P ∧ ¬Q)']} comparar legenda="P → Q e as três formas equivalentes" />
+
+<ComparisonTable expressoes={['P → Q', 'Q → P', '¬P → ¬Q']} comparar legenda="P → Q e as duas formas que não são equivalentes" />
+
+As três primeiras formas têm a mesma tabela de `P → Q`. `Q → P` e `¬P → ¬Q` não têm. Na contrapositiva, inverta **e** negue. Veja a [aula 05](../aula-05/#implic).
+
+### Mais lembretes
+
+- **mas** é **e**. **A pois B** é "se B, então A". **ou … ou** é `⊻`. Veja a [aula 01](../aula-01/#traduzir) e a [aula 03](../aula-03/#compostas).
+- **Condicional falsa:** antes `V`, depois `F`. Só nesse caso.
+- **Proposição:** declarativa, só `V` ou `F`. Pergunta, ordem, exclamação, frase sem verbo e sentença aberta (`x`, "ele") não são. Veja a [aula 01](../aula-01/#proposicao).
+
+</Secao>
