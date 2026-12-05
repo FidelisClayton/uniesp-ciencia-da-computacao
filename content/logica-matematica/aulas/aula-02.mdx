@@ -1,0 +1,153 @@
+---
+materia: logica-matematica
+numero: 2
+titulo: Tabela verdade
+resumo: Os três passos para montar uma tabela, o valor lógico com V e F dados e as leis de De Morgan.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-02.md
+video: null
+secoes:
+  - { id: tabela, titulo: Tabela-verdade, resumo: Os três passos, a ideia do dobro e a tabela de (¬p) ∨ (q → r) }
+  - { id: valor, titulo: Valor lógico, resumo: Com V e F dados, calcule uma linha só }
+  - { id: traduzir, titulo: Traduzir para a linguagem natural, resumo: Atividade 2, com Maria e Carlos }
+  - { id: morgan, titulo: Leis de De Morgan, resumo: Como negar uma conjunção e uma disjunção }
+visuais_pendentes: []
+---
+import { Secao, Callout, Questoes, Termo, TruthTableWalkthrough, Classifier, ComparisonTable, ValueCalculator, LawCard } from '@/materias/logica-matematica/mdx';
+
+<Secao id="tabela" titulo="A tabela-verdade lista todos os casos possíveis">
+
+Uma <Termo t="Tabela-verdade">tabela-verdade</Termo> mostra o valor lógico de uma proposição composta **para cada combinação de valores das proposições simples**. Ela dá todas as respostas possíveis. Para os seis conectivos, veja as [regras da aula 01](../aula-01/#conectivos).
+
+### A tabela dos conectivos
+
+As cinco operações com duas proposições, lado a lado.
+
+<ComparisonTable expressoes={['p ∧ q', 'p ∨ q', 'p ⊻ q', 'p → q', 'p ↔ q']} legenda="Tabela-verdade dos conectivos" />
+
+Aula 02, slide 13.
+
+<Callout tipo="dica" titulo="Tabuada lógica">
+  - `∧` (e): tudo `V` dá `V`.
+  - `∨` (ou): tudo `F` dá `F`.
+  - `⊻` (ou … ou): iguais dá `F`, diferentes dá `V`.
+  - `→` (se … então): `V` com `F` dá `F`.
+  - `↔` (se e somente se): iguais dá `V`, diferentes dá `F`.
+
+  Aula 02, slides 14 e 18.
+</Callout>
+
+### Os 3 passos
+
+1. **Contar as linhas.** São `2ⁿ`, onde `n` é o número de proposições simples. Com 2: `2² = 4`. Com 3: `2³ = 8`.
+2. **A ideia do dobro.** Preencha `V` e `F` começando pela última coluna: ela alterna. A coluna à esquerda dobra o tamanho dos blocos, e assim por diante (<Termo t="A ideia do dobro">a ideia do dobro</Termo>).
+3. **Aplicar a tabuada.** Use a <Termo t="Tabuada lógica">tabuada lógica</Termo> de cada conectivo, uma coluna por vez, das partes menores para a maior.
+
+Aula 02, slides 15 a 18.
+
+### Passo a passo: (¬p) ∨ (q → r)
+
+Clique em **Próximo**. Cada clique faz uma coisa só.
+
+<TruthTableWalkthrough client:visible confira="o slide 28 da aula 02" citacao="Aula 02, atividade 1, slides 20 a 28." />
+
+### Monte você
+
+Digite uma expressão com `p`, `q`, `r` ou `s`. Monte a tabela no papel e só depois abra a resposta. A página também diz se o resultado é tautologia, contradição ou contingência.
+
+<Classifier client:visible praticar titulo="Monte a tabela" expressaoInicial="p ∧ ¬q" exemplos={[{ titulo: 'Expressões da aula', itens: [{ expressao: '(¬p) ∨ (q → r)' }, { expressao: 'p ∧ ¬q → p' }, { expressao: 'p ⊻ q' }, { expressao: '¬p ∧ ¬q' }] }]} />
+
+### Questões
+
+<Questoes client:visible itens={[
+  { src: 'Aula 02, slide 15', q: 'Uma tabela-verdade com 4 proposições simples tem quantas linhas?', o: ['12', '8', '16', '32'], a: 2, why: '<code>2⁴ = 2 × 2 × 2 × 2 = 16</code>. A cada proposição nova, o número de linhas dobra.' },
+  { src: 'Aula 02, slide 17', q: 'Em uma tabela com <code>p</code>, <code>q</code> e <code>r</code> (8 linhas), qual é a coluna de <code>r</code>, de cima para baixo?', o: ['<code>V V F F V V F F</code>', '<code>V F V F V F V F</code>', '<code>V V V V F F F F</code>', '<code>F V F V F V F V</code>'], a: 1, why: 'A última coluna alterna a cada linha. A de <code>q</code> é <code>V V F F V V F F</code> e a de <code>p</code> é <code>V V V V F F F F</code>.', tabela: 'p ∧ q ∧ r' },
+  { src: 'Aula 02, slide 28', q: 'Na tabela de <code>(¬p) ∨ (q → r)</code>, em quantas linhas o resultado é <code>F</code>?', o: ['0', '1', '2', '4'], a: 1, why: 'Só na linha 2: <code>¬p</code> é <code>F</code> e <code>q → r</code> é <code>F</code>. Tudo <code>F</code> dá <code>F</code>.', tabela: '(¬p) ∨ (q → r)' },
+  { src: 'Aula 02, slide 28', q: 'Em <code>(¬p) ∨ (q → r)</code>, qual é o valor com <code>p = V</code>, <code>q = V</code> e <code>r = F</code>?', o: ['V', 'F'], a: 1, why: '<code>¬p</code> = <code>F</code> e <code>q → r</code> = <code>F</code>. <code>F ∨ F = F</code>.' },
+]} />
+
+</Secao>
+
+<Secao id="valor" titulo="Valor lógico: com V e F dados, ache o valor da composta">
+
+Aqui você não monta tabela. O enunciado diz quanto vale cada proposição simples, e você calcula **uma linha só**: troque as letras pelos valores e resolva de dentro para fora.
+
+### Como fazer
+
+1. **Troque as letras.** Escreva `V` ou `F` no lugar de cada letra.
+2. **Resolva por dentro.** Comece pelos parênteses e pelo `¬`. Cada passo vira um valor só.
+3. **Respeite a ordem.** Parênteses, `¬`, `∧`, `∨` e `⊻`, `→`, `↔`. Na dúvida, o exercício já traz os parênteses.
+
+Use a tabuada lógica: `∧` tudo `V` dá `V`; `∨` tudo `F` dá `F`; `→` só `V → F` dá `F`; `↔` iguais dá `V`. Aula 02, slide 18.
+
+### Calculadora de valor lógico
+
+Escolha `V` ou `F` para cada letra e escreva a expressão. A página mostra cada passo.
+
+<ValueCalculator client:visible expressaoInicial="P → Q" valoresIniciais={{ P: true, Q: false }} exemplos={[{ fonte: 'Aula 02, slides 29 e 30 (P1): carência verdadeira, trabalho prejudicado falso.', itens: [{ rotulo: 'P1', expressao: 'P → Q', valores: { P: true, Q: false } }] }]} />
+
+### Questão
+
+<Questoes client:visible itens={[
+  { src: 'Aula 02, slides 29 e 30', q: 'Se "o trabalho dos servidores pode ficar prejudicado" for <code>F</code> e "há carência de recursos tecnológicos" for <code>V</code>, então P1 ("se há carência de recursos, então o trabalho pode ficar prejudicado") será falsa. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: V → F dá F. Com <code>P = V</code> e <code>Q = F</code>: <code>V → F = F</code>.', tabela: 'P → Q' },
+]} />
+
+Mais exercícios deste tipo estão na [aula 03](../aula-03/#tabela).
+
+</Secao>
+
+<Secao id="traduzir" titulo="Traduzir para a linguagem natural">
+
+As regras de tradução estão na [aula 01](../aula-01/#traduzir). A atividade 1 da aula 02 (`p`: está quente, `q`: está chovendo) é a mesma da aula 01.
+
+### Atividade 2
+
+Considere `p`: Maria é bonita, e `q`: Carlos é feliz. Escolha a frase certa.
+
+<Questoes client:visible label="Frase" itens={[
+  { src: 'Aula 02, slides 7 e 8', q: 'Qual frase traduz <code>q → p</code>?', o: ['Se Carlos é feliz, então Maria é bonita.', 'Se Maria é bonita, então Carlos é feliz.', 'Carlos é feliz se e somente se Maria é bonita.', 'Carlos é feliz e Maria é bonita.'], a: 0, why: 'Item a. O antecedente é <code>q</code>, então a frase começa por "Carlos é feliz".' },
+  { src: 'Aula 02, slides 7 e 8', q: 'Qual frase traduz <code>¬(¬p ∧ ¬q)</code>?', o: ['Maria não é bonita e Carlos não é feliz.', 'Maria é bonita e Carlos é feliz.', 'Se Maria é bonita, então Carlos é feliz.', 'Maria é bonita ou Carlos é feliz.'], a: 3, why: 'Item c. É a negação de "nenhum dos dois", ou seja, "pelo menos um". O slide chama isso de distribuição de De Morgan: <code>¬(¬p ∧ ¬q) ≡ p ∨ q</code>.', tabela: '¬(¬p ∧ ¬q)' },
+]} />
+
+</Secao>
+
+<Secao id="morgan" titulo="Leis de De Morgan">
+
+A distribuição de <Termo t="Leis de De Morgan">De Morgan</Termo> é um par de regras para **negar uma proposição composta**. Negue cada parte e troque "e" por "ou", ou "ou" por "e".
+
+- **Negação da conjunção:** `¬(P ∧ Q)` é equivalente a `¬P ∨ ¬Q`.
+- **Negação da disjunção:** `¬(P ∨ Q)` é equivalente a `¬P ∧ ¬Q`.
+
+As regras ajudam a simplificar expressões e a deixar mais clara a negação de uma composta. Aula 02, slides 9 e 10.
+
+<LawCard client:visible nome="Leis de De Morgan" descricao="Aperte Conferir: a página compara as duas tabelas." formas={[{ a: '¬(p ∧ q)', b: '¬p ∨ ¬q', rotulo: 'negação de uma conjunção' }, { a: '¬(p ∨ q)', b: '¬p ∧ ¬q', rotulo: 'negação de uma disjunção' }]} />
+
+### Exemplo: negue e volte
+
+Na atividade 2, item c, a frase `¬(¬p ∧ ¬q)` ficou "Maria é bonita **ou** Carlos é feliz". As duas colunas são iguais:
+
+<ComparisonTable expressoes={['¬(¬p ∧ ¬q)', 'p ∨ q']} comparar />
+
+Aula 02, slide 8.
+
+### Cuidado: negue as duas partes
+
+"Mateus não é bancário e Júlio tem 1,50m" (`¬R ∧ S`) **não** é a negação de "Mateus é bancário e Júlio tem 1,50m". Falta negar também o `S` e trocar o "e". As colunas diferem nas linhas em destaque:
+
+<ComparisonTable expressoes={['¬R ∧ S', '¬(R ∧ S)']} comparar />
+
+Aula 02, slides 11 e 12, item III.
+
+### Questão
+
+<Questoes client:visible itens={[
+  {
+    src: 'Aula 02, slides 11 e 12',
+    q: 'Considere <code>R</code>: Mateus é bancário, e <code>S</code>: Júlio tem 1,50m. Analise as assertivas. <b>I</b>: a conjunção de <code>S</code> e <code>R</code>, respectivamente, é "Júlio tem 1,50m e Mateus é bancário". <b>II</b>: o condicional de <code>R</code> e <code>S</code>, respectivamente, é "se Mateus é bancário, então Júlio tem 1,50m". <b>III</b>: "Mateus não é bancário e Júlio tem 1,50m" é equivalente a <code>¬(R ∧ S)</code>. É CORRETO o que se afirma em:',
+    o: ['I, II e III', 'I apenas', 'II e III apenas', 'III apenas', 'I e II apenas'],
+    a: 4,
+    why: 'Gabarito do slide: E. I é <code>S ∧ R</code>, certo. II é <code>R → S</code>, certo. III é errado: <code>¬R ∧ S</code> e <code>¬(R ∧ S)</code> não são equivalentes (veja a tabela acima).',
+  },
+]} />
+
+</Secao>

@@ -1,0 +1,172 @@
+---
+materia: logica-matematica
+numero: 1
+titulo: Proposições e conectivos lógicos
+resumo: O que é uma proposição, os seis conectivos e como traduzir frases em símbolos.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-01.md
+video: null
+secoes:
+  - { id: proposicao, titulo: Proposição, resumo: Frase que só pode ser V ou F, os três princípios e simples ou composta }
+  - { id: conectivos, titulo: Conectivos lógicos, resumo: Seis operações, símbolos, leitura e tabuada lógica }
+  - { id: traduzir, titulo: Traduzir entre português e símbolos, resumo: Palavra e símbolo, pegadinhas e a atividade 1 }
+visuais_pendentes: []
+---
+import { Secao, Callout, Questoes, Termo, ConnectiveToggles } from '@/materias/logica-matematica/mdx';
+
+<Secao id="proposicao" titulo="Proposição é uma frase que só pode ser V ou F">
+
+A lógica começa por aqui. Uma <Termo t="Proposição">proposição</Termo> afirma algo, e esse algo é verdadeiro ou falso. Se não dá para julgar, não é proposição.
+
+### O que é
+
+Uma sentença **declarativa**: ela declara um fato. Damos uma letra minúscula a cada proposição e usamos <Termo t="Valor lógico">VL</Termo> para dizer se é `V` ou `F`.
+
+- `p`: Priscilla é professora. Afirmamos que é verdade: `VL(p) = V`.
+- `q`: 1 > 7. Como 1 não é maior que 7: `VL(q) = F`.
+
+Aula 01, slides 13 e 16.
+
+### O que não é
+
+Se a frase não afirma nada, ou não dá para dizer se é `V` ou `F`, não é proposição.
+
+- **Interrogativa:** "Onde você estuda Sistemas?", "Vamos comer?".
+- **Imperativa:** "Confirme as agendas dos professores.", "Levante-se!".
+- **Exclamativa:** "Nossa, que aula bacana!", "Que ótimo dia!".
+- **Sem verbo:** "Olá!".
+- **<Termo t="Sentença aberta">Sentença aberta</Termo>:** "x é maior que 6". Quando damos um valor a `x`, ela vira proposição: "7 é maior que 6".
+
+Aula 01, slides 13 e 15.
+
+### Os três princípios
+
+Por causa deles, toda proposição tem **um** valor lógico, e só um.
+
+- <Termo t="Princípio da identidade">Identidade</Termo>: tudo é igual a si mesmo, `p = p`.
+- <Termo t="Princípio da não contradição">Não contradição</Termo>: nenhuma proposição é `V` e `F` ao mesmo tempo.
+- <Termo t="Princípio do terceiro excluído">Terceiro excluído</Termo>: é `V` ou é `F`. Não existe um terceiro valor.
+
+Aula 01, slide 17.
+
+### Simples ou composta
+
+Uma <Termo t="Proposição simples">proposição simples</Termo> traz uma afirmação só: "Priscilla estuda lógica".
+
+Uma <Termo t="Proposição composta">proposição composta</Termo> liga proposições simples por <Termo t="Conectivo lógico">conectivos</Termo>:
+
+- **e:** conjunção. "Priscilla estuda lógica e raciocina bem".
+- **ou:** disjunção. "Priscilla raciocina bem ou deixa-se enganar".
+- **se … então:** condicional. "Se Priscilla estudar lógica então raciocina bem".
+- **se e somente se:** bicondicional. "Priscilla é convincente se e somente se raciocina bem".
+
+Aula 01, slide 18. Na seção seguinte, cada conectivo aparece com a sua tabela.
+
+### É proposição?
+
+Toque em **Sim** ou **Não**. As frases vêm dos slides.
+
+<Questoes client:visible label="Frase" itens={[
+  { src: 'Aula 01, slide 16', q: '“Priscilla é professora.”', o: ['Sim', 'Não'], a: 0, why: 'Afirma um fato. Pode ser <code>V</code> ou <code>F</code>.' },
+  { src: 'Aula 01, slide 13', q: '“Onde você estuda Sistemas?”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma pergunta (interrogativa).' },
+  { src: 'Aula 01, slide 16', q: '“1 > 7”', o: ['Sim', 'Não'], a: 0, why: 'É proposição, e é <code>F</code>. Ser falsa não tira a condição de proposição.' },
+  { src: 'Aula 01, slide 13', q: '“Confirme as agendas dos professores.”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma ordem (imperativa).' },
+  { src: 'Aula 01, slide 13', q: '“Nossa, que aula bacana!”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma exclamação (exclamativa).' },
+]} />
+
+Mais frases desse tipo, com a lista de exercícios, estão na [aula 03](../aula-03/#proposicoes).
+
+</Secao>
+
+<Secao id="conectivos" titulo="Seis operações ligam proposições">
+
+Cada conectivo tem um símbolo, uma leitura e uma tabela. **Para decorar a tabela, use a <Termo t="Tabuada lógica">tabuada lógica</Termo>:** uma frase curta por conectivo.
+
+<ConnectiveToggles client:visible />
+
+### Como escrever nos slides
+
+Os slides usam símbolos de teclado. Aqui usamos os da matemática. São os mesmos.
+
+- **Negação:** `~p` é o mesmo que `¬p`.
+- **Conjunção:** `^` é o mesmo que `∧`.
+- **Disjunção:** `v` é o mesmo que `∨`.
+- **Disjunção exclusiva:** o slide usa um `v` sublinhado e "ou … ou". Aqui: `⊻`. Nos campos da página você pode digitar `⊻` ou `v̲`.
+- **Condicional e bicondicional:** `→` e `↔`. Nos campos, também vale `->` e `<->`.
+
+Aula 01, slide 19. Aula 02, slide 3.
+
+### Ordem das operações
+
+Quando não há parênteses, resolva nesta ordem: `( )`, depois `¬`, depois `∧`, depois `∨` e `⊻`, depois `→`, por último `↔` (<Termo t="Ordem de resolução">ordem de resolução</Termo>). Exemplo: `¬p ∧ q` é `(¬p) ∧ q`. Nos exercícios, mantemos os parênteses do slide.
+
+### Questões dos slides
+
+Os valores de `p` e `q` são os dos exemplos dos slides.
+
+<Questoes client:visible label="Questão" itens={[
+  { src: 'Aula 01, slide 24', q: '<code>p</code>: João Pessoa é a capital da Paraíba (<code>V</code>). <code>q</code>: 5 + 2 = 7 (<code>V</code>). Qual é o valor de <code>p ∧ q</code>?', o: ['V', 'F'], a: 0, why: '<code>V ∧ V = V</code>. Só dá <code>V</code> se os dois forem <code>V</code>.', tabela: 'p ∧ q' },
+  { src: 'Aula 01, slide 24', q: '<code>p</code>: Rio de Janeiro é a capital do Brasil (<code>F</code>). <code>q</code>: 1 + 1 = 2 (<code>V</code>). Qual é o valor de <code>p ∧ q</code>?', o: ['V', 'F'], a: 1, why: '<code>F ∧ V = F</code>. Só dá <code>V</code> se os dois forem <code>V</code>.' },
+  { src: 'Aula 01, slide 26', q: '<code>p</code>: A bola é quadrada (<code>F</code>). <code>q</code>: 1 + 1 = 3 (<code>F</code>). Qual é o valor de <code>p ∨ q</code>?', o: ['V', 'F'], a: 1, why: '<code>F ∨ F = F</code>. Só dá <code>F</code> se os dois forem <code>F</code>.', tabela: 'p ∨ q' },
+  { src: 'Aula 01, slide 26', q: '<code>p</code>: Rio de Janeiro é a capital do Brasil (<code>F</code>). <code>q</code>: 1 + 1 = 2 (<code>V</code>). Qual é o valor de <code>p ∨ q</code>?', o: ['V', 'F'], a: 0, why: '<code>F ∨ V = V</code>. Só dá <code>F</code> se os dois forem <code>F</code>.' },
+  { src: 'Aula 01, slide 29', q: '<code>p</code>: 2 + 2 = 4 (<code>V</code>). <code>q</code>: 1 + 1 = 3 (<code>F</code>). Qual é o valor de <code>p ⊻ q</code>?', o: ['V', 'F'], a: 0, why: '<code>V ⊻ F = V</code>. Dá <code>V</code> se os valores forem diferentes.', tabela: 'p ⊻ q' },
+  { src: 'Aula 01, slide 29', q: '<code>p</code>: Brasília é a capital do Brasil (<code>V</code>). <code>q</code>: 1 + 1 = 2 (<code>V</code>). Qual é o valor de <code>p ⊻ q</code>?', o: ['V', 'F'], a: 1, why: '<code>V ⊻ V = F</code>. Dá <code>V</code> se os valores forem diferentes.' },
+  { src: 'Aula 01, slide 31', q: '<code>p</code>: 2 + 2 = 4 (<code>V</code>). <code>q</code>: 1 + 1 = 3 (<code>F</code>). Qual é o valor de <code>p → q</code>?', o: ['V', 'F'], a: 1, why: '<code>V → F = F</code>. Só dá <code>F</code> se for <code>V</code> com <code>F</code>.', tabela: 'p → q' },
+  { src: 'Aula 01, slide 31', q: '<code>p</code>: Brasília é a capital do Brasil (<code>V</code>). <code>q</code>: 1 + 1 = 2 (<code>V</code>). Qual é o valor de <code>p → q</code>?', o: ['V', 'F'], a: 0, why: '<code>V → V = V</code>. Só dá <code>F</code> se for <code>V</code> com <code>F</code>.' },
+  { src: 'Aula 01, slide 33', q: '<code>p</code>: 2 + 2 = 4 (<code>V</code>). <code>q</code>: 1 + 1 = 3 (<code>F</code>). Qual é o valor de <code>p ↔ q</code>?', o: ['V', 'F'], a: 1, why: '<code>V ↔ F = F</code>. Dá <code>V</code> se os valores forem iguais.', tabela: 'p ↔ q' },
+  { src: 'Aula 01, slide 33', q: '<code>p</code>: Brasília é a capital do Brasil (<code>V</code>). <code>q</code>: 1 + 1 = 2 (<code>V</code>). Qual é o valor de <code>p ↔ q</code>?', o: ['V', 'F'], a: 0, why: '<code>V ↔ V = V</code>. Dá <code>V</code> se os valores forem iguais.' },
+]} />
+
+</Secao>
+
+<Secao id="traduzir" titulo="Traduzir entre português e símbolos">
+
+Primeiro ache as **proposições simples** e dê uma letra a cada uma. Depois troque cada palavra de ligação pelo seu símbolo.
+
+### Palavra e símbolo
+
+- **não:** `¬`
+- **e:** `∧`
+- **ou:** `∨`
+- **ou … ou:** `⊻`
+- **se … então:** `→`
+- **se e somente se:** `↔`
+
+Aula 01, slide 19. Aula 02, slide 3.
+
+### Pegadinhas
+
+<Callout tipo="atencao" titulo="“mas” é “e”">
+  "Paula estuda, **mas** não passa no concurso" é uma conjunção: `A ∧ ¬B`. Aula 03, slide 16.
+</Callout>
+
+<Callout tipo="atencao" titulo="“pois” é “se”">
+  "A, **pois** B" quer dizer "se B, então A". A causa vem depois do "pois" e vira o <Termo t="Antecedente e consequente">antecedente</Termo>. Aula 03, slide 22.
+</Callout>
+
+<Callout tipo="atencao" titulo="O “ou” dentro do antecedente">
+  "Se o time vencer **ou** perder, cairá" é `(A ∨ B) → C`. O "ou" fica antes do "então". Aula 03, slide 20.
+</Callout>
+
+<Callout tipo="atencao" titulo="Nem toda frase é composta">
+  "O perdão e a generosidade são provas de um coração amoroso" é simples: o "e" liga dois sujeitos, não duas proposições. Uma exclamação também não é proposição. Aula 03, slide 24.
+</Callout>
+
+Esses exercícios estão resolvidos nas [compostas da aula 03](../aula-03/#compostas).
+
+### Atividade 1: do símbolo para a frase
+
+Considere `p`: está quente, e `q`: está chovendo. Escolha a frase certa.
+
+<Questoes client:visible label="Frase" itens={[
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>p ∨ ¬q</code>?', o: ['Está quente e não está chovendo.', 'Está quente ou não está chovendo.', 'Se está quente, então não está chovendo.', 'Não está quente ou está chovendo.'], a: 1, why: 'Item f. O <code>¬</code> está só em <code>q</code>, e <code>∨</code> é "ou".' },
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>q ↔ p</code>?', o: ['Se está chovendo, então está quente.', 'Se está quente, então está chovendo.', 'Está chovendo se e somente se está quente.', 'Está chovendo ou está quente.'], a: 2, why: 'Item d. <code>↔</code> é "se e somente se". A ordem das letras segue a frase: <code>q</code> primeiro.' },
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>p → ¬q</code>?', o: ['Se não está quente, então está chovendo.', 'Está quente e não está chovendo.', 'Está quente se e somente se não está chovendo.', 'Se está quente, então não está chovendo.'], a: 3, why: 'Item e. O antecedente é <code>p</code> e o consequente é <code>¬q</code>.' },
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>¬p ∧ ¬q</code>?', o: ['Não está quente e não está chovendo.', 'Não está quente ou não está chovendo.', 'Não é verdade que está quente e está chovendo.', 'Se não está quente, então não está chovendo.'], a: 0, why: 'Item g. Cada letra recebe o seu <code>¬</code>, e <code>∧</code> é "e".' },
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>p ↔ ¬q</code>?', o: ['Está quente se e somente se está chovendo.', 'Está quente se e somente se não está chovendo.', 'Se está quente, então não está chovendo.', 'Não está quente se e somente se está chovendo.'], a: 1, why: 'Item h. O <code>¬</code> está só em <code>q</code>.' },
+  { src: 'Aula 01, slides 34 e 35', q: 'Qual frase traduz <code>p ∧ ¬q → p</code>?', o: ['Está quente e, se não está chovendo, está quente.', 'Se está quente, então não está chovendo e está quente.', 'Se está quente e não está chovendo, então está quente.', 'Está quente e não está chovendo, ou está quente.'], a: 2, why: 'Item i. Primeiro <code>∧</code>, depois <code>→</code>: tudo antes da seta é o antecedente.' },
+]} />
+
+A mesma atividade aparece na [aula 02](../aula-02/#traduzir), com mais um exemplo.
+
+</Secao>

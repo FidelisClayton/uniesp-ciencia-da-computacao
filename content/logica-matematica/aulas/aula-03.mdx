@@ -1,0 +1,123 @@
+---
+materia: logica-matematica
+numero: 3
+titulo: Exercícios
+resumo: Exercícios de proposições, de tradução de compostas e de valor lógico, com o gabarito dos slides.
+tipo: aula
+fonte: content/logica-matematica/fontes/aula-03.md
+video: null
+secoes:
+  - { id: proposicoes, titulo: Proposições simples, resumo: Exercícios 1 a 6 e o É proposição? com as frases dos slides }
+  - { id: compostas, titulo: Proposições compostas, resumo: Exercícios 1 a 8, de símbolos e conectivos }
+  - { id: tabela, titulo: Tabela verdade, resumo: Exercícios 1 a 6, com V e F dados }
+visuais_pendentes: []
+---
+import { Secao, Questoes, ValueCalculator } from '@/materias/logica-matematica/mdx';
+
+<Secao id="proposicoes" titulo="Proposições simples">
+
+Uma proposição é uma sentença que pode ser julgada como verdadeira (`V`) ou falsa (`F`). A teoria está na [aula 01](../aula-01/#proposicao).
+
+### É proposição?
+
+Toque em **Sim** ou **Não**. As frases vêm dos exercícios 1, 4, 5 e 6.
+
+<Questoes client:visible label="Frase" itens={[
+  { src: 'Aula 03, slides 3 e 4 (exercício 1)', q: '“Sílvia vai ao teatro.”', o: ['Sim', 'Não'], a: 0, why: 'Afirma um fato e dá para julgar.' },
+  { src: 'Aula 03, slides 7 e 8 (exercício 4)', q: '“O jogador de futebol.”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: não tem verbo e não afirma nada (é uma expressão).' },
+  { src: 'Aula 03, slides 7 e 8 (exercício 4)', q: '“O triplo de 15 é maior do que 10.”', o: ['Sim', 'Não'], a: 0, why: 'Afirma algo que dá para julgar. É <code>V</code>.' },
+  { src: 'Aula 03, slides 3 e 4 (exercício 1)', q: '“Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos?”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma pergunta.' },
+  { src: 'Aula 03, slides 9 e 10 (exercício 5)', q: '“(x + y)/5 é um número inteiro.”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma sentença aberta (tem <code>x</code> e <code>y</code>).' },
+  { src: 'Aula 03, slides 9 e 10 (exercício 5)', q: '“João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000.”', o: ['Sim', 'Não'], a: 0, why: 'É sentença fechada: ou aconteceu ou não aconteceu. É proposição, <code>V</code> ou <code>F</code>.' },
+  { src: 'Aula 03, slides 9 e 10 (exercício 5)', q: '“Ele foi o melhor jogador do mundo em 2005.”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma sentença aberta ("ele" não diz quem é).' },
+  { src: 'Aula 03, slides 11 e 12 (exercício 6)', q: '“O barão do Rio Branco foi um diplomata notável.”', o: ['Sim', 'Não'], a: 0, why: 'Sentença fechada: o slide a marca como "V ou F".' },
+  { src: 'Aula 03, slides 3 e 4 (exercício 1)', q: '“Preste atenção ao edital!”', o: ['Sim', 'Não'], a: 1, why: 'Não é proposição: é uma ordem com exclamação.' },
+]} />
+
+### Exercícios 1 a 6
+
+<Questoes client:visible label="Exercício" itens={[
+  { src: 'Aula 03, slides 3 e 4 (exercício 1)', q: 'Na relação dada, são proposições apenas os itens: <b>1.</b> O Brasil é o país do futuro. <b>2.</b> Por que João não estuda? <b>3.</b> Quanto subiu o percentual de mulheres assalariadas nos últimos 10 anos? <b>4.</b> Preste atenção ao edital! <b>5.</b> Sílvia vai ao teatro.', o: ['1 e 5', '2, 3 e 4', '3, 4 e 5', '1, 2 e 5', '2, 3, 4 e 5'], a: 0, why: 'Gabarito do slide: A. Os itens 2 e 3 são perguntas e o item 4 é uma ordem. Sobram o 1 e o 5.' },
+  { src: 'Aula 03, slides 5 e 6 (exercício 2)', q: 'Uma proposição é uma sentença que pode ser julgada como verdadeira ou falsa. A sentença "O feijão é um alimento rico em proteínas" é uma proposição. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. Dá para julgar como <code>V</code> ou <code>F</code>.' },
+  { src: 'Aula 03, slides 5 e 6 (exercício 3)', q: 'A frase "Por que Maria não come carne vermelha?" não é uma proposição. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. É uma pergunta (interrogativa).' },
+  { src: 'Aula 03, slides 7 e 8 (exercício 4)', q: 'Sentenças são orações com sujeito e predicado. Na relação, são sentenças apenas os itens: <b>1.</b> Três mais nove é igual a doze. <b>2.</b> Pelé é brasileiro. <b>3.</b> O jogador de futebol. <b>4.</b> A idade de Maria. <b>5.</b> A metade de um número. <b>6.</b> O triplo de 15 é maior do que 10.', o: ['1, 2 e 6', '2, 3 e 4', '3, 4 e 5', '1, 2, 5 e 6', '2, 3, 4 e 5'], a: 0, why: 'Gabarito do slide: A. Os itens 3, 4 e 5 são expressões: não afirmam nada. Os itens 1, 2 e 6 têm sujeito e predicado.' },
+  { src: 'Aula 03, slides 9 e 10 (exercício 5)', q: 'Considere as frases. <b>I.</b> Ele foi o melhor jogador do mundo em 2005. <b>II.</b> (x + y)/5 é um número inteiro. <b>III.</b> João da Silva foi o Secretário da Fazenda do Estado de São Paulo em 2000. É verdade que APENAS:', o: ['I e II são sentenças abertas', 'I e III são sentenças abertas', 'II e III são sentenças abertas', 'I é uma sentença aberta', 'II é uma sentença aberta'], a: 0, why: 'Gabarito do slide: A. Em I, "ele" não tem dono. Em II, há <code>x</code> e <code>y</code>. A III é proposição, <code>V</code> ou <code>F</code>.' },
+  { src: 'Aula 03, slides 11 e 12 (exercício 6)', q: 'Lista: <b>I.</b> Qual é o nome pelo qual é conhecido o Ministério das Relações Exteriores? <b>II.</b> O Palácio Itamaraty em Brasília é uma bela construção do século XIX. <b>III.</b> As quantidades de embaixadas e consulados gerais que o Itamaraty possui são, respectivamente, x e y. <b>IV.</b> O barão do Rio Branco foi um diplomata notável. "Entre as sentenças acima, apenas uma delas não é uma proposição." Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. Duas não são proposições: a I (pergunta, sentença aberta) e a III (tem <code>x</code> e <code>y</code>).' },
+]} />
+
+</Secao>
+
+<Secao id="compostas" titulo="Proposições compostas">
+
+Primeiro ache as proposições simples, depois troque as palavras de ligação por símbolos. As regras, com "mas", "pois" e "ou … ou", estão na [aula 01](../aula-01/#traduzir).
+
+### Exercício 1: da frase para o símbolo
+
+Considere `A`: Renato é vascaíno, `B`: Thiago é inteligente e `C`: Marcão é carioca. Escolha a representação certa.
+
+<Questoes client:visible label="Frase" itens={[
+  { src: 'Aula 03, slides 13 e 14 (exercício 1, item A)', q: 'Renato é vascaíno <b>e</b> Thiago é inteligente.', o: ['<code>A ∨ B</code>', '<code>A → B</code>', '<code>A ↔ B</code>', '<code>A ∧ B</code>'], a: 3, why: '"e" é <code>∧</code>. O slide escreve <code>A ^ B</code>.' },
+  { src: 'Aula 03, slides 13 e 14 (exercício 1, item B)', q: '<b>Se</b> Thiago é inteligente, <b>então</b> Marcão é carioca.', o: ['<code>C → B</code>', '<code>B → C</code>', '<code>B ∧ C</code>', '<code>B ∨ C</code>'], a: 1, why: 'O antecedente é o que vem depois do "se": <code>B</code>. O slide escreve <code>B -&gt; C</code>.' },
+  { src: 'Aula 03, slides 13 e 14 (exercício 1, item C)', q: '<b>Se</b> Marcão é carioca <b>ou</b> Renato <b>não</b> é vascaíno, <b>então</b> Thiago é inteligente.', o: ['<code>C ∨ (¬A → B)</code>', '<code>(C ∧ ¬A) → B</code>', '<code>(C ∨ ¬A) → B</code>', '<code>(C ∨ A) → B</code>'], a: 2, why: 'O "ou" fica antes do "então", dentro do antecedente. Por isso o parêntese vai em <code>C ∨ ¬A</code>. O slide escreve <code>(C v ~A) -&gt; B</code>.' },
+  { src: 'Aula 03, slides 13 e 14 (exercício 1, item D)', q: '<b>Ou</b> Marcão é carioca, <b>ou</b> Marcão <b>não</b> é carioca.', o: ['<code>C ∨ ¬C</code>', '<code>C ∧ ¬C</code>', '<code>C ↔ ¬C</code>', '<code>C ⊻ ¬C</code>'], a: 3, why: '"ou … ou" é a disjunção exclusiva, <code>⊻</code>. O slide a escreve com um <code>v</code> sublinhado.' },
+  { src: 'Aula 03, slides 13 e 14 (exercício 1, item E)', q: 'Renato <b>não</b> é vascaíno <b>se, e somente se,</b> Thiago <b>não</b> é inteligente.', o: ['<code>¬(A ↔ B)</code>', '<code>¬A ↔ ¬B</code>', '<code>¬A → ¬B</code>', '<code>¬A ∧ ¬B</code>'], a: 1, why: 'Cada lado tem o seu <code>¬</code>, e a ligação é <code>↔</code>. O slide escreve <code>~A &lt;-&gt; ~B</code>.' },
+]} />
+
+### Exercícios 2 a 8
+
+<Questoes client:visible label="Exercício" itens={[
+  { src: 'Aula 03, slides 15 e 16 (exercício 2)', q: 'Na proposição "Paula estuda, mas não passa no concurso", o conectivo lógico é:', o: ['disjunção inclusiva', 'conjunção', 'disjunção exclusiva', 'condicional', 'bicondicional'], a: 1, why: 'Gabarito do slide: B. O "mas" funciona como "e": <code>A ∧ ¬B</code>.' },
+  { src: 'Aula 03, slides 17 e 18 (exercício 3)', q: 'Considere as frases. <b>I.</b> Os Fundos Setoriais de Ciência e Tecnologia são instrumentos de financiamento de projetos. <b>II.</b> O que é o CT-Amazônia? <b>III.</b> Preste atenção ao edital! <b>IV.</b> Se o projeto for de cooperação universidade-empresa, então podem ser pleiteados recursos do fundo setorial verde-amarelo. São proposições apenas as frases correspondentes aos itens:', o: ['I e IV', 'II e III', 'III e IV', 'I, II e III', 'I, II e IV'], a: 0, why: 'Gabarito do slide: A. A II é pergunta e a III é ordem. A I é simples e a IV é composta (condicional).' },
+  { src: 'Aula 03, slides 19 e 20 (exercício 4)', q: 'Q: "Se o Estrela Futebol Clube vencer ou perder, cairá para a segunda divisão". <code>A</code>: vence, <code>B</code>: perde, <code>C</code>: cairá para a segunda divisão. Q pode ser expressa por <code>A ∧ B → C</code>. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. "Vencer ou perder" é <code>A ∨ B</code>. O slide corrige: <code>A v B -&gt; C</code>, isto é, <code>(A ∨ B) → C</code>.' },
+  { src: 'Aula 03, slides 21 e 22 (exercício 5)', q: '"Os cartões pré-pagos são uma evolução dos cartões tradicionais, pois podem ser usados, por exemplo, pelo público jovem" é equivalente a "Se podem ser usados, por exemplo, pelo público jovem, então os cartões pré-pagos são uma evolução dos cartões tradicionais". Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. O "pois" vale "se": "A, pois B" é "se B, então A".' },
+  { src: 'Aula 03, slides 23 e 24 (exercício 6)', q: '"Viva Mandela, viva Mandela! gritava a multidão entusiasmada" estará corretamente representada na forma <code>P ∨ Q</code>, com <code>P</code> e <code>Q</code> proposições adequadas. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO, não é proposição. É uma exclamação: não há o que representar.' },
+  { src: 'Aula 03, slides 23 e 24 (exercício 7)', q: '"A religião produz um cerceamento da liberdade individual e a falta de religião torna a sociedade consumista e degradada" estará representada, de maneira logicamente correta, na forma <code>P ∧ Q</code>. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. São duas afirmações ligadas por "e".' },
+  { src: 'Aula 03, slides 23 e 24 (exercício 8)', q: '"O perdão e a generosidade são provas de um coração amoroso" estará corretamente representada na forma <code>P ∧ Q</code>. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO, é proposição simples. O "e" liga os dois sujeitos de uma afirmação só.' },
+]} />
+
+</Secao>
+
+<Secao id="tabela" titulo="Tabela verdade">
+
+Aqui o enunciado dá o valor de cada proposição simples e você calcula uma linha só. O método está na [aula 02](../aula-02/#valor). Use a tabuada lógica: `∧` tudo `V` dá `V`; `∨` tudo `F` dá `F`; `⊻` iguais dá `F`; `→` só `V → F` dá `F`; `↔` iguais dá `V`. Aula 03, slide 26.
+
+### Calculadora de valor lógico
+
+Os exercícios abaixo já estão na calculadora: toque em um deles e veja a conta passo a passo.
+
+<ValueCalculator client:visible expressaoInicial="P ∧ ¬Q" valoresIniciais={{ P: true, Q: true, R: false }} exemplos={[
+  { fonte: 'Aula 03, slides 25 e 26 (exercício 1): P e Q verdadeiras, R falsa.', itens: [['A', 'P ∧ ¬Q'], ['B', '¬P ∨ Q'], ['C', 'Q → R'], ['D', '¬P → ¬Q'], ['E', '¬(Q → ¬R)'], ['F', '¬(P ↔ Q)']].map(([rotulo, expressao]) => ({ rotulo, expressao, valores: { P: true, Q: true, R: false } })) },
+  { fonte: 'Aula 03, slides 28 e 29 (exercícios 2 a 4) e 32 e 33 (exercício 6).', itens: [
+    { rotulo: '2', expressao: '(¬P) ∨ (¬Q)', valores: { P: true, Q: true } },
+    { rotulo: '3', expressao: 'R → (¬T)', valores: { T: true, R: false } },
+    { rotulo: '4', expressao: '(P ∧ R) → (¬Q)', valores: { P: true, Q: true, R: false } },
+    { rotulo: '6', expressao: '¬P ∧ Q', valores: { P: false, Q: true } },
+  ] },
+]} />
+
+### Exercício 1
+
+Considerando `P` e `Q` verdadeiras e `R` falsa, determine o resultado de cada sentença.
+
+<Questoes client:visible label="Item" itens={[
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item A)', q: 'Qual é o valor de <code>P ∧ ¬Q</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>V ∧ F = F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item B)', q: 'Qual é o valor de <code>¬P ∨ Q</code>?', o: ['V', 'F'], a: 0, why: 'Gabarito do slide: V. <code>F ∨ V = V</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item C)', q: 'Qual é o valor de <code>Q → R</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>V → F = F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item D)', q: 'Qual é o valor de <code>¬P → ¬Q</code>?', o: ['V', 'F'], a: 0, why: 'Gabarito do slide: V. <code>F → F = V</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item E)', q: 'Qual é o valor de <code>¬(Q → ¬R)</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>Q → ¬R</code> é <code>V → V = V</code>, e a negação dá <code>F</code>.' },
+  { src: 'Aula 03, slides 25 e 26 (exercício 1, item F)', q: 'Qual é o valor de <code>¬(P ↔ Q)</code>?', o: ['V', 'F'], a: 1, why: 'Gabarito do slide: F. <code>P ↔ Q</code> é <code>V ↔ V = V</code>, e a negação dá <code>F</code>.' },
+]} />
+
+### Exercícios 2 a 6
+
+Texto dos itens 2 a 4: as letras `P`, `Q`, `R` e `T` representam proposições, e `¬`, `∧`, `∨` e `→` são os operadores não, e, ou e então. Cada proposição assume um único valor, `V` ou `F`, nunca ambos. Aula 03, slide 27.
+
+<Questoes client:visible label="Exercício" itens={[
+  { src: 'Aula 03, slides 28 e 29 (exercício 2)', q: 'Se <code>P</code> e <code>Q</code> são ambas verdadeiras, então <code>(¬P) ∨ (¬Q)</code> também é verdadeira. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. <code>F ∨ F = F</code>.', tabela: '(¬P) ∨ (¬Q)' },
+  { src: 'Aula 03, slides 28 e 29 (exercício 3)', q: 'Se <code>T</code> é verdadeira e <code>R</code> é falsa, então <code>R → (¬T)</code> é falsa. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. O antecedente é <code>F</code>, então a condicional dá <code>V</code>: <code>F → F = V</code>.', tabela: 'R → (¬T)' },
+  { src: 'Aula 03, slides 28 e 29 (exercício 4)', q: 'Se <code>P</code> e <code>Q</code> são verdadeiras e <code>R</code> é falsa, então <code>(P ∧ R) → (¬Q)</code> é verdadeira. Esse item está:', o: ['Certo', 'Errado'], a: 0, why: 'Gabarito do slide: CORRETO. <code>P ∧ R = F</code> e <code>¬Q = F</code>, então <code>F → F = V</code>.', tabela: '(P ∧ R) → (¬Q)' },
+  { src: 'Aula 03, slides 30 e 31 (exercício 5)', q: 'Considere: <code>A</code>: 3 + 3 = 6 e 4 × 2 = 8; <code>B</code>: 3 + 1 = 6 ou 5 × 3 = 15; <code>C</code>: 4 − 2 = 2 ou 6 ÷ 3 = 4. É correto afirmar que apenas uma dessas proposições é <code>F</code>. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. Nenhuma é falsa. A é <code>V ∧ V = V</code>, B é <code>F ∨ V = V</code> e C é <code>V ∨ F = V</code>. As três dão <code>V</code>.' },
+  { src: 'Aula 03, slides 32 e 33 (exercício 6)', q: 'Se "Renato é pobre" for falsa e "Renato pratica atos violentos" for verdadeira, então "Renato não é pobre, mas pratica atos violentos" será falsa. Esse item está:', o: ['Certo', 'Errado'], a: 1, why: 'Gabarito do slide: ERRADO. O "mas" vale <code>∧</code>: <code>¬P ∧ Q</code> é <code>V ∧ V = V</code>.', tabela: '¬P ∧ Q' },
+]} />
+
+</Secao>
